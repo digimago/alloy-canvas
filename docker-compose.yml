@@ -8,10 +8,21 @@ services:
       - "127.0.0.1:8080:8080" # no authentication yet: never expose beyond localhost
     # Run as the owner of the project files, so edits keep their ownership.
     user: "${HOST_UID:-10001}:${HOST_GID:-10001}"
+    # Docker must never create a missing folder itself: it would do so as root inside
+    # the VM (and fail on a Mac). A folder it cannot see is an error instead.
     volumes:
-      - "${PROJECT_DIR:?set PROJECT_DIR or use make up}:/work:${MOUNT_MODE:-rw}"
+      - type: bind
+        source: "${PROJECT_DIR:?set PROJECT_DIR or use make up}"
+        target: /work
+        read_only: ${READ_ONLY:-false}
+        bind:
+          create_host_path: false
       # Canvas positions, kept out of the repositories (they are not configuration).
-      - "${LAYOUT_DIR:?set LAYOUT_DIR or use make up}:/layouts"
+      - type: bind
+        source: "${LAYOUT_DIR:?set LAYOUT_DIR or use make up}"
+        target: /layouts
+        bind:
+          create_host_path: false
     environment:
       ALLOY_CANVAS_NAME: "${PROJECT_NAME:-project}"
       ALLOY_CANVAS_LAYOUTS: /layouts

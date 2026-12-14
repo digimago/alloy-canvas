@@ -45,12 +45,15 @@ LAYOUT_DIR ?= $(HOME)/.alloy-canvas/layouts
 COMPOSE = docker compose -f docker-compose.yml $(if $(GIT_SSH_KEY),-f docker-compose.git.yml)
 
 up: ## Run in Docker/Colima (PROJECT=dir; READONLY=1 mounts it read-only; GIT_SSH_KEY=key to push)
+	@test -d "$(abspath $(or $(PROJECT),$(ROOT)))" || { echo "make up: $(abspath $(or $(PROJECT),$(ROOT))) is not a folder (PROJECT=...)" >&2; exit 1; }
 	mkdir -p "$(LAYOUT_DIR)"
 	PROJECT_DIR="$(abspath $(or $(PROJECT),$(ROOT)))" PROJECT_NAME="$(notdir $(abspath $(or $(PROJECT),$(ROOT))))" \
-	LAYOUT_DIR="$(abspath $(LAYOUT_DIR))" HOST_UID="$$(id -u)" HOST_GID="$$(id -g)" MOUNT_MODE="$(if $(READONLY),ro,rw)" \
+	LAYOUT_DIR="$(abspath $(LAYOUT_DIR))" HOST_UID="$$(id -u)" HOST_GID="$$(id -g)" READ_ONLY="$(if $(READONLY),true,false)" \
 	GIT_AUTHOR_NAME="$$(git config user.name)" GIT_AUTHOR_EMAIL="$$(git config user.email)" \
 	GIT_SSH_KEY="$(if $(GIT_SSH_KEY),$(abspath $(GIT_SSH_KEY)))" GIT_KNOWN_HOSTS="$(GIT_KNOWN_HOSTS)" \
-	$(COMPOSE) up --build -d
+	$(COMPOSE) up --build -d || { echo "make up: if Docker cannot find a folder it should mount, Docker or Colima may not see it:" >&2; \
+	  echo "  it must be under your home folder (Colima shares only that), and macOS must allow Colima or Docker" >&2; \
+	  echo "  into Documents, Desktop or Downloads (System Settings > Privacy & Security > Files and Folders)." >&2; exit 1; }
 	@echo "alloy-canvas on http://127.0.0.1:8080"
 
 play: ## Try it on a copy of the test data in .play/: a git repo with a local remote

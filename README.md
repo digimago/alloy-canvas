@@ -22,6 +22,12 @@ Then open http://127.0.0.1:8080. `make down` stops it. Edits are written to the 
 (as your user); add `READONLY=1` to mount it read-only. There is no authentication yet, so the
 port is bound to `127.0.0.1` only (see [SECURITY.md](SECURITY.md)).
 
+If Docker says a mounted folder does not exist although it does, Docker cannot see it: with
+Colima it must be under your home folder, and macOS must allow Colima or Docker into
+`Documents`, `Desktop` or `Downloads` (System Settings → Privacy & Security → Files and Folders).
+If a build fails at an early step for no clear reason, `docker builder prune -af` clears a
+full or damaged build cache.
+
 `PROJECT` can also be a folder with several git repositories (up to four levels down): each
 repository with `.alloy` files (or an `alloy-canvas.json`) becomes a project, and the app asks
 which one to open; the menu at the top switches. A folder without repositories, or a repository
