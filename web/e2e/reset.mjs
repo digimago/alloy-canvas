@@ -62,6 +62,34 @@ writeFileSync(
     '',
   ].join('\n'),
 );
+// For dropping a component on a connection: one logs and one metrics connection.
+writeFileSync(
+  join(dir, 'insert.alloy'),
+  [
+    'loki.source.file "app" {',
+    '\ttargets    = []',
+    '\tforward_to = [loki.write.out.receiver]',
+    '}',
+    '',
+    'loki.write "out" {',
+    '\tendpoint {',
+    '\t\turl = "http://loki:3100/loki/api/v1/push"',
+    '\t}',
+    '}',
+    '',
+    'prometheus.scrape "s" {',
+    '\ttargets    = []',
+    '\tforward_to = [prometheus.remote_write.out.receiver]',
+    '}',
+    '',
+    'prometheus.remote_write "out" {',
+    '\tendpoint {',
+    '\t\turl = "http://prometheus:9090/api/v1/write"',
+    '\t}',
+    '}',
+    '',
+  ].join('\n'),
+);
 
 // Canvas positions are kept outside the project, in e2e/.layouts/.work.
 const layouts = join(import.meta.dirname, '.layouts', '.work');

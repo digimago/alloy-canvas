@@ -4,6 +4,9 @@ import type { Catalog, Declare, Import } from './api';
 
 export const DRAG_TYPE = 'application/x-alloy-component';
 
+/** The component being dragged from the palette: drag events only tell the drop what it is. */
+export const dragging: { component: string | null } = { component: null };
+
 /** Groups that are open by default: the PoC is about logs. */
 const OPEN = new Set(['loki', 'local']);
 
@@ -20,6 +23,11 @@ function DraggableItem({ item, onAdd }: { item: Item; onAdd: (name: string) => v
       onDragStart={(e) => {
         e.dataTransfer.setData(DRAG_TYPE, item.name);
         e.dataTransfer.effectAllowed = 'copy';
+        dragging.component = item.name;
+      }}
+      onDragEnd={() => {
+        dragging.component = null;
+        window.dispatchEvent(new Event('palette-drag-end'));
       }}
       onDoubleClick={() => onAdd(item.name)}
       title={`Drag onto the canvas (or double-click to add): ${item.name}`}

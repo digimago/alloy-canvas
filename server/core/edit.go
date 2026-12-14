@@ -30,8 +30,8 @@ type Op struct {
 	Path       []BlockRef `json:"path,omitempty"`      // nested block the op works in
 	Name       string     `json:"name,omitempty"`      // attribute or nested block name
 	Value      string     `json:"value,omitempty"`     // setAttr: Alloy expression
-	Ref        string     `json:"ref,omitempty"`       // connect: reference, e.g. loki.write.default.receiver
-	Index      int        `json:"index,omitempty"`     // disconnect: list index; addNestedBlock: position (-1 = end)
+	Ref        string     `json:"ref,omitempty"`       // connect, replaceRef: reference, e.g. loki.write.default.receiver
+	Index      int        `json:"index,omitempty"`     // disconnect, replaceRef: list index; addNestedBlock: position (-1 = end)
 	To         int        `json:"to,omitempty"`        // moveNestedBlock: new position among nested blocks
 	RemoveRefs bool       `json:"removeRefs,omitempty"`
 }
@@ -300,6 +300,8 @@ func applyOne(files map[string][]byte, op Op) (string, []byte, error) {
 		return opConnect(files, op)
 	case "disconnect":
 		return opDisconnect(files, op)
+	case "replaceRef":
+		return opReplaceRef(files, op)
 	case "addNestedBlock":
 		return opAddNested(files, op)
 	case "removeNestedBlock":
@@ -747,6 +749,33 @@ func opDisconnect(files map[string][]byte, op Op) (string, []byte, error) {
 		return t.path, replace(t.src, from, to, ""), nil
 	}
 	return "", nil, editErr("%s is an expression; edit it in the code", op.Name)
+}
+
+// opReplaceRef points one reference somewhere else, in place: element Index
+// of a list, or the whole value. Used to put a component between two others.
+func opReplaceRef(files map[string][]byte, op Op) (string, []byte, error) {
+	if _, err := parser.ParseExpression(op.Ref); err != nil || !regexp.MustCompile(`^[A-Za-z_][\w.]*$`).MatchString(op.Ref) {
+		return "", nil, editErr("invalid reference %q", op.Ref)
+	}
+	t, b, err := blockAt(files, op)
+	if err != nil {
+		return "", nil, err
+	}
+	a := findAttr(b.Body, op.Name)
+	if a == nil {
+		return "", nil, editErr("%s is not set", op.Name)
+	}
+	var el ast.Expr = a.Value
+	if arr, ok := a.Value.(*ast.ArrayExpr); ok {
+		if op.Index < 0 || op.Index >= len(arr.Elements) {
+			return "", nil, editErr("%s has no element %d", op.Name, op.Index)
+		}
+		el = arr.Elements[op.Index]
+	}
+	if _, ok := refPath(el); !ok {
+		return "", nil, editErr("%s is an expression; edit it in the code", op.Name)
+	}
+	return t.path, replace(t.src, ast.StartPos(el).Offset(), ast.EndPos(el).Offset()+1, op.Ref), nil
 }
 
 func nestedBlocks(b *ast.BlockStmt) []*ast.BlockStmt {

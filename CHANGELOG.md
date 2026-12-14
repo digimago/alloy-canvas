@@ -13,6 +13,9 @@ Notable changes to alloy-canvas. The format follows
 - A broken regular expression is explained in plain words (what is wrong and how to fix it) with
   the spot marked, in the regex tester and right under the field in the inspector. Quotes pasted
   along with an expression and doubled backslashes get a warning.
+- Drop a component from the palette on a connection to put it in between, wired both ways in
+  one undo step. While dragging, the connections it fits into are highlighted; connections of
+  another type (a metrics component on a logs connection) refuse the drop.
 
 ### Changed
 
