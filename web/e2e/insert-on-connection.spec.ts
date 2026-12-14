@@ -12,11 +12,21 @@ async function dropOnEdge(page: Page, component: string, holder: string) {
   await page.getByPlaceholder('Search components…').fill(component);
   const item = page.locator('.pal-item', { hasText: new RegExp(`^${component.replaceAll('.', '\\.')}`) }).first();
   const path = page.locator(`.react-flow__edge[data-id*="${holder}"] path.react-flow__edge-path`);
-  const mid = await path.evaluate((p: SVGPathElement) => {
-    const pt = p.getPointAtLength(p.getTotalLength() / 2);
-    const m = p.getScreenCTM()!;
-    return { x: pt.x * m.a + m.e, y: pt.y * m.d + m.f };
-  });
+  const midpoint = () =>
+    path.evaluate((p: SVGPathElement) => {
+      const pt = p.getPointAtLength(p.getTotalLength() / 2);
+      const m = p.getScreenCTM()!;
+      return `${pt.x * m.a + m.e},${pt.y * m.d + m.f}`;
+    });
+  // Wait until the canvas has settled: the edge is where it was a moment ago.
+  let at = '';
+  await expect.poll(async () => {
+    const was = at;
+    at = await midpoint();
+    return at === was;
+  }).toBe(true);
+  const [x, y] = at.split(',').map(Number);
+  const mid = { x, y };
   const pane = (await page.locator('.react-flow__pane').boundingBox())!;
   await item.dragTo(page.locator('.react-flow__pane'), { targetPosition: { x: mid.x - pane.x, y: mid.y - pane.y } });
 }
@@ -42,6 +52,9 @@ test('drop a component on a connection to put it in between', async ({ page }) =
   await page.locator('.react-flow__pane').click({ position: { x: 5, y: 5 } });
   await page.keyboard.press('ControlOrMeta+z');
   await expect.poll(disk).toBe(original);
+  // And the canvas shows it again before the next drag.
+  await expect(page.locator('.react-flow__node[data-id$="/loki.process.default"]')).toHaveCount(0);
+  await expect(page.locator('.react-flow__edge')).toHaveCount(2);
 
   // And on a metrics connection a metrics component fits.
   await dropOnEdge(page, 'prometheus.relabel', 'prometheus.scrape.s');
