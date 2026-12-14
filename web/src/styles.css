@@ -437,3 +437,5 @@ select.val-input { appearance: auto; }
 .rx-problem-raw summary { cursor: pointer; font-size: 11px; color: var(--text-3); }
 .rx-warning { margin-top: 4px; padding: 6px 8px; border-radius: 6px; font-size: 12px; background: color-mix(in srgb, #e5a000 14%, transparent); color: var(--text); }
 .field-check { display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+.drop-hint { padding: 6px 12px; border-radius: 6px; font-size: 12px; background: var(--panel); color: var(--text); border: 1px solid var(--border, #d0d4dc); box-shadow: 0 2px 8px rgb(0 0 0 / 0.12); pointer-events: none; }
+.react-flow__edge.drop-nofit { cursor: no-drop; }

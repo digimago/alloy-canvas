@@ -100,6 +100,11 @@ Editing:
   edited as rows with **+** and **×**: the app writes the braces, commas and quotes. A map with
   comments, or a value that is not a plain map or list, is edited as one expression. Nested blocks can be added, moved and removed; edit the label to
   rename (references follow).
+- Drag a component from the palette onto a connection to put it in between: the connections it
+  fits into are highlighted while you drag, and on drop it is wired both ways (a `loki.process` on
+  a logs connection takes over its `forward_to`; a `discovery.relabel` on a `targets` connection
+  takes the targets and hands on its `output`). It only drops where the types fit on both sides:
+  a `prometheus.relabel` cannot go on a logs connection. One undo step takes it back.
 - Select a node and press ⌫ to delete it; if other blocks refer to it you choose whether those
   references go too.
 - Type in the code panel: it is saved after a short pause (⌘S at once). While the code does not

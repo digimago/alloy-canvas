@@ -210,6 +210,33 @@ func TestConnectDisconnect(t *testing.T) {
 	keepsComments(t, got)
 }
 
+// Putting a component between two others is addBlock + connect + replaceRef
+// in one batch; the list keeps its order and comments.
+func TestInsertBetween(t *testing.T) {
+	got := run(t, base,
+		Op{Op: "addBlock", File: "a.alloy", Component: "loki.relabel", Label: "mid"},
+		Op{Op: "connect", Node: id("loki.relabel.mid"), Name: "forward_to", Ref: "loki.write.default.receiver"},
+		Op{Op: "replaceRef", Node: id("loki.source.file.app"), Name: "forward_to", Index: 1, Ref: "loki.relabel.mid.receiver"},
+	)
+	mustContain(t, got, "loki.process.parse.receiver, // first receiver\n\t\tloki.relabel.mid.receiver,\n\t]",
+		"loki.relabel \"mid\" {\n\tforward_to = [loki.write.default.receiver]\n}")
+	keepsComments(t, got)
+	// A single reference is replaced as a whole.
+	got = run(t, base, Op{Op: "replaceRef", Node: id("loki.source.file.app"), Name: "targets", Ref: "discovery.relabel.x.output"})
+	mustContain(t, got, "targets    = discovery.relabel.x.output")
+	// Out of range, unset, or not a plain reference: refused.
+	for _, op := range []Op{
+		{Op: "replaceRef", Node: id("loki.source.file.app"), Name: "forward_to", Index: 2, Ref: "a.b.c"},
+		{Op: "replaceRef", Node: id("loki.write.default"), Name: "external_labels", Ref: "a.b.c"},
+		{Op: "replaceRef", Node: id("local.file_match.app"), Name: "path_targets", Ref: "a.b.c"},
+		{Op: "replaceRef", Node: id("loki.source.file.app"), Name: "targets", Ref: "a.b c"},
+	} {
+		if _, err := Apply(map[string][]byte{"a.alloy": []byte(base)}, []Op{op}); err == nil {
+			t.Errorf("%+v: no error", op)
+		}
+	}
+}
+
 func TestNestedBlocks(t *testing.T) {
 	node := id("loki.process.parse")
 	// Append a stage at the end.

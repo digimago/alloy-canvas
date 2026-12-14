@@ -4,6 +4,7 @@ import {
   BackgroundVariant,
   Controls,
   MiniMap,
+  Panel,
   ReactFlow,
   ReactFlowProvider,
   useNodesState,
@@ -24,7 +25,8 @@ import { buildGraph, type CanvasEdge, type CanvasNode } from './graph';
 import { nodeTypes, ThemeContext } from './nodes';
 import { CodePanel } from './CodePanel';
 import { Inspector } from './Inspector';
-import { Palette, DRAG_TYPE } from './Palette';
+import { Palette, DRAG_TYPE, dragging } from './Palette';
+import { insertOps, insertPlan } from './insert';
 import { useEditor, type Editor } from './store';
 import { connectionProblem, connInfo } from './types';
 
@@ -309,12 +311,30 @@ interface CanvasProps {
   onSelect: (id: string | null) => void;
   onSelectEdge: (id: string | null) => void;
   onAddAt: (component: string, pos: Pos | null, container: string | null) => void;
+  /** Puts a component from the palette on a connection, between its two ends. */
+  onInsert?: (component: string, edge: string, pos: Pos) => void;
   dark: boolean;
   /** Positions of a view whose layout is not saved (the expanded view). */
   positions?: React.MutableRefObject<Map<string, Pos>>;
 }
 
-function Canvas({ model, catalog, editor, editable, selectedId, selectedEdge, onSelect, onSelectEdge, onAddAt, dark, positions: ownPositions }: CanvasProps) {
+/**
+ * The connection under a point on the screen, within its wide hit area. Measured on the
+ * paths themselves: xyflow's edge SVG keeps the browser's default 300×150 box, and during
+ * a drag Chrome's hit test (elementsFromPoint) misses edges drawn outside it.
+ */
+function edgeAt(x: number, y: number): string | null {
+  if (document.elementsFromPoint(x, y).some((el) => el.closest('.react-flow__node:not(.react-flow__node-declare)'))) return null;
+  for (const hit of document.querySelectorAll<SVGPathElement>('.react-flow__edge .react-flow__edge-interaction')) {
+    const m = hit.getScreenCTM();
+    if (!m) continue;
+    const p = new DOMPoint(x, y).matrixTransform(m.inverse());
+    if (hit.isPointInStroke(p)) return hit.closest('.react-flow__edge')?.getAttribute('data-id') ?? null;
+  }
+  return null;
+}
+
+function Canvas({ model, catalog, editor, editable, selectedId, selectedEdge, onSelect, onSelectEdge, onAddAt, onInsert, dark, positions: ownPositions }: CanvasProps) {
   const [layoutVersion, setLayoutVersion] = useState(0);
   const positions = ownPositions ?? editor.positions;
   const graph = useMemo(
@@ -326,6 +346,32 @@ function Canvas({ model, catalog, editor, editable, selectedId, selectedEdge, on
   const flow = useReactFlow();
   const theme = dark ? darkTheme : lightTheme;
   const [fitted, setFitted] = useState(false);
+  // A component dragged from the palette over the canvas, the connections it
+  // fits into, and the connection under the pointer.
+  const [dragged, setDragged] = useState<string | null>(null);
+  const [overEdge, setOverEdge] = useState<string | null>(null);
+  const fits = useMemo(() => {
+    const out = new Set<string>();
+    if (!dragged || !catalog || !onInsert) return out;
+    for (const e of model.edges) if (insertPlan(dragged, e, model, catalog)) out.add(e.id);
+    return out;
+  }, [dragged, model, catalog, onInsert]);
+  // Checked in the drag events themselves: state set in one event is not there yet in the next.
+  const fitsNow = useCallback(
+    (component: string | null, edgeId: string) => {
+      const e = model.edges.find((x) => x.id === edgeId);
+      return !!(component && e && catalog && onInsert && insertPlan(component, e, model, catalog));
+    },
+    [model, catalog, onInsert],
+  );
+  useEffect(() => {
+    const end = () => {
+      setDragged(null);
+      setOverEdge(null);
+    };
+    window.addEventListener('palette-drag-end', end);
+    return () => window.removeEventListener('palette-drag-end', end);
+  }, []);
 
   useEffect(() => {
     // Remember where everything is, so later edits do not move existing nodes.
@@ -367,9 +413,27 @@ function Canvas({ model, catalog, editor, editable, selectedId, selectedEdge, on
   const edges: CanvasEdge[] = useMemo(
     () =>
       graph.edges.map((e) => {
+        const color = getSignalColor(e.data!.signal, theme);
+        if (dragged) {
+          // While a component is dragged: show where it can go in between.
+          const fit = fits.has(e.id);
+          const over = e.id === overEdge;
+          return {
+            ...e,
+            selected: false,
+            className: fit ? (over ? 'drop-fit drop-over' : 'drop-fit') : 'drop-nofit',
+            style: {
+              stroke: color,
+              strokeWidth: fit ? (over ? 5 : 3) : 1.4,
+              strokeDasharray: fit && !over ? '8 5' : undefined,
+              opacity: fit ? 1 : 0.18,
+              filter: over && fit ? `drop-shadow(0 0 5px ${color})` : undefined,
+            },
+            markerEnd: { type: 'arrowclosed', color, width: 16, height: 16 },
+          } as CanvasEdge;
+        }
         const touches = !selectedId || e.source === selectedId || e.target === selectedId;
         const isSel = e.id === selectedEdge;
-        const color = getSignalColor(e.data!.signal, theme);
         return {
           ...e,
           selected: isSel,
@@ -383,7 +447,7 @@ function Canvas({ model, catalog, editor, editable, selectedId, selectedEdge, on
           markerEnd: { type: 'arrowclosed', color, width: 16, height: 16 },
         } as CanvasEdge;
       }),
-    [graph, selectedId, selectedEdge, theme],
+    [graph, selectedId, selectedEdge, theme, dragged, fits, overEdge],
   );
 
   const onNodeClick: NodeMouseHandler<CanvasNode> = useCallback(
@@ -433,9 +497,23 @@ function Canvas({ model, catalog, editor, editable, selectedId, selectedEdge, on
   const onDrop = useCallback(
     (e: React.DragEvent) => {
       const name = e.dataTransfer.getData(DRAG_TYPE);
+      setDragged(null);
+      setOverEdge(null);
       if (!name) return;
       e.preventDefault();
       const p = flow.screenToFlowPosition({ x: e.clientX, y: e.clientY });
+      const edge = edgeAt(e.clientX, e.clientY);
+      if (edge && onInsert) {
+        // On a connection: in between, if it fits (dragover refused it otherwise).
+        if (fitsNow(name, edge)) {
+          // Inside a declare, positions are relative to it.
+          const holder = model.nodes.find((n) => n.id === model.edges.find((x) => x.id === edge)?.holder);
+          const parent = holder?.parent ? flow.getInternalNode(holder.parent) : undefined;
+          const origin = parent ? parent.internals.positionAbsolute : { x: 0, y: 0 };
+          onInsert(name, edge, { x: Math.round(p.x - origin.x - 20), y: Math.round(p.y - origin.y - 20) });
+        }
+        return;
+      }
       // The innermost declare under the pointer (nested ones are drawn on top).
       const el = document
         .elementsFromPoint(e.clientX, e.clientY)
@@ -444,7 +522,7 @@ function Canvas({ model, catalog, editor, editable, selectedId, selectedEdge, on
       const origin = hit ? hit.internals.positionAbsolute : { x: 0, y: 0 };
       onAddAt(name, { x: Math.round(p.x - origin.x - 20), y: Math.round(p.y - origin.y - 20) }, hit?.id ?? null);
     },
-    [flow, onAddAt],
+    [flow, onAddAt, onInsert, fitsNow, model],
   );
 
   return (
@@ -468,9 +546,23 @@ function Canvas({ model, catalog, editor, editable, selectedId, selectedEdge, on
         nodesDraggable
         deleteKeyCode={null}
         onDragOver={(e) => {
-          if (editable && e.dataTransfer.types.includes(DRAG_TYPE)) {
-            e.preventDefault();
-            e.dataTransfer.dropEffect = 'copy';
+          if (!editable || !e.dataTransfer.types.includes(DRAG_TYPE)) return;
+          if (dragged !== dragging.component) setDragged(dragging.component);
+          const edge = onInsert ? edgeAt(e.clientX, e.clientY) : null;
+          if (edge !== overEdge) setOverEdge(edge);
+          // Over a connection it does not fit into: no drop there.
+          if (edge && !fitsNow(dragging.component, edge)) {
+            e.dataTransfer.dropEffect = 'none';
+            return;
+          }
+          e.preventDefault();
+          e.dataTransfer.dropEffect = 'copy';
+        }}
+        onDragLeave={(e) => {
+          // Left the canvas (not just moved onto a child element).
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+            setDragged(null);
+            setOverEdge(null);
           }
         }}
         onDrop={editable ? onDrop : undefined}
@@ -483,6 +575,15 @@ function Canvas({ model, catalog, editor, editable, selectedId, selectedEdge, on
         <Background variant={BackgroundVariant.Dots} gap={20} size={1} />
         <Controls showInteractive={false} position="bottom-left" />
         <MiniMap pannable zoomable position="bottom-right" nodeStrokeWidth={2} />
+        {dragged && onInsert && (
+          <Panel position="top-center" className="drop-hint" aria-live="polite">
+            {overEdge && !fits.has(overEdge)
+              ? `${dragged} does not fit into this connection.`
+              : fits.size > 0
+                ? `Drop on a highlighted connection to put ${dragged} in between, or anywhere else to add it.`
+                : `${dragged} fits into none of these connections: drop it anywhere to add it.`}
+          </Panel>
+        )}
       </ReactFlow>
     </ThemeContext.Provider>
   );
@@ -747,6 +848,23 @@ export function App() {
       const added = m?.nodes.find((n) => !before.has(n.id) && n.component === component);
       if (!added) return;
       if (pos) editor.savePositions([{ id: added.id, file: added.file, pos }]);
+      setSelectedEdge(null);
+      setSelectedId(added.id);
+    },
+    [model, editable, editor, catalog],
+  );
+
+  const insertOnEdge = useCallback(
+    async (component: string, edgeId: string, pos: Pos) => {
+      if (!model || !editable || !catalog) return;
+      const edge = model.edges.find((e) => e.id === edgeId);
+      const plan = edge && insertPlan(component, edge, model, catalog);
+      const ins = edge && plan && insertOps(component, edge, plan, model);
+      if (!ins) return editor.notify(`${component} does not fit into this connection.`);
+      const m = await editor.apply(ins.ops);
+      const added = m?.nodes.find((n) => n.id === ins.id);
+      if (!added) return;
+      editor.savePositions([{ id: added.id, file: added.file, pos }]);
       setSelectedEdge(null);
       setSelectedId(added.id);
     },
@@ -1097,6 +1215,7 @@ export function App() {
                 onSelect={setSelectedId}
                 onSelectEdge={setSelectedEdge}
                 onAddAt={(c, p, ctr) => void addAt(c, p, ctr)}
+                onInsert={(c, e, p) => void insertOnEdge(c, e, p)}
                 dark={dark}
               />
             </ReactFlowProvider>

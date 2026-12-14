@@ -97,7 +97,7 @@ export interface BlockRef { name: string; index: number }
 export interface Op {
   op:
     | 'addBlock' | 'removeBlock' | 'renameBlock' | 'setAttr' | 'unsetAttr'
-    | 'connect' | 'disconnect' | 'addNestedBlock' | 'removeNestedBlock' | 'moveNestedBlock';
+    | 'connect' | 'disconnect' | 'replaceRef' | 'addNestedBlock' | 'removeNestedBlock' | 'moveNestedBlock';
   node?: string;
   file?: string;
   scope?: string;

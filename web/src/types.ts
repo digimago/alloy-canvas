@@ -2,7 +2,7 @@
 import { isReceiverType, type Catalog, type Model, type ModelNode } from './api';
 
 /** Base type of an argument: []loki.LogsReceiver -> loki.LogsReceiver. */
-const base = (t: string) => t.replace(/^\[\]/, '').replace(/^map\[string\]/, '');
+export const base = (t: string) => t.replace(/^\[\]/, '').replace(/^map\[string\]/, '');
 
 /** Export types worth a handle (ports that can be wired), excluding plain values and secrets. */
 export function linkableTypes(catalog: Catalog): Set<string> {
