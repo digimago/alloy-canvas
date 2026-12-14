@@ -1,0 +1,64 @@
+// Parsers for the services that are not part of the firewall/WAF comparison.
+// They only add structured metadata. The log line stays as it is.
+
+declare "parse_nginx" {
+	argument "forward_to" { }
+
+	export "receiver" {
+		value = loki.process.default.receiver
+	}
+
+	loki.process "default" {
+		// An anonymous request has "-" as user, which is left out.
+		stage.regex {
+			expression = `^(?P<src_ip>\S+) - (?:-|(?P<user>\S+)) \[`
+		}
+
+		stage.structured_metadata {
+			values = {src_ip = "", user = ""}
+		}
+
+		forward_to = argument.forward_to.value
+	}
+}
+
+// JSON logs of checkout and payments.
+declare "parse_app" {
+	argument "forward_to" { }
+
+	export "receiver" {
+		value = loki.process.default.receiver
+	}
+
+	loki.process "default" {
+		stage.json {
+			expressions = {trace_id = "", user = ""}
+		}
+
+		stage.structured_metadata {
+			values = {trace_id = "", user = ""}
+		}
+
+		forward_to = argument.forward_to.value
+	}
+}
+
+declare "parse_sshd" {
+	argument "forward_to" { }
+
+	export "receiver" {
+		value = loki.process.default.receiver
+	}
+
+	loki.process "default" {
+		stage.regex {
+			expression = `password for (?P<user>\S+) from (?P<src_ip>\S+)`
+		}
+
+		stage.structured_metadata {
+			values = {src_ip = "", user = ""}
+		}
+
+		forward_to = argument.forward_to.value
+	}
+}

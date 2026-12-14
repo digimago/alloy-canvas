@@ -1,0 +1,54 @@
+# Changelog
+
+Notable changes to alloy-canvas. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+The first version.
+
+### Added
+
+- Canvas view of `.alloy` files and module folders, parsed with Grafana Alloy's own parser, with
+  a component catalog generated from Alloy v1.22.1.
+- Editing on the canvas, in the inspector and in a slide-in code panel: add, connect, rename and
+  delete components and change their arguments. Every edit is a minimal change of the text, so
+  comments and formatting stay. Undo and redo.
+- Check with `alloy validate`, a diff of the changes and Deploy as a git commit and push, with an
+  optional deploy key mounted into the container.
+- Projects: a folder with several git repositories is a workspace, with a project picker.
+- New files and folders, rename and delete in the file tree. Renaming updates the import paths
+  in other files and in `alloy-canvas.json`; deleting can also remove the blocks that used what
+  was deleted.
+- Imports (`import.file`, `import.git`) are followed, so imported modules show their arguments
+  and exports.
+- Expand (E): a read-only view of the whole pipeline, with module instances opened up in place.
+- A regex tester: **Test** next to the expression of `stage.regex`, `stage.replace`, `stage.drop`,
+  `stage.multiline` and relabel rules opens it in the code panel. Paste log lines or load a file
+  and see per line what matches, what each group captures and, for relabel rules, the
+  replacement. It runs Go's regular expressions with the rules of each block, as Alloy does.
+  Apply writes the expression back, keeping `…` raw strings.
+- Run sample: the sample through every stage of a `loki.process`, run by the real `alloy`
+  binary, following `forward_to` into the next `loki.process` blocks, also through module
+  instances. Shown block by block and stage by stage with labels, structured metadata and
+  extracted fields, what each stage changed, the lines dropped or joined, and where the chain
+  ends. Errors point at the line in the file.
+- Canvas positions are kept in `~/.alloy-canvas/layouts`, out of the repositories.
+- The code panel and the inspector can be resized by dragging their left edge; the code panel
+  can be maximized.
+- A **?** in the inspector links to the component's or config block's page in the Alloy
+  documentation on grafana.com, for the Alloy version of the catalog.
+- Container image and `make up`/`make play`; `SECURITY.md`, `CONTRIBUTING.md`, this changelog,
+  a code of conduct and CI.
+
+### Security
+
+- The server answers only requests for `localhost`, `127.0.0.1` or `[::1]` (more with `-hosts`),
+  so other web sites cannot reach it through DNS rebinding, and refuses cross-site requests that
+  change something. Pages carry a Content-Security-Policy.
+- `alloy-canvas.json` cannot set loader variables (`LD_*`, `DYLD_*`, `PATH`, …) in `check.env`,
+  and `deploy.remote` / `deploy.branch` must be a remote name and a valid branch.
+- Symlinked `.alloy` files that point outside the project are ignored.
+
+[Unreleased]: https://github.com/digimago/alloy-canvas/commits/main

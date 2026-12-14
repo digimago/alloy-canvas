@@ -1,0 +1,3250 @@
+{
+  "path": "loki-demo/scene-5-end/modules",
+  "alloy": "v1.22.1",
+  "files": [
+    {
+      "path": "loki-demo/scene-5-end/modules/output.alloy",
+      "text": "",
+      "hash": "cdc5fe9320bbecbfaf4ccf0f"
+    },
+    {
+      "path": "loki-demo/scene-5-end/modules/parse_common.alloy",
+      "text": "",
+      "hash": "00bd8ed3cdec3a17dfa3c485"
+    },
+    {
+      "path": "loki-demo/scene-5-end/modules/parse_firewall.alloy",
+      "text": "",
+      "hash": "d776d72f51244a996b2d4543"
+    },
+    {
+      "path": "loki-demo/scene-5-end/modules/parse_waf.alloy",
+      "text": "",
+      "hash": "f84577908ee99f9d72efe4d9"
+    },
+    {
+      "path": "loki-demo/scene-5-end/modules/pipeline.alloy",
+      "text": "",
+      "hash": "dad2081abc1a375db3fdbcf7"
+    },
+    {
+      "path": "loki-demo/scene-5-end/modules/routing.alloy",
+      "text": "",
+      "hash": "10dc575b18767229c1f66d8c"
+    },
+    {
+      "path": "loki-demo/scene-5-end/modules/sources.alloy",
+      "text": "",
+      "hash": "3827c9e1bc1a3a5f04a33eca"
+    }
+  ],
+  "scopes": [
+    {
+      "id": "file:loki-demo/scene-5-end/modules/output.alloy",
+      "kind": "file",
+      "name": "loki-demo/scene-5-end/modules/output.alloy",
+      "file": "loki-demo/scene-5-end/modules/output.alloy"
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/output",
+      "kind": "declare",
+      "name": "output",
+      "file": "loki-demo/scene-5-end/modules/output.alloy",
+      "parent": "file:loki-demo/scene-5-end/modules/output.alloy",
+      "node": "file:loki-demo/scene-5-end/modules/output.alloy/declare.output"
+    },
+    {
+      "id": "file:loki-demo/scene-5-end/modules/parse_common.alloy",
+      "kind": "file",
+      "name": "loki-demo/scene-5-end/modules/parse_common.alloy",
+      "file": "loki-demo/scene-5-end/modules/parse_common.alloy"
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/parse_nginx",
+      "kind": "declare",
+      "name": "parse_nginx",
+      "file": "loki-demo/scene-5-end/modules/parse_common.alloy",
+      "parent": "file:loki-demo/scene-5-end/modules/parse_common.alloy",
+      "node": "file:loki-demo/scene-5-end/modules/parse_common.alloy/declare.parse_nginx"
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/parse_app",
+      "kind": "declare",
+      "name": "parse_app",
+      "file": "loki-demo/scene-5-end/modules/parse_common.alloy",
+      "parent": "file:loki-demo/scene-5-end/modules/parse_common.alloy",
+      "node": "file:loki-demo/scene-5-end/modules/parse_common.alloy/declare.parse_app"
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/parse_sshd",
+      "kind": "declare",
+      "name": "parse_sshd",
+      "file": "loki-demo/scene-5-end/modules/parse_common.alloy",
+      "parent": "file:loki-demo/scene-5-end/modules/parse_common.alloy",
+      "node": "file:loki-demo/scene-5-end/modules/parse_common.alloy/declare.parse_sshd"
+    },
+    {
+      "id": "file:loki-demo/scene-5-end/modules/parse_firewall.alloy",
+      "kind": "file",
+      "name": "loki-demo/scene-5-end/modules/parse_firewall.alloy",
+      "file": "loki-demo/scene-5-end/modules/parse_firewall.alloy"
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/parse_firewall",
+      "kind": "declare",
+      "name": "parse_firewall",
+      "file": "loki-demo/scene-5-end/modules/parse_firewall.alloy",
+      "parent": "file:loki-demo/scene-5-end/modules/parse_firewall.alloy",
+      "node": "file:loki-demo/scene-5-end/modules/parse_firewall.alloy/declare.parse_firewall"
+    },
+    {
+      "id": "file:loki-demo/scene-5-end/modules/parse_waf.alloy",
+      "kind": "file",
+      "name": "loki-demo/scene-5-end/modules/parse_waf.alloy",
+      "file": "loki-demo/scene-5-end/modules/parse_waf.alloy"
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/parse_waf",
+      "kind": "declare",
+      "name": "parse_waf",
+      "file": "loki-demo/scene-5-end/modules/parse_waf.alloy",
+      "parent": "file:loki-demo/scene-5-end/modules/parse_waf.alloy",
+      "node": "file:loki-demo/scene-5-end/modules/parse_waf.alloy/declare.parse_waf"
+    },
+    {
+      "id": "file:loki-demo/scene-5-end/modules/pipeline.alloy",
+      "kind": "file",
+      "name": "loki-demo/scene-5-end/modules/pipeline.alloy",
+      "file": "loki-demo/scene-5-end/modules/pipeline.alloy"
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline",
+      "kind": "declare",
+      "name": "pipeline",
+      "file": "loki-demo/scene-5-end/modules/pipeline.alloy",
+      "parent": "file:loki-demo/scene-5-end/modules/pipeline.alloy",
+      "node": "file:loki-demo/scene-5-end/modules/pipeline.alloy/declare.pipeline"
+    },
+    {
+      "id": "file:loki-demo/scene-5-end/modules/routing.alloy",
+      "kind": "file",
+      "name": "loki-demo/scene-5-end/modules/routing.alloy",
+      "file": "loki-demo/scene-5-end/modules/routing.alloy"
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/routing",
+      "kind": "declare",
+      "name": "routing",
+      "file": "loki-demo/scene-5-end/modules/routing.alloy",
+      "parent": "file:loki-demo/scene-5-end/modules/routing.alloy",
+      "node": "file:loki-demo/scene-5-end/modules/routing.alloy/declare.routing"
+    },
+    {
+      "id": "file:loki-demo/scene-5-end/modules/sources.alloy",
+      "kind": "file",
+      "name": "loki-demo/scene-5-end/modules/sources.alloy",
+      "file": "loki-demo/scene-5-end/modules/sources.alloy"
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/log_source",
+      "kind": "declare",
+      "name": "log_source",
+      "file": "loki-demo/scene-5-end/modules/sources.alloy",
+      "parent": "file:loki-demo/scene-5-end/modules/sources.alloy",
+      "node": "file:loki-demo/scene-5-end/modules/sources.alloy/declare.log_source"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "file:loki-demo/scene-5-end/modules/output.alloy/declare.output",
+      "kind": "declare",
+      "component": "declare",
+      "label": "output",
+      "scope": "file:loki-demo/scene-5-end/modules/output.alloy",
+      "file": "loki-demo/scene-5-end/modules/output.alloy",
+      "range": {
+        "from": 192,
+        "to": 537,
+        "line": 5
+      },
+      "comment": "// Sends everything to Grafana Cloud Loki.\n//\n// The credentials are read here instead of passed as arguments, because the\n// Alloy UI shows the arguments of a custom component in plain text.",
+      "attrs": [],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/output/argument.collector",
+      "kind": "argument",
+      "component": "argument",
+      "label": "collector",
+      "ref": "argument.collector",
+      "scope": "declare:loki-demo/scene-5-end/modules/output",
+      "parent": "file:loki-demo/scene-5-end/modules/output.alloy/declare.output",
+      "file": "loki-demo/scene-5-end/modules/output.alloy",
+      "range": {
+        "from": 212,
+        "to": 236,
+        "line": 6
+      },
+      "attrs": [],
+      "blocks": [],
+      "exports": [
+        "value"
+      ]
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/output/export.receiver",
+      "kind": "export",
+      "component": "export",
+      "label": "receiver",
+      "scope": "declare:loki-demo/scene-5-end/modules/output",
+      "parent": "file:loki-demo/scene-5-end/modules/output.alloy/declare.output",
+      "file": "loki-demo/scene-5-end/modules/output.alloy",
+      "range": {
+        "from": 239,
+        "to": 299,
+        "line": 8
+      },
+      "attrs": [
+        {
+          "name": "value",
+          "kind": "refs",
+          "text": "loki.write.default.receiver",
+          "refs": [
+            "loki.write.default.receiver"
+          ],
+          "range": {
+            "from": 261,
+            "to": 296,
+            "line": 9
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/output/loki.write.default",
+      "kind": "component",
+      "component": "loki.write",
+      "label": "default",
+      "ref": "loki.write.default",
+      "origin": "builtin",
+      "scope": "declare:loki-demo/scene-5-end/modules/output",
+      "parent": "file:loki-demo/scene-5-end/modules/output.alloy/declare.output",
+      "file": "loki-demo/scene-5-end/modules/output.alloy",
+      "range": {
+        "from": 302,
+        "to": 535,
+        "line": 12
+      },
+      "attrs": [
+        {
+          "name": "external_labels",
+          "kind": "expr",
+          "text": "{collector = argument.collector.value}",
+          "refs": [
+            "argument.collector.value"
+          ],
+          "range": {
+            "from": 476,
+            "to": 532,
+            "line": 22
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "endpoint",
+          "index": 0,
+          "range": {
+            "from": 327,
+            "to": 472,
+            "line": 13
+          },
+          "attrs": [
+            {
+              "name": "url",
+              "kind": "expr",
+              "text": "sys.env(\"LOKI_URL\")",
+              "range": {
+                "from": 341,
+                "to": 366,
+                "line": 14
+              }
+            }
+          ],
+          "blocks": [
+            {
+              "name": "basic_auth",
+              "index": 0,
+              "range": {
+                "from": 371,
+                "to": 468,
+                "line": 16
+              },
+              "attrs": [
+                {
+                  "name": "username",
+                  "kind": "expr",
+                  "text": "sys.env(\"LOKI_USERNAME\")",
+                  "range": {
+                    "from": 388,
+                    "to": 423,
+                    "line": 17
+                  }
+                },
+                {
+                  "name": "password",
+                  "kind": "expr",
+                  "text": "sys.env(\"LOKI_PASSWORD\")",
+                  "range": {
+                    "from": 428,
+                    "to": 463,
+                    "line": 18
+                  }
+                }
+              ],
+              "blocks": []
+            }
+          ]
+        }
+      ],
+      "exports": [
+        "receiver"
+      ]
+    },
+    {
+      "id": "file:loki-demo/scene-5-end/modules/parse_common.alloy/declare.parse_nginx",
+      "kind": "declare",
+      "component": "declare",
+      "label": "parse_nginx",
+      "scope": "file:loki-demo/scene-5-end/modules/parse_common.alloy",
+      "file": "loki-demo/scene-5-end/modules/parse_common.alloy",
+      "range": {
+        "from": 146,
+        "to": 549,
+        "line": 4
+      },
+      "attrs": [],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/parse_nginx/argument.forward_to",
+      "kind": "argument",
+      "component": "argument",
+      "label": "forward_to",
+      "ref": "argument.forward_to",
+      "scope": "declare:loki-demo/scene-5-end/modules/parse_nginx",
+      "parent": "file:loki-demo/scene-5-end/modules/parse_common.alloy/declare.parse_nginx",
+      "file": "loki-demo/scene-5-end/modules/parse_common.alloy",
+      "range": {
+        "from": 171,
+        "to": 196,
+        "line": 5
+      },
+      "attrs": [],
+      "blocks": [],
+      "exports": [
+        "value"
+      ]
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/parse_nginx/export.receiver",
+      "kind": "export",
+      "component": "export",
+      "label": "receiver",
+      "scope": "declare:loki-demo/scene-5-end/modules/parse_nginx",
+      "parent": "file:loki-demo/scene-5-end/modules/parse_common.alloy/declare.parse_nginx",
+      "file": "loki-demo/scene-5-end/modules/parse_common.alloy",
+      "range": {
+        "from": 199,
+        "to": 261,
+        "line": 7
+      },
+      "attrs": [
+        {
+          "name": "value",
+          "kind": "refs",
+          "text": "loki.process.default.receiver",
+          "refs": [
+            "loki.process.default.receiver"
+          ],
+          "range": {
+            "from": 221,
+            "to": 258,
+            "line": 8
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/parse_nginx/loki.process.default",
+      "kind": "component",
+      "component": "loki.process",
+      "label": "default",
+      "ref": "loki.process.default",
+      "origin": "builtin",
+      "scope": "declare:loki-demo/scene-5-end/modules/parse_nginx",
+      "parent": "file:loki-demo/scene-5-end/modules/parse_common.alloy/declare.parse_nginx",
+      "file": "loki-demo/scene-5-end/modules/parse_common.alloy",
+      "range": {
+        "from": 264,
+        "to": 547,
+        "line": 11
+      },
+      "attrs": [
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "argument.forward_to.value",
+          "refs": [
+            "argument.forward_to.value"
+          ],
+          "range": {
+            "from": 506,
+            "to": 544,
+            "line": 21
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "stage.regex",
+          "index": 0,
+          "range": {
+            "from": 353,
+            "to": 430,
+            "line": 13
+          },
+          "comment": "// An anonymous request has \"-\" as user, which is left out.",
+          "attrs": [
+            {
+              "name": "expression",
+              "kind": "value",
+              "text": "`^(?P\u003csrc_ip\u003e\\S+) - (?:-|(?P\u003cuser\u003e\\S+)) \\[`",
+              "range": {
+                "from": 370,
+                "to": 426,
+                "line": 14
+              }
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "stage.structured_metadata",
+          "index": 0,
+          "range": {
+            "from": 434,
+            "to": 502,
+            "line": 17
+          },
+          "attrs": [
+            {
+              "name": "values",
+              "kind": "value",
+              "text": "{src_ip = \"\", user = \"\"}",
+              "range": {
+                "from": 465,
+                "to": 498,
+                "line": 18
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "receiver"
+      ]
+    },
+    {
+      "id": "file:loki-demo/scene-5-end/modules/parse_common.alloy/declare.parse_app",
+      "kind": "declare",
+      "component": "declare",
+      "label": "parse_app",
+      "scope": "file:loki-demo/scene-5-end/modules/parse_common.alloy",
+      "file": "loki-demo/scene-5-end/modules/parse_common.alloy",
+      "range": {
+        "from": 590,
+        "to": 914,
+        "line": 26
+      },
+      "comment": "// JSON logs of checkout and payments.",
+      "attrs": [],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/parse_app/argument.forward_to",
+      "kind": "argument",
+      "component": "argument",
+      "label": "forward_to",
+      "ref": "argument.forward_to",
+      "scope": "declare:loki-demo/scene-5-end/modules/parse_app",
+      "parent": "file:loki-demo/scene-5-end/modules/parse_common.alloy/declare.parse_app",
+      "file": "loki-demo/scene-5-end/modules/parse_common.alloy",
+      "range": {
+        "from": 613,
+        "to": 638,
+        "line": 27
+      },
+      "attrs": [],
+      "blocks": [],
+      "exports": [
+        "value"
+      ]
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/parse_app/export.receiver",
+      "kind": "export",
+      "component": "export",
+      "label": "receiver",
+      "scope": "declare:loki-demo/scene-5-end/modules/parse_app",
+      "parent": "file:loki-demo/scene-5-end/modules/parse_common.alloy/declare.parse_app",
+      "file": "loki-demo/scene-5-end/modules/parse_common.alloy",
+      "range": {
+        "from": 641,
+        "to": 703,
+        "line": 29
+      },
+      "attrs": [
+        {
+          "name": "value",
+          "kind": "refs",
+          "text": "loki.process.default.receiver",
+          "refs": [
+            "loki.process.default.receiver"
+          ],
+          "range": {
+            "from": 663,
+            "to": 700,
+            "line": 30
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/parse_app/loki.process.default",
+      "kind": "component",
+      "component": "loki.process",
+      "label": "default",
+      "ref": "loki.process.default",
+      "origin": "builtin",
+      "scope": "declare:loki-demo/scene-5-end/modules/parse_app",
+      "parent": "file:loki-demo/scene-5-end/modules/parse_common.alloy/declare.parse_app",
+      "file": "loki-demo/scene-5-end/modules/parse_common.alloy",
+      "range": {
+        "from": 706,
+        "to": 912,
+        "line": 33
+      },
+      "attrs": [
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "argument.forward_to.value",
+          "refs": [
+            "argument.forward_to.value"
+          ],
+          "range": {
+            "from": 871,
+            "to": 909,
+            "line": 42
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "stage.json",
+          "index": 0,
+          "range": {
+            "from": 733,
+            "to": 793,
+            "line": 34
+          },
+          "attrs": [
+            {
+              "name": "expressions",
+              "kind": "value",
+              "text": "{trace_id = \"\", user = \"\"}",
+              "range": {
+                "from": 749,
+                "to": 789,
+                "line": 35
+              }
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "stage.structured_metadata",
+          "index": 0,
+          "range": {
+            "from": 797,
+            "to": 867,
+            "line": 38
+          },
+          "attrs": [
+            {
+              "name": "values",
+              "kind": "value",
+              "text": "{trace_id = \"\", user = \"\"}",
+              "range": {
+                "from": 828,
+                "to": 863,
+                "line": 39
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "receiver"
+      ]
+    },
+    {
+      "id": "file:loki-demo/scene-5-end/modules/parse_common.alloy/declare.parse_sshd",
+      "kind": "declare",
+      "component": "declare",
+      "label": "parse_sshd",
+      "scope": "file:loki-demo/scene-5-end/modules/parse_common.alloy",
+      "file": "loki-demo/scene-5-end/modules/parse_common.alloy",
+      "range": {
+        "from": 916,
+        "to": 1262,
+        "line": 46
+      },
+      "attrs": [],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/parse_sshd/argument.forward_to",
+      "kind": "argument",
+      "component": "argument",
+      "label": "forward_to",
+      "ref": "argument.forward_to",
+      "scope": "declare:loki-demo/scene-5-end/modules/parse_sshd",
+      "parent": "file:loki-demo/scene-5-end/modules/parse_common.alloy/declare.parse_sshd",
+      "file": "loki-demo/scene-5-end/modules/parse_common.alloy",
+      "range": {
+        "from": 940,
+        "to": 965,
+        "line": 47
+      },
+      "attrs": [],
+      "blocks": [],
+      "exports": [
+        "value"
+      ]
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/parse_sshd/export.receiver",
+      "kind": "export",
+      "component": "export",
+      "label": "receiver",
+      "scope": "declare:loki-demo/scene-5-end/modules/parse_sshd",
+      "parent": "file:loki-demo/scene-5-end/modules/parse_common.alloy/declare.parse_sshd",
+      "file": "loki-demo/scene-5-end/modules/parse_common.alloy",
+      "range": {
+        "from": 968,
+        "to": 1030,
+        "line": 49
+      },
+      "attrs": [
+        {
+          "name": "value",
+          "kind": "refs",
+          "text": "loki.process.default.receiver",
+          "refs": [
+            "loki.process.default.receiver"
+          ],
+          "range": {
+            "from": 990,
+            "to": 1027,
+            "line": 50
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/parse_sshd/loki.process.default",
+      "kind": "component",
+      "component": "loki.process",
+      "label": "default",
+      "ref": "loki.process.default",
+      "origin": "builtin",
+      "scope": "declare:loki-demo/scene-5-end/modules/parse_sshd",
+      "parent": "file:loki-demo/scene-5-end/modules/parse_common.alloy/declare.parse_sshd",
+      "file": "loki-demo/scene-5-end/modules/parse_common.alloy",
+      "range": {
+        "from": 1033,
+        "to": 1260,
+        "line": 53
+      },
+      "attrs": [
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "argument.forward_to.value",
+          "refs": [
+            "argument.forward_to.value"
+          ],
+          "range": {
+            "from": 1219,
+            "to": 1257,
+            "line": 62
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "stage.regex",
+          "index": 0,
+          "range": {
+            "from": 1060,
+            "to": 1143,
+            "line": 54
+          },
+          "attrs": [
+            {
+              "name": "expression",
+              "kind": "value",
+              "text": "`password for (?P\u003cuser\u003e\\S+) from (?P\u003csrc_ip\u003e\\S+)`",
+              "range": {
+                "from": 1077,
+                "to": 1139,
+                "line": 55
+              }
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "stage.structured_metadata",
+          "index": 0,
+          "range": {
+            "from": 1147,
+            "to": 1215,
+            "line": 58
+          },
+          "attrs": [
+            {
+              "name": "values",
+              "kind": "value",
+              "text": "{src_ip = \"\", user = \"\"}",
+              "range": {
+                "from": 1178,
+                "to": 1211,
+                "line": 59
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "receiver"
+      ]
+    },
+    {
+      "id": "file:loki-demo/scene-5-end/modules/parse_firewall.alloy/declare.parse_firewall",
+      "kind": "declare",
+      "component": "declare",
+      "label": "parse_firewall",
+      "scope": "file:loki-demo/scene-5-end/modules/parse_firewall.alloy",
+      "file": "loki-demo/scene-5-end/modules/parse_firewall.alloy",
+      "range": {
+        "from": 101,
+        "to": 544,
+        "line": 3
+      },
+      "comment": "// Firewall logs are logfmt:\n//   src=203.0.113.7 dst=10.0.1.12 dport=443 action=deny rule=geo-block",
+      "attrs": [],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/parse_firewall/argument.forward_to",
+      "kind": "argument",
+      "component": "argument",
+      "label": "forward_to",
+      "ref": "argument.forward_to",
+      "scope": "declare:loki-demo/scene-5-end/modules/parse_firewall",
+      "parent": "file:loki-demo/scene-5-end/modules/parse_firewall.alloy/declare.parse_firewall",
+      "file": "loki-demo/scene-5-end/modules/parse_firewall.alloy",
+      "range": {
+        "from": 129,
+        "to": 154,
+        "line": 4
+      },
+      "attrs": [],
+      "blocks": [],
+      "exports": [
+        "value"
+      ]
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/parse_firewall/export.receiver",
+      "kind": "export",
+      "component": "export",
+      "label": "receiver",
+      "scope": "declare:loki-demo/scene-5-end/modules/parse_firewall",
+      "parent": "file:loki-demo/scene-5-end/modules/parse_firewall.alloy/declare.parse_firewall",
+      "file": "loki-demo/scene-5-end/modules/parse_firewall.alloy",
+      "range": {
+        "from": 157,
+        "to": 219,
+        "line": 6
+      },
+      "attrs": [
+        {
+          "name": "value",
+          "kind": "refs",
+          "text": "loki.process.default.receiver",
+          "refs": [
+            "loki.process.default.receiver"
+          ],
+          "range": {
+            "from": 179,
+            "to": 216,
+            "line": 7
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/parse_firewall/loki.process.default",
+      "kind": "component",
+      "component": "loki.process",
+      "label": "default",
+      "ref": "loki.process.default",
+      "origin": "builtin",
+      "scope": "declare:loki-demo/scene-5-end/modules/parse_firewall",
+      "parent": "file:loki-demo/scene-5-end/modules/parse_firewall.alloy/declare.parse_firewall",
+      "file": "loki-demo/scene-5-end/modules/parse_firewall.alloy",
+      "range": {
+        "from": 222,
+        "to": 542,
+        "line": 10
+      },
+      "attrs": [
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "argument.forward_to.value",
+          "refs": [
+            "argument.forward_to.value"
+          ],
+          "range": {
+            "from": 501,
+            "to": 539,
+            "line": 24
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "stage.logfmt",
+          "index": 0,
+          "range": {
+            "from": 309,
+            "to": 410,
+            "line": 12
+          },
+          "comment": "// Left: our field name. Right: the name in the log line.",
+          "attrs": [
+            {
+              "name": "mapping",
+              "kind": "value",
+              "text": "{\n\t\t\t\tsrc_ip = \"src\",\n\t\t\t\tdst_ip = \"dst\",\n\t\t\t\taction = \"action\",\n\t\t\t}",
+              "range": {
+                "from": 327,
+                "to": 406,
+                "line": 13
+              }
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "stage.structured_metadata",
+          "index": 0,
+          "range": {
+            "from": 414,
+            "to": 497,
+            "line": 20
+          },
+          "attrs": [
+            {
+              "name": "values",
+              "kind": "value",
+              "text": "{src_ip = \"\", dst_ip = \"\", action = \"\"}",
+              "range": {
+                "from": 445,
+                "to": 493,
+                "line": 21
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "receiver"
+      ]
+    },
+    {
+      "id": "file:loki-demo/scene-5-end/modules/parse_waf.alloy/declare.parse_waf",
+      "kind": "declare",
+      "component": "declare",
+      "label": "parse_waf",
+      "scope": "file:loki-demo/scene-5-end/modules/parse_waf.alloy",
+      "file": "loki-demo/scene-5-end/modules/parse_waf.alloy",
+      "range": {
+        "from": 164,
+        "to": 803,
+        "line": 3
+      },
+      "comment": "// WAF logs are CEF, a header with pipes followed by key=value pairs:\n//   CEF:0|Acme|WebShield|2.1|942100|SQL Injection|8|src=... dst=... dpt=443 act=deny msg=...",
+      "attrs": [],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/parse_waf/argument.forward_to",
+      "kind": "argument",
+      "component": "argument",
+      "label": "forward_to",
+      "ref": "argument.forward_to",
+      "scope": "declare:loki-demo/scene-5-end/modules/parse_waf",
+      "parent": "file:loki-demo/scene-5-end/modules/parse_waf.alloy/declare.parse_waf",
+      "file": "loki-demo/scene-5-end/modules/parse_waf.alloy",
+      "range": {
+        "from": 187,
+        "to": 212,
+        "line": 4
+      },
+      "attrs": [],
+      "blocks": [],
+      "exports": [
+        "value"
+      ]
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/parse_waf/export.receiver",
+      "kind": "export",
+      "component": "export",
+      "label": "receiver",
+      "scope": "declare:loki-demo/scene-5-end/modules/parse_waf",
+      "parent": "file:loki-demo/scene-5-end/modules/parse_waf.alloy/declare.parse_waf",
+      "file": "loki-demo/scene-5-end/modules/parse_waf.alloy",
+      "range": {
+        "from": 215,
+        "to": 277,
+        "line": 6
+      },
+      "attrs": [
+        {
+          "name": "value",
+          "kind": "refs",
+          "text": "loki.process.default.receiver",
+          "refs": [
+            "loki.process.default.receiver"
+          ],
+          "range": {
+            "from": 237,
+            "to": 274,
+            "line": 7
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/parse_waf/loki.process.default",
+      "kind": "component",
+      "component": "loki.process",
+      "label": "default",
+      "ref": "loki.process.default",
+      "origin": "builtin",
+      "scope": "declare:loki-demo/scene-5-end/modules/parse_waf",
+      "parent": "file:loki-demo/scene-5-end/modules/parse_waf.alloy/declare.parse_waf",
+      "file": "loki-demo/scene-5-end/modules/parse_waf.alloy",
+      "range": {
+        "from": 280,
+        "to": 801,
+        "line": 10
+      },
+      "attrs": [
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "argument.forward_to.value",
+          "refs": [
+            "argument.forward_to.value"
+          ],
+          "range": {
+            "from": 760,
+            "to": 798,
+            "line": 27
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "stage.pattern",
+          "index": 0,
+          "range": {
+            "from": 334,
+            "to": 412,
+            "line": 12
+          },
+          "comment": "// Split off the header.",
+          "attrs": [
+            {
+              "name": "pattern",
+              "kind": "value",
+              "text": "\"CEF:\u003c_\u003e|\u003c_\u003e|\u003c_\u003e|\u003c_\u003e|\u003c_\u003e|\u003c_\u003e|\u003c_\u003e|\u003cextension\u003e\"",
+              "range": {
+                "from": 353,
+                "to": 408,
+                "line": 13
+              }
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "stage.regex",
+          "index": 0,
+          "range": {
+            "from": 544,
+            "to": 669,
+            "line": 18
+          },
+          "comment": "// Same field names as the firewall. logfmt does not work here, because\n\t\t// the value of msg contains spaces without quotes.",
+          "attrs": [
+            {
+              "name": "source",
+              "kind": "value",
+              "text": "\"extension\"",
+              "range": {
+                "from": 561,
+                "to": 585,
+                "line": 19
+              }
+            },
+            {
+              "name": "expression",
+              "kind": "value",
+              "text": "`src=(?P\u003csrc_ip\u003e\\S+) dst=(?P\u003cdst_ip\u003e\\S+) .*act=(?P\u003caction\u003e\\S+)`",
+              "range": {
+                "from": 589,
+                "to": 665,
+                "line": 20
+              }
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "stage.structured_metadata",
+          "index": 0,
+          "range": {
+            "from": 673,
+            "to": 756,
+            "line": 23
+          },
+          "attrs": [
+            {
+              "name": "values",
+              "kind": "value",
+              "text": "{src_ip = \"\", dst_ip = \"\", action = \"\"}",
+              "range": {
+                "from": 704,
+                "to": 752,
+                "line": 24
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "receiver"
+      ]
+    },
+    {
+      "id": "file:loki-demo/scene-5-end/modules/pipeline.alloy/declare.pipeline",
+      "kind": "declare",
+      "component": "declare",
+      "label": "pipeline",
+      "scope": "file:loki-demo/scene-5-end/modules/pipeline.alloy",
+      "file": "loki-demo/scene-5-end/modules/pipeline.alloy",
+      "range": {
+        "from": 148,
+        "to": 1970,
+        "line": 3
+      },
+      "comment": "// Connects the other modules. This is the only component the bootstrap\n// configs use, so a push to this repository can change the whole pipeline.",
+      "attrs": [],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/argument.collector",
+      "kind": "argument",
+      "component": "argument",
+      "label": "collector",
+      "ref": "argument.collector",
+      "scope": "declare:loki-demo/scene-5-end/modules/pipeline",
+      "parent": "file:loki-demo/scene-5-end/modules/pipeline.alloy/declare.pipeline",
+      "file": "loki-demo/scene-5-end/modules/pipeline.alloy",
+      "range": {
+        "from": 170,
+        "to": 194,
+        "line": 4
+      },
+      "attrs": [],
+      "blocks": [],
+      "exports": [
+        "value"
+      ]
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/argument.log_dir",
+      "kind": "argument",
+      "component": "argument",
+      "label": "log_dir",
+      "ref": "argument.log_dir",
+      "scope": "declare:loki-demo/scene-5-end/modules/pipeline",
+      "parent": "file:loki-demo/scene-5-end/modules/pipeline.alloy/declare.pipeline",
+      "file": "loki-demo/scene-5-end/modules/pipeline.alloy",
+      "range": {
+        "from": 197,
+        "to": 219,
+        "line": 6
+      },
+      "attrs": [],
+      "blocks": [],
+      "exports": [
+        "value"
+      ]
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.nginx",
+      "kind": "component",
+      "component": "log_source",
+      "label": "nginx",
+      "ref": "log_source.nginx",
+      "origin": "custom",
+      "scope": "declare:loki-demo/scene-5-end/modules/pipeline",
+      "parent": "file:loki-demo/scene-5-end/modules/pipeline.alloy/declare.pipeline",
+      "file": "loki-demo/scene-5-end/modules/pipeline.alloy",
+      "range": {
+        "from": 239,
+        "to": 411,
+        "line": 10
+      },
+      "attrs": [
+        {
+          "name": "log_dir",
+          "kind": "refs",
+          "text": "argument.log_dir.value",
+          "refs": [
+            "argument.log_dir.value"
+          ],
+          "range": {
+            "from": 262,
+            "to": 297,
+            "line": 11
+          }
+        },
+        {
+          "name": "domain",
+          "kind": "value",
+          "text": "\"web\"",
+          "range": {
+            "from": 300,
+            "to": 318,
+            "line": 12
+          }
+        },
+        {
+          "name": "service",
+          "kind": "value",
+          "text": "\"nginx\"",
+          "range": {
+            "from": 321,
+            "to": 341,
+            "line": 13
+          }
+        },
+        {
+          "name": "host",
+          "kind": "value",
+          "text": "\"web\"",
+          "range": {
+            "from": 344,
+            "to": 362,
+            "line": 14
+          }
+        },
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[parse_nginx.default.receiver]",
+          "refs": [
+            "parse_nginx.default.receiver"
+          ],
+          "range": {
+            "from": 365,
+            "to": 408,
+            "line": 15
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": [],
+      "arguments": [
+        "log_dir",
+        "domain",
+        "service",
+        "host",
+        "forward_to"
+      ],
+      "defined": "loki-demo/scene-5-end/modules/sources.alloy"
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/parse_nginx.default",
+      "kind": "component",
+      "component": "parse_nginx",
+      "label": "default",
+      "ref": "parse_nginx.default",
+      "origin": "custom",
+      "scope": "declare:loki-demo/scene-5-end/modules/pipeline",
+      "parent": "file:loki-demo/scene-5-end/modules/pipeline.alloy/declare.pipeline",
+      "file": "loki-demo/scene-5-end/modules/pipeline.alloy",
+      "range": {
+        "from": 414,
+        "to": 487,
+        "line": 18
+      },
+      "attrs": [
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[loki.process.collect.receiver]",
+          "refs": [
+            "loki.process.collect.receiver"
+          ],
+          "range": {
+            "from": 440,
+            "to": 484,
+            "line": 19
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": [
+        "receiver"
+      ],
+      "arguments": [
+        "forward_to"
+      ],
+      "defined": "loki-demo/scene-5-end/modules/parse_common.alloy"
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.checkout",
+      "kind": "component",
+      "component": "log_source",
+      "label": "checkout",
+      "ref": "log_source.checkout",
+      "origin": "custom",
+      "scope": "declare:loki-demo/scene-5-end/modules/pipeline",
+      "parent": "file:loki-demo/scene-5-end/modules/pipeline.alloy/declare.pipeline",
+      "file": "loki-demo/scene-5-end/modules/pipeline.alloy",
+      "range": {
+        "from": 507,
+        "to": 683,
+        "line": 24
+      },
+      "attrs": [
+        {
+          "name": "log_dir",
+          "kind": "refs",
+          "text": "argument.log_dir.value",
+          "refs": [
+            "argument.log_dir.value"
+          ],
+          "range": {
+            "from": 533,
+            "to": 568,
+            "line": 25
+          }
+        },
+        {
+          "name": "domain",
+          "kind": "value",
+          "text": "\"app\"",
+          "range": {
+            "from": 571,
+            "to": 589,
+            "line": 26
+          }
+        },
+        {
+          "name": "service",
+          "kind": "value",
+          "text": "\"checkout\"",
+          "range": {
+            "from": 592,
+            "to": 615,
+            "line": 27
+          }
+        },
+        {
+          "name": "host",
+          "kind": "value",
+          "text": "\"app\"",
+          "range": {
+            "from": 618,
+            "to": 636,
+            "line": 28
+          }
+        },
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[parse_app.default.receiver]",
+          "refs": [
+            "parse_app.default.receiver"
+          ],
+          "range": {
+            "from": 639,
+            "to": 680,
+            "line": 29
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": [],
+      "arguments": [
+        "log_dir",
+        "domain",
+        "service",
+        "host",
+        "forward_to"
+      ],
+      "defined": "loki-demo/scene-5-end/modules/sources.alloy"
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.payments",
+      "kind": "component",
+      "component": "log_source",
+      "label": "payments",
+      "ref": "log_source.payments",
+      "origin": "custom",
+      "scope": "declare:loki-demo/scene-5-end/modules/pipeline",
+      "parent": "file:loki-demo/scene-5-end/modules/pipeline.alloy/declare.pipeline",
+      "file": "loki-demo/scene-5-end/modules/pipeline.alloy",
+      "range": {
+        "from": 686,
+        "to": 862,
+        "line": 32
+      },
+      "attrs": [
+        {
+          "name": "log_dir",
+          "kind": "refs",
+          "text": "argument.log_dir.value",
+          "refs": [
+            "argument.log_dir.value"
+          ],
+          "range": {
+            "from": 712,
+            "to": 747,
+            "line": 33
+          }
+        },
+        {
+          "name": "domain",
+          "kind": "value",
+          "text": "\"app\"",
+          "range": {
+            "from": 750,
+            "to": 768,
+            "line": 34
+          }
+        },
+        {
+          "name": "service",
+          "kind": "value",
+          "text": "\"payments\"",
+          "range": {
+            "from": 771,
+            "to": 794,
+            "line": 35
+          }
+        },
+        {
+          "name": "host",
+          "kind": "value",
+          "text": "\"app\"",
+          "range": {
+            "from": 797,
+            "to": 815,
+            "line": 36
+          }
+        },
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[parse_app.default.receiver]",
+          "refs": [
+            "parse_app.default.receiver"
+          ],
+          "range": {
+            "from": 818,
+            "to": 859,
+            "line": 37
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": [],
+      "arguments": [
+        "log_dir",
+        "domain",
+        "service",
+        "host",
+        "forward_to"
+      ],
+      "defined": "loki-demo/scene-5-end/modules/sources.alloy"
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/parse_app.default",
+      "kind": "component",
+      "component": "parse_app",
+      "label": "default",
+      "ref": "parse_app.default",
+      "origin": "custom",
+      "scope": "declare:loki-demo/scene-5-end/modules/pipeline",
+      "parent": "file:loki-demo/scene-5-end/modules/pipeline.alloy/declare.pipeline",
+      "file": "loki-demo/scene-5-end/modules/pipeline.alloy",
+      "range": {
+        "from": 865,
+        "to": 936,
+        "line": 40
+      },
+      "attrs": [
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[loki.process.collect.receiver]",
+          "refs": [
+            "loki.process.collect.receiver"
+          ],
+          "range": {
+            "from": 889,
+            "to": 933,
+            "line": 41
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": [
+        "receiver"
+      ],
+      "arguments": [
+        "forward_to"
+      ],
+      "defined": "loki-demo/scene-5-end/modules/parse_common.alloy"
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.firewall",
+      "kind": "component",
+      "component": "log_source",
+      "label": "firewall",
+      "ref": "log_source.firewall",
+      "origin": "custom",
+      "scope": "declare:loki-demo/scene-5-end/modules/pipeline",
+      "parent": "file:loki-demo/scene-5-end/modules/pipeline.alloy/declare.pipeline",
+      "file": "loki-demo/scene-5-end/modules/pipeline.alloy",
+      "range": {
+        "from": 958,
+        "to": 1140,
+        "line": 46
+      },
+      "attrs": [
+        {
+          "name": "log_dir",
+          "kind": "refs",
+          "text": "argument.log_dir.value",
+          "refs": [
+            "argument.log_dir.value"
+          ],
+          "range": {
+            "from": 984,
+            "to": 1019,
+            "line": 47
+          }
+        },
+        {
+          "name": "domain",
+          "kind": "value",
+          "text": "\"infra\"",
+          "range": {
+            "from": 1022,
+            "to": 1042,
+            "line": 48
+          }
+        },
+        {
+          "name": "service",
+          "kind": "value",
+          "text": "\"firewall\"",
+          "range": {
+            "from": 1045,
+            "to": 1068,
+            "line": 49
+          }
+        },
+        {
+          "name": "host",
+          "kind": "value",
+          "text": "\"fw\"",
+          "range": {
+            "from": 1071,
+            "to": 1088,
+            "line": 50
+          }
+        },
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[parse_firewall.default.receiver]",
+          "refs": [
+            "parse_firewall.default.receiver"
+          ],
+          "range": {
+            "from": 1091,
+            "to": 1137,
+            "line": 51
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": [],
+      "arguments": [
+        "log_dir",
+        "domain",
+        "service",
+        "host",
+        "forward_to"
+      ],
+      "defined": "loki-demo/scene-5-end/modules/sources.alloy"
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/parse_firewall.default",
+      "kind": "component",
+      "component": "parse_firewall",
+      "label": "default",
+      "ref": "parse_firewall.default",
+      "origin": "custom",
+      "scope": "declare:loki-demo/scene-5-end/modules/pipeline",
+      "parent": "file:loki-demo/scene-5-end/modules/pipeline.alloy/declare.pipeline",
+      "file": "loki-demo/scene-5-end/modules/pipeline.alloy",
+      "range": {
+        "from": 1143,
+        "to": 1219,
+        "line": 54
+      },
+      "attrs": [
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[loki.process.collect.receiver]",
+          "refs": [
+            "loki.process.collect.receiver"
+          ],
+          "range": {
+            "from": 1172,
+            "to": 1216,
+            "line": 55
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": [
+        "receiver"
+      ],
+      "arguments": [
+        "forward_to"
+      ],
+      "defined": "loki-demo/scene-5-end/modules/parse_firewall.alloy"
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.waf",
+      "kind": "component",
+      "component": "log_source",
+      "label": "waf",
+      "ref": "log_source.waf",
+      "origin": "custom",
+      "scope": "declare:loki-demo/scene-5-end/modules/pipeline",
+      "parent": "file:loki-demo/scene-5-end/modules/pipeline.alloy/declare.pipeline",
+      "file": "loki-demo/scene-5-end/modules/pipeline.alloy",
+      "range": {
+        "from": 1222,
+        "to": 1390,
+        "line": 58
+      },
+      "attrs": [
+        {
+          "name": "log_dir",
+          "kind": "refs",
+          "text": "argument.log_dir.value",
+          "refs": [
+            "argument.log_dir.value"
+          ],
+          "range": {
+            "from": 1243,
+            "to": 1278,
+            "line": 59
+          }
+        },
+        {
+          "name": "domain",
+          "kind": "value",
+          "text": "\"infra\"",
+          "range": {
+            "from": 1281,
+            "to": 1301,
+            "line": 60
+          }
+        },
+        {
+          "name": "service",
+          "kind": "value",
+          "text": "\"waf\"",
+          "range": {
+            "from": 1304,
+            "to": 1322,
+            "line": 61
+          }
+        },
+        {
+          "name": "host",
+          "kind": "value",
+          "text": "\"waf\"",
+          "range": {
+            "from": 1325,
+            "to": 1343,
+            "line": 62
+          }
+        },
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[parse_waf.default.receiver]",
+          "refs": [
+            "parse_waf.default.receiver"
+          ],
+          "range": {
+            "from": 1346,
+            "to": 1387,
+            "line": 63
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": [],
+      "arguments": [
+        "log_dir",
+        "domain",
+        "service",
+        "host",
+        "forward_to"
+      ],
+      "defined": "loki-demo/scene-5-end/modules/sources.alloy"
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/parse_waf.default",
+      "kind": "component",
+      "component": "parse_waf",
+      "label": "default",
+      "ref": "parse_waf.default",
+      "origin": "custom",
+      "scope": "declare:loki-demo/scene-5-end/modules/pipeline",
+      "parent": "file:loki-demo/scene-5-end/modules/pipeline.alloy/declare.pipeline",
+      "file": "loki-demo/scene-5-end/modules/pipeline.alloy",
+      "range": {
+        "from": 1393,
+        "to": 1464,
+        "line": 66
+      },
+      "attrs": [
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[loki.process.collect.receiver]",
+          "refs": [
+            "loki.process.collect.receiver"
+          ],
+          "range": {
+            "from": 1417,
+            "to": 1461,
+            "line": 67
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": [
+        "receiver"
+      ],
+      "arguments": [
+        "forward_to"
+      ],
+      "defined": "loki-demo/scene-5-end/modules/parse_waf.alloy"
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.sshd",
+      "kind": "component",
+      "component": "log_source",
+      "label": "sshd",
+      "ref": "log_source.sshd",
+      "origin": "custom",
+      "scope": "declare:loki-demo/scene-5-end/modules/pipeline",
+      "parent": "file:loki-demo/scene-5-end/modules/pipeline.alloy/declare.pipeline",
+      "file": "loki-demo/scene-5-end/modules/pipeline.alloy",
+      "range": {
+        "from": 1467,
+        "to": 1642,
+        "line": 70
+      },
+      "attrs": [
+        {
+          "name": "log_dir",
+          "kind": "refs",
+          "text": "argument.log_dir.value",
+          "refs": [
+            "argument.log_dir.value"
+          ],
+          "range": {
+            "from": 1489,
+            "to": 1524,
+            "line": 71
+          }
+        },
+        {
+          "name": "domain",
+          "kind": "value",
+          "text": "\"infra\"",
+          "range": {
+            "from": 1527,
+            "to": 1547,
+            "line": 72
+          }
+        },
+        {
+          "name": "service",
+          "kind": "value",
+          "text": "\"sshd\"",
+          "range": {
+            "from": 1550,
+            "to": 1569,
+            "line": 73
+          }
+        },
+        {
+          "name": "host",
+          "kind": "value",
+          "text": "\"bastion\"",
+          "range": {
+            "from": 1572,
+            "to": 1594,
+            "line": 74
+          }
+        },
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[parse_sshd.default.receiver]",
+          "refs": [
+            "parse_sshd.default.receiver"
+          ],
+          "range": {
+            "from": 1597,
+            "to": 1639,
+            "line": 75
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": [],
+      "arguments": [
+        "log_dir",
+        "domain",
+        "service",
+        "host",
+        "forward_to"
+      ],
+      "defined": "loki-demo/scene-5-end/modules/sources.alloy"
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/parse_sshd.default",
+      "kind": "component",
+      "component": "parse_sshd",
+      "label": "default",
+      "ref": "parse_sshd.default",
+      "origin": "custom",
+      "scope": "declare:loki-demo/scene-5-end/modules/pipeline",
+      "parent": "file:loki-demo/scene-5-end/modules/pipeline.alloy/declare.pipeline",
+      "file": "loki-demo/scene-5-end/modules/pipeline.alloy",
+      "range": {
+        "from": 1645,
+        "to": 1717,
+        "line": 78
+      },
+      "attrs": [
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[loki.process.collect.receiver]",
+          "refs": [
+            "loki.process.collect.receiver"
+          ],
+          "range": {
+            "from": 1670,
+            "to": 1714,
+            "line": 79
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": [
+        "receiver"
+      ],
+      "arguments": [
+        "forward_to"
+      ],
+      "defined": "loki-demo/scene-5-end/modules/parse_common.alloy"
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/loki.process.collect",
+      "kind": "component",
+      "component": "loki.process",
+      "label": "collect",
+      "ref": "loki.process.collect",
+      "origin": "builtin",
+      "scope": "declare:loki-demo/scene-5-end/modules/pipeline",
+      "parent": "file:loki-demo/scene-5-end/modules/pipeline.alloy/declare.pipeline",
+      "file": "loki-demo/scene-5-end/modules/pipeline.alloy",
+      "range": {
+        "from": 1770,
+        "to": 1839,
+        "line": 85
+      },
+      "comment": "// All logs come together here.",
+      "attrs": [
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[routing.default.receiver]",
+          "refs": [
+            "routing.default.receiver"
+          ],
+          "range": {
+            "from": 1797,
+            "to": 1836,
+            "line": 86
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": [
+        "receiver"
+      ]
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/routing.default",
+      "kind": "component",
+      "component": "routing",
+      "label": "default",
+      "ref": "routing.default",
+      "origin": "custom",
+      "scope": "declare:loki-demo/scene-5-end/modules/pipeline",
+      "parent": "file:loki-demo/scene-5-end/modules/pipeline.alloy/declare.pipeline",
+      "file": "loki-demo/scene-5-end/modules/pipeline.alloy",
+      "range": {
+        "from": 1842,
+        "to": 1905,
+        "line": 89
+      },
+      "attrs": [
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[output.default.receiver]",
+          "refs": [
+            "output.default.receiver"
+          ],
+          "range": {
+            "from": 1864,
+            "to": 1902,
+            "line": 90
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": [
+        "receiver"
+      ],
+      "arguments": [
+        "forward_to"
+      ],
+      "defined": "loki-demo/scene-5-end/modules/routing.alloy"
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/output.default",
+      "kind": "component",
+      "component": "output",
+      "label": "default",
+      "ref": "output.default",
+      "origin": "custom",
+      "scope": "declare:loki-demo/scene-5-end/modules/pipeline",
+      "parent": "file:loki-demo/scene-5-end/modules/pipeline.alloy/declare.pipeline",
+      "file": "loki-demo/scene-5-end/modules/pipeline.alloy",
+      "range": {
+        "from": 1908,
+        "to": 1968,
+        "line": 93
+      },
+      "attrs": [
+        {
+          "name": "collector",
+          "kind": "refs",
+          "text": "argument.collector.value",
+          "refs": [
+            "argument.collector.value"
+          ],
+          "range": {
+            "from": 1929,
+            "to": 1965,
+            "line": 94
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": [
+        "receiver"
+      ],
+      "arguments": [
+        "collector"
+      ],
+      "defined": "loki-demo/scene-5-end/modules/output.alloy"
+    },
+    {
+      "id": "file:loki-demo/scene-5-end/modules/routing.alloy/declare.routing",
+      "kind": "declare",
+      "component": "declare",
+      "label": "routing",
+      "scope": "file:loki-demo/scene-5-end/modules/routing.alloy",
+      "file": "loki-demo/scene-5-end/modules/routing.alloy",
+      "range": {
+        "from": 96,
+        "to": 848,
+        "line": 3
+      },
+      "comment": "// Sets the stream label: \"security\" for security events, \"operational\" for\n// everything else.",
+      "attrs": [],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/routing/argument.forward_to",
+      "kind": "argument",
+      "component": "argument",
+      "label": "forward_to",
+      "ref": "argument.forward_to",
+      "scope": "declare:loki-demo/scene-5-end/modules/routing",
+      "parent": "file:loki-demo/scene-5-end/modules/routing.alloy/declare.routing",
+      "file": "loki-demo/scene-5-end/modules/routing.alloy",
+      "range": {
+        "from": 117,
+        "to": 142,
+        "line": 4
+      },
+      "attrs": [],
+      "blocks": [],
+      "exports": [
+        "value"
+      ]
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/routing/export.receiver",
+      "kind": "export",
+      "component": "export",
+      "label": "receiver",
+      "scope": "declare:loki-demo/scene-5-end/modules/routing",
+      "parent": "file:loki-demo/scene-5-end/modules/routing.alloy/declare.routing",
+      "file": "loki-demo/scene-5-end/modules/routing.alloy",
+      "range": {
+        "from": 145,
+        "to": 207,
+        "line": 6
+      },
+      "attrs": [
+        {
+          "name": "value",
+          "kind": "refs",
+          "text": "loki.process.default.receiver",
+          "refs": [
+            "loki.process.default.receiver"
+          ],
+          "range": {
+            "from": 167,
+            "to": 204,
+            "line": 7
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/routing/loki.process.default",
+      "kind": "component",
+      "component": "loki.process",
+      "label": "default",
+      "ref": "loki.process.default",
+      "origin": "builtin",
+      "scope": "declare:loki-demo/scene-5-end/modules/routing",
+      "parent": "file:loki-demo/scene-5-end/modules/routing.alloy/declare.routing",
+      "file": "loki-demo/scene-5-end/modules/routing.alloy",
+      "range": {
+        "from": 210,
+        "to": 846,
+        "line": 10
+      },
+      "attrs": [
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "argument.forward_to.value",
+          "refs": [
+            "argument.forward_to.value"
+          ],
+          "range": {
+            "from": 805,
+            "to": 843,
+            "line": 40
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "stage.static_labels",
+          "index": 0,
+          "range": {
+            "from": 237,
+            "to": 299,
+            "line": 11
+          },
+          "attrs": [
+            {
+              "name": "values",
+              "kind": "value",
+              "text": "{stream = \"operational\"}",
+              "range": {
+                "from": 262,
+                "to": 295,
+                "line": 12
+              }
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "stage.match",
+          "index": 0,
+          "range": {
+            "from": 303,
+            "to": 440,
+            "line": 15
+          },
+          "attrs": [
+            {
+              "name": "selector",
+              "kind": "value",
+              "text": "`{service=\"sshd\"} |= \"Failed password\"`",
+              "range": {
+                "from": 320,
+                "to": 370,
+                "line": 16
+              }
+            }
+          ],
+          "blocks": [
+            {
+              "name": "stage.static_labels",
+              "index": 0,
+              "range": {
+                "from": 375,
+                "to": 436,
+                "line": 18
+              },
+              "attrs": [
+                {
+                  "name": "values",
+                  "kind": "value",
+                  "text": "{stream = \"security\"}",
+                  "range": {
+                    "from": 401,
+                    "to": 431,
+                    "line": 19
+                  }
+                }
+              ],
+              "blocks": []
+            }
+          ]
+        },
+        {
+          "name": "stage.match",
+          "index": 1,
+          "range": {
+            "from": 503,
+            "to": 648,
+            "line": 24
+          },
+          "comment": "// \"action=deny\" on the firewall, \"act=deny\" on the WAF.",
+          "attrs": [
+            {
+              "name": "selector",
+              "kind": "value",
+              "text": "`{service=~\"firewall|waf\"} |~ \"act(ion)?=deny\"`",
+              "range": {
+                "from": 520,
+                "to": 578,
+                "line": 25
+              }
+            }
+          ],
+          "blocks": [
+            {
+              "name": "stage.static_labels",
+              "index": 0,
+              "range": {
+                "from": 583,
+                "to": 644,
+                "line": 27
+              },
+              "attrs": [
+                {
+                  "name": "values",
+                  "kind": "value",
+                  "text": "{stream = \"security\"}",
+                  "range": {
+                    "from": 609,
+                    "to": 639,
+                    "line": 28
+                  }
+                }
+              ],
+              "blocks": []
+            }
+          ]
+        },
+        {
+          "name": "stage.match",
+          "index": 2,
+          "range": {
+            "from": 652,
+            "to": 801,
+            "line": 32
+          },
+          "attrs": [
+            {
+              "name": "selector",
+              "kind": "value",
+              "text": "`{service=\"payments\"} |= \"\\\"status\\\":\\\"declined\\\"\"`",
+              "range": {
+                "from": 669,
+                "to": 731,
+                "line": 33
+              }
+            }
+          ],
+          "blocks": [
+            {
+              "name": "stage.static_labels",
+              "index": 0,
+              "range": {
+                "from": 736,
+                "to": 797,
+                "line": 35
+              },
+              "attrs": [
+                {
+                  "name": "values",
+                  "kind": "value",
+                  "text": "{stream = \"security\"}",
+                  "range": {
+                    "from": 762,
+                    "to": 792,
+                    "line": 36
+                  }
+                }
+              ],
+              "blocks": []
+            }
+          ]
+        }
+      ],
+      "exports": [
+        "receiver"
+      ]
+    },
+    {
+      "id": "file:loki-demo/scene-5-end/modules/sources.alloy/declare.log_source",
+      "kind": "declare",
+      "component": "declare",
+      "label": "log_source",
+      "scope": "file:loki-demo/scene-5-end/modules/sources.alloy",
+      "file": "loki-demo/scene-5-end/modules/sources.alloy",
+      "range": {
+        "from": 61,
+        "to": 1394,
+        "line": 2
+      },
+      "comment": "// Tails the log file of one service, for both environments.",
+      "attrs": [],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/log_source/argument.log_dir",
+      "kind": "argument",
+      "component": "argument",
+      "label": "log_dir",
+      "ref": "argument.log_dir",
+      "scope": "declare:loki-demo/scene-5-end/modules/log_source",
+      "parent": "file:loki-demo/scene-5-end/modules/sources.alloy/declare.log_source",
+      "file": "loki-demo/scene-5-end/modules/sources.alloy",
+      "range": {
+        "from": 85,
+        "to": 164,
+        "line": 3
+      },
+      "attrs": [
+        {
+          "name": "comment",
+          "kind": "value",
+          "text": "\"Directory that holds \u003cenv\u003e/\u003cservice\u003e.log.\"",
+          "range": {
+            "from": 108,
+            "to": 161,
+            "line": 4
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": [
+        "value"
+      ]
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/log_source/argument.domain",
+      "kind": "argument",
+      "component": "argument",
+      "label": "domain",
+      "ref": "argument.domain",
+      "scope": "declare:loki-demo/scene-5-end/modules/log_source",
+      "parent": "file:loki-demo/scene-5-end/modules/sources.alloy/declare.log_source",
+      "file": "loki-demo/scene-5-end/modules/sources.alloy",
+      "range": {
+        "from": 167,
+        "to": 188,
+        "line": 7
+      },
+      "attrs": [],
+      "blocks": [],
+      "exports": [
+        "value"
+      ]
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/log_source/argument.service",
+      "kind": "argument",
+      "component": "argument",
+      "label": "service",
+      "ref": "argument.service",
+      "scope": "declare:loki-demo/scene-5-end/modules/log_source",
+      "parent": "file:loki-demo/scene-5-end/modules/sources.alloy/declare.log_source",
+      "file": "loki-demo/scene-5-end/modules/sources.alloy",
+      "range": {
+        "from": 191,
+        "to": 213,
+        "line": 9
+      },
+      "attrs": [],
+      "blocks": [],
+      "exports": [
+        "value"
+      ]
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/log_source/argument.host",
+      "kind": "argument",
+      "component": "argument",
+      "label": "host",
+      "ref": "argument.host",
+      "scope": "declare:loki-demo/scene-5-end/modules/log_source",
+      "parent": "file:loki-demo/scene-5-end/modules/sources.alloy/declare.log_source",
+      "file": "loki-demo/scene-5-end/modules/sources.alloy",
+      "range": {
+        "from": 216,
+        "to": 302,
+        "line": 11
+      },
+      "attrs": [
+        {
+          "name": "comment",
+          "kind": "value",
+          "text": "\"Host name prefix. The full name is \u003chost\u003e-\u003cenv\u003e-01.\"",
+          "range": {
+            "from": 236,
+            "to": 299,
+            "line": 12
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": [
+        "value"
+      ]
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/log_source/argument.forward_to",
+      "kind": "argument",
+      "component": "argument",
+      "label": "forward_to",
+      "ref": "argument.forward_to",
+      "scope": "declare:loki-demo/scene-5-end/modules/log_source",
+      "parent": "file:loki-demo/scene-5-end/modules/sources.alloy/declare.log_source",
+      "file": "loki-demo/scene-5-end/modules/sources.alloy",
+      "range": {
+        "from": 305,
+        "to": 330,
+        "line": 15
+      },
+      "attrs": [],
+      "blocks": [],
+      "exports": [
+        "value"
+      ]
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default",
+      "kind": "component",
+      "component": "loki.source.file",
+      "label": "default",
+      "ref": "loki.source.file.default",
+      "origin": "builtin",
+      "scope": "declare:loki-demo/scene-5-end/modules/log_source",
+      "parent": "file:loki-demo/scene-5-end/modules/sources.alloy/declare.log_source",
+      "file": "loki-demo/scene-5-end/modules/sources.alloy",
+      "range": {
+        "from": 333,
+        "to": 1091,
+        "line": 17
+      },
+      "attrs": [
+        {
+          "name": "targets",
+          "kind": "expr",
+          "text": "[\n\t\t\t{\n\t\t\t\t__path__ = argument.log_dir.value + \"/prod/\" + argument.service.value + \".log\",\n\t\t\t\tdomain   = argument.domain.value,\n\t\t\t\tservice  = argument.service.value,\n\t\t\t\tenv      = \"prod\",\n\t\t\t\thost     = argument.host.value + \"-prod-01\",\n\t\t\t},\n\t\t\t{\n\t\t\t\t__path__ = argument.log_dir.value + \"/acc/\" + argument.service.value + \".log\",\n\t\t\t\tdomain   = argument.domain.value,\n\t\t\t\tservice  = argument.service.value,\n\t\t\t\tenv      = \"acc\",\n\t\t\t\thost     = argument.host.value + \"-acc-01\",\n\t\t\t},\n\t\t]",
+          "refs": [
+            "argument.log_dir.value",
+            "argument.service.value",
+            "argument.domain.value",
+            "argument.service.value",
+            "argument.host.value",
+            "argument.log_dir.value",
+            "argument.service.value",
+            "argument.domain.value",
+            "argument.service.value",
+            "argument.host.value"
+          ],
+          "range": {
+            "from": 364,
+            "to": 864,
+            "line": 18
+          }
+        },
+        {
+          "name": "tail_from_end",
+          "kind": "value",
+          "text": "true",
+          "range": {
+            "from": 1019,
+            "to": 1039,
+            "line": 41
+          }
+        },
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[loki.process.labels.receiver]",
+          "refs": [
+            "loki.process.labels.receiver"
+          ],
+          "range": {
+            "from": 1042,
+            "to": 1088,
+            "line": 42
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "file_match",
+          "index": 0,
+          "range": {
+            "from": 919,
+            "to": 953,
+            "line": 36
+          },
+          "comment": "// Keep looking for files that do not exist yet.",
+          "attrs": [
+            {
+              "name": "enabled",
+              "kind": "value",
+              "text": "true",
+              "range": {
+                "from": 935,
+                "to": 949,
+                "line": 37
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": []
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/log_source/loki.process.labels",
+      "kind": "component",
+      "component": "loki.process",
+      "label": "labels",
+      "ref": "loki.process.labels",
+      "origin": "builtin",
+      "scope": "declare:loki-demo/scene-5-end/modules/log_source",
+      "parent": "file:loki-demo/scene-5-end/modules/sources.alloy/declare.log_source",
+      "file": "loki-demo/scene-5-end/modules/sources.alloy",
+      "range": {
+        "from": 1094,
+        "to": 1392,
+        "line": 45
+      },
+      "attrs": [
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "argument.forward_to.value",
+          "refs": [
+            "argument.forward_to.value"
+          ],
+          "range": {
+            "from": 1351,
+            "to": 1389,
+            "line": 56
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "stage.structured_metadata",
+          "index": 0,
+          "range": {
+            "from": 1241,
+            "to": 1296,
+            "line": 48
+          },
+          "comment": "// Keep the label set small: host becomes structured metadata, and the\n\t\t// file name adds nothing to env and service.",
+          "attrs": [
+            {
+              "name": "values",
+              "kind": "value",
+              "text": "{host = \"\"}",
+              "range": {
+                "from": 1272,
+                "to": 1292,
+                "line": 49
+              }
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "stage.label_drop",
+          "index": 0,
+          "range": {
+            "from": 1300,
+            "to": 1347,
+            "line": 52
+          },
+          "attrs": [
+            {
+              "name": "values",
+              "kind": "value",
+              "text": "[\"filename\"]",
+              "range": {
+                "from": 1322,
+                "to": 1343,
+                "line": 53
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "receiver"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/output/export.receiver|value|0",
+      "source": "declare:loki-demo/scene-5-end/modules/output/export.receiver",
+      "sourceHandle": "attr:value",
+      "target": "declare:loki-demo/scene-5-end/modules/output/loki.write.default",
+      "targetHandle": "export:receiver",
+      "holder": "declare:loki-demo/scene-5-end/modules/output/export.receiver",
+      "attr": "value",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/output/loki.write.default",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/output/loki.write.default|external_labels|0",
+      "source": "declare:loki-demo/scene-5-end/modules/output/argument.collector",
+      "sourceHandle": "export:value",
+      "target": "declare:loki-demo/scene-5-end/modules/output/loki.write.default",
+      "targetHandle": "attr:external_labels",
+      "holder": "declare:loki-demo/scene-5-end/modules/output/loki.write.default",
+      "attr": "external_labels",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/output/argument.collector",
+      "export": "value",
+      "push": false,
+      "expr": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/parse_nginx/export.receiver|value|0",
+      "source": "declare:loki-demo/scene-5-end/modules/parse_nginx/export.receiver",
+      "sourceHandle": "attr:value",
+      "target": "declare:loki-demo/scene-5-end/modules/parse_nginx/loki.process.default",
+      "targetHandle": "export:receiver",
+      "holder": "declare:loki-demo/scene-5-end/modules/parse_nginx/export.receiver",
+      "attr": "value",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/parse_nginx/loki.process.default",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/parse_nginx/loki.process.default|forward_to|0",
+      "source": "declare:loki-demo/scene-5-end/modules/parse_nginx/loki.process.default",
+      "sourceHandle": "attr:forward_to",
+      "target": "declare:loki-demo/scene-5-end/modules/parse_nginx/argument.forward_to",
+      "targetHandle": "export:value",
+      "holder": "declare:loki-demo/scene-5-end/modules/parse_nginx/loki.process.default",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/parse_nginx/argument.forward_to",
+      "export": "value",
+      "push": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/parse_app/export.receiver|value|0",
+      "source": "declare:loki-demo/scene-5-end/modules/parse_app/export.receiver",
+      "sourceHandle": "attr:value",
+      "target": "declare:loki-demo/scene-5-end/modules/parse_app/loki.process.default",
+      "targetHandle": "export:receiver",
+      "holder": "declare:loki-demo/scene-5-end/modules/parse_app/export.receiver",
+      "attr": "value",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/parse_app/loki.process.default",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/parse_app/loki.process.default|forward_to|0",
+      "source": "declare:loki-demo/scene-5-end/modules/parse_app/loki.process.default",
+      "sourceHandle": "attr:forward_to",
+      "target": "declare:loki-demo/scene-5-end/modules/parse_app/argument.forward_to",
+      "targetHandle": "export:value",
+      "holder": "declare:loki-demo/scene-5-end/modules/parse_app/loki.process.default",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/parse_app/argument.forward_to",
+      "export": "value",
+      "push": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/parse_sshd/export.receiver|value|0",
+      "source": "declare:loki-demo/scene-5-end/modules/parse_sshd/export.receiver",
+      "sourceHandle": "attr:value",
+      "target": "declare:loki-demo/scene-5-end/modules/parse_sshd/loki.process.default",
+      "targetHandle": "export:receiver",
+      "holder": "declare:loki-demo/scene-5-end/modules/parse_sshd/export.receiver",
+      "attr": "value",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/parse_sshd/loki.process.default",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/parse_sshd/loki.process.default|forward_to|0",
+      "source": "declare:loki-demo/scene-5-end/modules/parse_sshd/loki.process.default",
+      "sourceHandle": "attr:forward_to",
+      "target": "declare:loki-demo/scene-5-end/modules/parse_sshd/argument.forward_to",
+      "targetHandle": "export:value",
+      "holder": "declare:loki-demo/scene-5-end/modules/parse_sshd/loki.process.default",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/parse_sshd/argument.forward_to",
+      "export": "value",
+      "push": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/parse_firewall/export.receiver|value|0",
+      "source": "declare:loki-demo/scene-5-end/modules/parse_firewall/export.receiver",
+      "sourceHandle": "attr:value",
+      "target": "declare:loki-demo/scene-5-end/modules/parse_firewall/loki.process.default",
+      "targetHandle": "export:receiver",
+      "holder": "declare:loki-demo/scene-5-end/modules/parse_firewall/export.receiver",
+      "attr": "value",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/parse_firewall/loki.process.default",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/parse_firewall/loki.process.default|forward_to|0",
+      "source": "declare:loki-demo/scene-5-end/modules/parse_firewall/loki.process.default",
+      "sourceHandle": "attr:forward_to",
+      "target": "declare:loki-demo/scene-5-end/modules/parse_firewall/argument.forward_to",
+      "targetHandle": "export:value",
+      "holder": "declare:loki-demo/scene-5-end/modules/parse_firewall/loki.process.default",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/parse_firewall/argument.forward_to",
+      "export": "value",
+      "push": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/parse_waf/export.receiver|value|0",
+      "source": "declare:loki-demo/scene-5-end/modules/parse_waf/export.receiver",
+      "sourceHandle": "attr:value",
+      "target": "declare:loki-demo/scene-5-end/modules/parse_waf/loki.process.default",
+      "targetHandle": "export:receiver",
+      "holder": "declare:loki-demo/scene-5-end/modules/parse_waf/export.receiver",
+      "attr": "value",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/parse_waf/loki.process.default",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/parse_waf/loki.process.default|forward_to|0",
+      "source": "declare:loki-demo/scene-5-end/modules/parse_waf/loki.process.default",
+      "sourceHandle": "attr:forward_to",
+      "target": "declare:loki-demo/scene-5-end/modules/parse_waf/argument.forward_to",
+      "targetHandle": "export:value",
+      "holder": "declare:loki-demo/scene-5-end/modules/parse_waf/loki.process.default",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/parse_waf/argument.forward_to",
+      "export": "value",
+      "push": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.nginx|log_dir|0",
+      "source": "declare:loki-demo/scene-5-end/modules/pipeline/argument.log_dir",
+      "sourceHandle": "export:value",
+      "target": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.nginx",
+      "targetHandle": "attr:log_dir",
+      "holder": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.nginx",
+      "attr": "log_dir",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/pipeline/argument.log_dir",
+      "export": "value",
+      "push": false
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.nginx|forward_to|0",
+      "source": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.nginx",
+      "sourceHandle": "attr:forward_to",
+      "target": "declare:loki-demo/scene-5-end/modules/pipeline/parse_nginx.default",
+      "targetHandle": "export:receiver",
+      "holder": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.nginx",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/pipeline/parse_nginx.default",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/parse_nginx.default|forward_to|0",
+      "source": "declare:loki-demo/scene-5-end/modules/pipeline/parse_nginx.default",
+      "sourceHandle": "attr:forward_to",
+      "target": "declare:loki-demo/scene-5-end/modules/pipeline/loki.process.collect",
+      "targetHandle": "export:receiver",
+      "holder": "declare:loki-demo/scene-5-end/modules/pipeline/parse_nginx.default",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/pipeline/loki.process.collect",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.checkout|log_dir|0",
+      "source": "declare:loki-demo/scene-5-end/modules/pipeline/argument.log_dir",
+      "sourceHandle": "export:value",
+      "target": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.checkout",
+      "targetHandle": "attr:log_dir",
+      "holder": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.checkout",
+      "attr": "log_dir",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/pipeline/argument.log_dir",
+      "export": "value",
+      "push": false
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.checkout|forward_to|0",
+      "source": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.checkout",
+      "sourceHandle": "attr:forward_to",
+      "target": "declare:loki-demo/scene-5-end/modules/pipeline/parse_app.default",
+      "targetHandle": "export:receiver",
+      "holder": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.checkout",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/pipeline/parse_app.default",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.payments|log_dir|0",
+      "source": "declare:loki-demo/scene-5-end/modules/pipeline/argument.log_dir",
+      "sourceHandle": "export:value",
+      "target": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.payments",
+      "targetHandle": "attr:log_dir",
+      "holder": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.payments",
+      "attr": "log_dir",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/pipeline/argument.log_dir",
+      "export": "value",
+      "push": false
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.payments|forward_to|0",
+      "source": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.payments",
+      "sourceHandle": "attr:forward_to",
+      "target": "declare:loki-demo/scene-5-end/modules/pipeline/parse_app.default",
+      "targetHandle": "export:receiver",
+      "holder": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.payments",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/pipeline/parse_app.default",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/parse_app.default|forward_to|0",
+      "source": "declare:loki-demo/scene-5-end/modules/pipeline/parse_app.default",
+      "sourceHandle": "attr:forward_to",
+      "target": "declare:loki-demo/scene-5-end/modules/pipeline/loki.process.collect",
+      "targetHandle": "export:receiver",
+      "holder": "declare:loki-demo/scene-5-end/modules/pipeline/parse_app.default",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/pipeline/loki.process.collect",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.firewall|log_dir|0",
+      "source": "declare:loki-demo/scene-5-end/modules/pipeline/argument.log_dir",
+      "sourceHandle": "export:value",
+      "target": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.firewall",
+      "targetHandle": "attr:log_dir",
+      "holder": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.firewall",
+      "attr": "log_dir",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/pipeline/argument.log_dir",
+      "export": "value",
+      "push": false
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.firewall|forward_to|0",
+      "source": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.firewall",
+      "sourceHandle": "attr:forward_to",
+      "target": "declare:loki-demo/scene-5-end/modules/pipeline/parse_firewall.default",
+      "targetHandle": "export:receiver",
+      "holder": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.firewall",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/pipeline/parse_firewall.default",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/parse_firewall.default|forward_to|0",
+      "source": "declare:loki-demo/scene-5-end/modules/pipeline/parse_firewall.default",
+      "sourceHandle": "attr:forward_to",
+      "target": "declare:loki-demo/scene-5-end/modules/pipeline/loki.process.collect",
+      "targetHandle": "export:receiver",
+      "holder": "declare:loki-demo/scene-5-end/modules/pipeline/parse_firewall.default",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/pipeline/loki.process.collect",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.waf|log_dir|0",
+      "source": "declare:loki-demo/scene-5-end/modules/pipeline/argument.log_dir",
+      "sourceHandle": "export:value",
+      "target": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.waf",
+      "targetHandle": "attr:log_dir",
+      "holder": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.waf",
+      "attr": "log_dir",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/pipeline/argument.log_dir",
+      "export": "value",
+      "push": false
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.waf|forward_to|0",
+      "source": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.waf",
+      "sourceHandle": "attr:forward_to",
+      "target": "declare:loki-demo/scene-5-end/modules/pipeline/parse_waf.default",
+      "targetHandle": "export:receiver",
+      "holder": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.waf",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/pipeline/parse_waf.default",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/parse_waf.default|forward_to|0",
+      "source": "declare:loki-demo/scene-5-end/modules/pipeline/parse_waf.default",
+      "sourceHandle": "attr:forward_to",
+      "target": "declare:loki-demo/scene-5-end/modules/pipeline/loki.process.collect",
+      "targetHandle": "export:receiver",
+      "holder": "declare:loki-demo/scene-5-end/modules/pipeline/parse_waf.default",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/pipeline/loki.process.collect",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.sshd|log_dir|0",
+      "source": "declare:loki-demo/scene-5-end/modules/pipeline/argument.log_dir",
+      "sourceHandle": "export:value",
+      "target": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.sshd",
+      "targetHandle": "attr:log_dir",
+      "holder": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.sshd",
+      "attr": "log_dir",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/pipeline/argument.log_dir",
+      "export": "value",
+      "push": false
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.sshd|forward_to|0",
+      "source": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.sshd",
+      "sourceHandle": "attr:forward_to",
+      "target": "declare:loki-demo/scene-5-end/modules/pipeline/parse_sshd.default",
+      "targetHandle": "export:receiver",
+      "holder": "declare:loki-demo/scene-5-end/modules/pipeline/log_source.sshd",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/pipeline/parse_sshd.default",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/parse_sshd.default|forward_to|0",
+      "source": "declare:loki-demo/scene-5-end/modules/pipeline/parse_sshd.default",
+      "sourceHandle": "attr:forward_to",
+      "target": "declare:loki-demo/scene-5-end/modules/pipeline/loki.process.collect",
+      "targetHandle": "export:receiver",
+      "holder": "declare:loki-demo/scene-5-end/modules/pipeline/parse_sshd.default",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/pipeline/loki.process.collect",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/loki.process.collect|forward_to|0",
+      "source": "declare:loki-demo/scene-5-end/modules/pipeline/loki.process.collect",
+      "sourceHandle": "attr:forward_to",
+      "target": "declare:loki-demo/scene-5-end/modules/pipeline/routing.default",
+      "targetHandle": "export:receiver",
+      "holder": "declare:loki-demo/scene-5-end/modules/pipeline/loki.process.collect",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/pipeline/routing.default",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/routing.default|forward_to|0",
+      "source": "declare:loki-demo/scene-5-end/modules/pipeline/routing.default",
+      "sourceHandle": "attr:forward_to",
+      "target": "declare:loki-demo/scene-5-end/modules/pipeline/output.default",
+      "targetHandle": "export:receiver",
+      "holder": "declare:loki-demo/scene-5-end/modules/pipeline/routing.default",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/pipeline/output.default",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/pipeline/output.default|collector|0",
+      "source": "declare:loki-demo/scene-5-end/modules/pipeline/argument.collector",
+      "sourceHandle": "export:value",
+      "target": "declare:loki-demo/scene-5-end/modules/pipeline/output.default",
+      "targetHandle": "attr:collector",
+      "holder": "declare:loki-demo/scene-5-end/modules/pipeline/output.default",
+      "attr": "collector",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/pipeline/argument.collector",
+      "export": "value",
+      "push": false
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/routing/export.receiver|value|0",
+      "source": "declare:loki-demo/scene-5-end/modules/routing/export.receiver",
+      "sourceHandle": "attr:value",
+      "target": "declare:loki-demo/scene-5-end/modules/routing/loki.process.default",
+      "targetHandle": "export:receiver",
+      "holder": "declare:loki-demo/scene-5-end/modules/routing/export.receiver",
+      "attr": "value",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/routing/loki.process.default",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/routing/loki.process.default|forward_to|0",
+      "source": "declare:loki-demo/scene-5-end/modules/routing/loki.process.default",
+      "sourceHandle": "attr:forward_to",
+      "target": "declare:loki-demo/scene-5-end/modules/routing/argument.forward_to",
+      "targetHandle": "export:value",
+      "holder": "declare:loki-demo/scene-5-end/modules/routing/loki.process.default",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/routing/argument.forward_to",
+      "export": "value",
+      "push": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default|targets|0",
+      "source": "declare:loki-demo/scene-5-end/modules/log_source/argument.log_dir",
+      "sourceHandle": "export:value",
+      "target": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default",
+      "targetHandle": "attr:targets",
+      "holder": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default",
+      "attr": "targets",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/log_source/argument.log_dir",
+      "export": "value",
+      "push": false,
+      "expr": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default|targets|1",
+      "source": "declare:loki-demo/scene-5-end/modules/log_source/argument.service",
+      "sourceHandle": "export:value",
+      "target": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default",
+      "targetHandle": "attr:targets",
+      "holder": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default",
+      "attr": "targets",
+      "index": 1,
+      "exporter": "declare:loki-demo/scene-5-end/modules/log_source/argument.service",
+      "export": "value",
+      "push": false,
+      "expr": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default|targets|2",
+      "source": "declare:loki-demo/scene-5-end/modules/log_source/argument.domain",
+      "sourceHandle": "export:value",
+      "target": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default",
+      "targetHandle": "attr:targets",
+      "holder": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default",
+      "attr": "targets",
+      "index": 2,
+      "exporter": "declare:loki-demo/scene-5-end/modules/log_source/argument.domain",
+      "export": "value",
+      "push": false,
+      "expr": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default|targets|3",
+      "source": "declare:loki-demo/scene-5-end/modules/log_source/argument.service",
+      "sourceHandle": "export:value",
+      "target": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default",
+      "targetHandle": "attr:targets",
+      "holder": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default",
+      "attr": "targets",
+      "index": 3,
+      "exporter": "declare:loki-demo/scene-5-end/modules/log_source/argument.service",
+      "export": "value",
+      "push": false,
+      "expr": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default|targets|4",
+      "source": "declare:loki-demo/scene-5-end/modules/log_source/argument.host",
+      "sourceHandle": "export:value",
+      "target": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default",
+      "targetHandle": "attr:targets",
+      "holder": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default",
+      "attr": "targets",
+      "index": 4,
+      "exporter": "declare:loki-demo/scene-5-end/modules/log_source/argument.host",
+      "export": "value",
+      "push": false,
+      "expr": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default|targets|5",
+      "source": "declare:loki-demo/scene-5-end/modules/log_source/argument.log_dir",
+      "sourceHandle": "export:value",
+      "target": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default",
+      "targetHandle": "attr:targets",
+      "holder": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default",
+      "attr": "targets",
+      "index": 5,
+      "exporter": "declare:loki-demo/scene-5-end/modules/log_source/argument.log_dir",
+      "export": "value",
+      "push": false,
+      "expr": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default|targets|6",
+      "source": "declare:loki-demo/scene-5-end/modules/log_source/argument.service",
+      "sourceHandle": "export:value",
+      "target": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default",
+      "targetHandle": "attr:targets",
+      "holder": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default",
+      "attr": "targets",
+      "index": 6,
+      "exporter": "declare:loki-demo/scene-5-end/modules/log_source/argument.service",
+      "export": "value",
+      "push": false,
+      "expr": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default|targets|7",
+      "source": "declare:loki-demo/scene-5-end/modules/log_source/argument.domain",
+      "sourceHandle": "export:value",
+      "target": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default",
+      "targetHandle": "attr:targets",
+      "holder": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default",
+      "attr": "targets",
+      "index": 7,
+      "exporter": "declare:loki-demo/scene-5-end/modules/log_source/argument.domain",
+      "export": "value",
+      "push": false,
+      "expr": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default|targets|8",
+      "source": "declare:loki-demo/scene-5-end/modules/log_source/argument.service",
+      "sourceHandle": "export:value",
+      "target": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default",
+      "targetHandle": "attr:targets",
+      "holder": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default",
+      "attr": "targets",
+      "index": 8,
+      "exporter": "declare:loki-demo/scene-5-end/modules/log_source/argument.service",
+      "export": "value",
+      "push": false,
+      "expr": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default|targets|9",
+      "source": "declare:loki-demo/scene-5-end/modules/log_source/argument.host",
+      "sourceHandle": "export:value",
+      "target": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default",
+      "targetHandle": "attr:targets",
+      "holder": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default",
+      "attr": "targets",
+      "index": 9,
+      "exporter": "declare:loki-demo/scene-5-end/modules/log_source/argument.host",
+      "export": "value",
+      "push": false,
+      "expr": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default|forward_to|0",
+      "source": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default",
+      "sourceHandle": "attr:forward_to",
+      "target": "declare:loki-demo/scene-5-end/modules/log_source/loki.process.labels",
+      "targetHandle": "export:receiver",
+      "holder": "declare:loki-demo/scene-5-end/modules/log_source/loki.source.file.default",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/log_source/loki.process.labels",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "declare:loki-demo/scene-5-end/modules/log_source/loki.process.labels|forward_to|0",
+      "source": "declare:loki-demo/scene-5-end/modules/log_source/loki.process.labels",
+      "sourceHandle": "attr:forward_to",
+      "target": "declare:loki-demo/scene-5-end/modules/log_source/argument.forward_to",
+      "targetHandle": "export:value",
+      "holder": "declare:loki-demo/scene-5-end/modules/log_source/loki.process.labels",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "declare:loki-demo/scene-5-end/modules/log_source/argument.forward_to",
+      "export": "value",
+      "push": true
+    }
+  ],
+  "problems": [],
+  "declares": [
+    {
+      "name": "log_source",
+      "namespace": "loki-demo/scene-5-end/modules",
+      "file": "loki-demo/scene-5-end/modules/sources.alloy",
+      "arguments": [
+        "log_dir",
+        "domain",
+        "service",
+        "host",
+        "forward_to"
+      ],
+      "exports": []
+    },
+    {
+      "name": "output",
+      "namespace": "loki-demo/scene-5-end/modules",
+      "file": "loki-demo/scene-5-end/modules/output.alloy",
+      "arguments": [
+        "collector"
+      ],
+      "exports": [
+        "receiver"
+      ]
+    },
+    {
+      "name": "parse_app",
+      "namespace": "loki-demo/scene-5-end/modules",
+      "file": "loki-demo/scene-5-end/modules/parse_common.alloy",
+      "arguments": [
+        "forward_to"
+      ],
+      "exports": [
+        "receiver"
+      ]
+    },
+    {
+      "name": "parse_firewall",
+      "namespace": "loki-demo/scene-5-end/modules",
+      "file": "loki-demo/scene-5-end/modules/parse_firewall.alloy",
+      "arguments": [
+        "forward_to"
+      ],
+      "exports": [
+        "receiver"
+      ]
+    },
+    {
+      "name": "parse_nginx",
+      "namespace": "loki-demo/scene-5-end/modules",
+      "file": "loki-demo/scene-5-end/modules/parse_common.alloy",
+      "arguments": [
+        "forward_to"
+      ],
+      "exports": [
+        "receiver"
+      ]
+    },
+    {
+      "name": "parse_sshd",
+      "namespace": "loki-demo/scene-5-end/modules",
+      "file": "loki-demo/scene-5-end/modules/parse_common.alloy",
+      "arguments": [
+        "forward_to"
+      ],
+      "exports": [
+        "receiver"
+      ]
+    },
+    {
+      "name": "parse_waf",
+      "namespace": "loki-demo/scene-5-end/modules",
+      "file": "loki-demo/scene-5-end/modules/parse_waf.alloy",
+      "arguments": [
+        "forward_to"
+      ],
+      "exports": [
+        "receiver"
+      ]
+    },
+    {
+      "name": "pipeline",
+      "namespace": "loki-demo/scene-5-end/modules",
+      "file": "loki-demo/scene-5-end/modules/pipeline.alloy",
+      "arguments": [
+        "collector",
+        "log_dir"
+      ],
+      "exports": []
+    },
+    {
+      "name": "routing",
+      "namespace": "loki-demo/scene-5-end/modules",
+      "file": "loki-demo/scene-5-end/modules/routing.alloy",
+      "arguments": [
+        "forward_to"
+      ],
+      "exports": [
+        "receiver"
+      ]
+    }
+  ],
+  "imports": [],
+  "layouts": {},
+  "readOnly": false
+}

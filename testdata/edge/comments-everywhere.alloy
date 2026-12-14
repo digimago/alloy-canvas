@@ -1,0 +1,38 @@
+// File header comment.
+// Second header line.
+
+/* Block comment before a component. */
+local.file_match "app" {
+	// Leading comment on an attribute.
+	path_targets = [{"__path__" = sys.env("LOG_DIR") + "/*.log"}] // trailing comment
+}
+
+// Comment owned by the source.
+loki.source.file "app" {
+	targets    = local.file_match.app.targets
+	forward_to = [
+		loki.process.parse.receiver, // first receiver
+		loki.write.default.receiver,
+	]
+}
+
+loki.process "parse" {
+	forward_to = coalesce([], [loki.write.default.receiver])
+
+	// Comment before a nested block.
+	stage.regex {
+		expression = `(?P<level>\w+): (?P<msg>.*)`
+	}
+
+	stage.labels {
+		values = {level = ""} // inline map
+	}
+	// Dangling comment at the end of a block.
+}
+
+loki.write "default" {
+	endpoint {
+		url = "http://" + sys.env("LOKI_HOST") + "/loki/api/v1/push"
+	}
+}
+// Trailing file comment.

@@ -1,0 +1,26 @@
+// Firewall logs are logfmt:
+//   src=203.0.113.7 dst=10.0.1.12 dport=443 action=deny rule=geo-block
+declare "parse_firewall" {
+	argument "forward_to" { }
+
+	export "receiver" {
+		value = loki.process.default.receiver
+	}
+
+	loki.process "default" {
+		// Left: our field name. Right: the name in the log line.
+		stage.logfmt {
+			mapping = {
+				src_ip = "src",
+				dst_ip = "dst",
+				action = "action",
+			}
+		}
+
+		stage.structured_metadata {
+			values = {src_ip = "", dst_ip = "", action = ""}
+		}
+
+		forward_to = argument.forward_to.value
+	}
+}

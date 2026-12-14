@@ -1,0 +1,20 @@
+// Bootstrap config of the laptop collector. It stays on this machine and only
+// points to the modules in Git, on branch demo.
+
+import.git "modules" {
+	repository     = sys.env("GIT_REPOSITORY")
+	revision       = "demo"
+	path           = "alloy/modules"
+	pull_frequency = coalesce(sys.env("PULL_FREQUENCY"), "15s")
+
+	// Read-only deploy key of this collector.
+	ssh_key {
+		username = "git"
+		key_file = sys.env("GIT_SSH_KEY_FILE")
+	}
+}
+
+modules.pipeline "default" {
+	collector = "laptop"
+	log_dir   = sys.env("LOG_DIR")
+}

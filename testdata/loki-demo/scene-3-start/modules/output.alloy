@@ -1,0 +1,24 @@
+// Sends everything to Grafana Cloud Loki.
+//
+// The credentials are read here instead of passed as arguments, because the
+// Alloy UI shows the arguments of a custom component in plain text.
+declare "output" {
+	argument "collector" { }
+
+	export "receiver" {
+		value = loki.write.default.receiver
+	}
+
+	loki.write "default" {
+		endpoint {
+			url = sys.env("LOKI_URL")
+
+			basic_auth {
+				username = sys.env("LOKI_USERNAME")
+				password = sys.env("LOKI_PASSWORD")
+			}
+		}
+
+		external_labels = {collector = argument.collector.value}
+	}
+}

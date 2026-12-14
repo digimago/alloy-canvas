@@ -1,0 +1,5075 @@
+{
+  "path": "alloy-examples",
+  "alloy": "v1.22.1",
+  "files": [
+    {
+      "path": "alloy-examples/declare-loki-pipeline.alloy",
+      "text": "",
+      "hash": "d9585ac79a504830907bc3e2"
+    },
+    {
+      "path": "alloy-examples/docker-compose.alloy",
+      "text": "",
+      "hash": "545a8b839b90535e634e3119"
+    },
+    {
+      "path": "alloy-examples/oracledb-comments.alloy",
+      "text": "",
+      "hash": "e49cc8ab4827a820b4867345"
+    },
+    {
+      "path": "alloy-examples/prometheus-operator.alloy",
+      "text": "",
+      "hash": "1fd239a06b460f7351a55a20"
+    },
+    {
+      "path": "alloy-examples/promtail-kubernetes.alloy",
+      "text": "",
+      "hash": "0c943a5590b6a0e6b48ec4bd"
+    },
+    {
+      "path": "alloy-examples/promtail-mixed-pipeline.alloy",
+      "text": "",
+      "hash": "e2eacd43c21adefee61053fb"
+    }
+  ],
+  "scopes": [
+    {
+      "id": "file:alloy-examples/declare-loki-pipeline.alloy",
+      "kind": "file",
+      "name": "alloy-examples/declare-loki-pipeline.alloy",
+      "file": "alloy-examples/declare-loki-pipeline.alloy"
+    },
+    {
+      "id": "declare:alloy-examples/loki_pipeline",
+      "kind": "declare",
+      "name": "loki_pipeline",
+      "file": "alloy-examples/declare-loki-pipeline.alloy",
+      "parent": "file:alloy-examples/declare-loki-pipeline.alloy",
+      "node": "file:alloy-examples/declare-loki-pipeline.alloy/declare.loki_pipeline"
+    },
+    {
+      "id": "file:alloy-examples/docker-compose.alloy",
+      "kind": "file",
+      "name": "alloy-examples/docker-compose.alloy",
+      "file": "alloy-examples/docker-compose.alloy"
+    },
+    {
+      "id": "file:alloy-examples/oracledb-comments.alloy",
+      "kind": "file",
+      "name": "alloy-examples/oracledb-comments.alloy",
+      "file": "alloy-examples/oracledb-comments.alloy"
+    },
+    {
+      "id": "file:alloy-examples/prometheus-operator.alloy",
+      "kind": "file",
+      "name": "alloy-examples/prometheus-operator.alloy",
+      "file": "alloy-examples/prometheus-operator.alloy"
+    },
+    {
+      "id": "file:alloy-examples/promtail-kubernetes.alloy",
+      "kind": "file",
+      "name": "alloy-examples/promtail-kubernetes.alloy",
+      "file": "alloy-examples/promtail-kubernetes.alloy"
+    },
+    {
+      "id": "file:alloy-examples/promtail-mixed-pipeline.alloy",
+      "kind": "file",
+      "name": "alloy-examples/promtail-mixed-pipeline.alloy",
+      "file": "alloy-examples/promtail-mixed-pipeline.alloy"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "file:alloy-examples/declare-loki-pipeline.alloy/declare.loki_pipeline",
+      "kind": "declare",
+      "component": "declare",
+      "label": "loki_pipeline",
+      "scope": "file:alloy-examples/declare-loki-pipeline.alloy",
+      "file": "alloy-examples/declare-loki-pipeline.alloy",
+      "range": {
+        "from": 0,
+        "to": 1675,
+        "line": 1
+      },
+      "attrs": [],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "declare:alloy-examples/loki_pipeline/export.receiver",
+      "kind": "export",
+      "component": "export",
+      "label": "receiver",
+      "scope": "declare:alloy-examples/loki_pipeline",
+      "parent": "file:alloy-examples/declare-loki-pipeline.alloy/declare.loki_pipeline",
+      "file": "alloy-examples/declare-loki-pipeline.alloy",
+      "range": {
+        "from": 27,
+        "to": 83,
+        "line": 2
+      },
+      "attrs": [
+        {
+          "name": "value",
+          "kind": "refs",
+          "text": "loki.process.p.receiver",
+          "refs": [
+            "loki.process.p.receiver"
+          ],
+          "range": {
+            "from": 49,
+            "to": 80,
+            "line": 3
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "declare:alloy-examples/loki_pipeline/argument.forward_to",
+      "kind": "argument",
+      "component": "argument",
+      "label": "forward_to",
+      "ref": "argument.forward_to",
+      "scope": "declare:alloy-examples/loki_pipeline",
+      "parent": "file:alloy-examples/declare-loki-pipeline.alloy/declare.loki_pipeline",
+      "file": "alloy-examples/declare-loki-pipeline.alloy",
+      "range": {
+        "from": 86,
+        "to": 111,
+        "line": 6
+      },
+      "attrs": [],
+      "blocks": [],
+      "exports": [
+        "value"
+      ]
+    },
+    {
+      "id": "declare:alloy-examples/loki_pipeline/loki.process.p",
+      "kind": "component",
+      "component": "loki.process",
+      "label": "p",
+      "ref": "loki.process.p",
+      "origin": "builtin",
+      "scope": "declare:alloy-examples/loki_pipeline",
+      "parent": "file:alloy-examples/declare-loki-pipeline.alloy/declare.loki_pipeline",
+      "file": "alloy-examples/declare-loki-pipeline.alloy",
+      "range": {
+        "from": 114,
+        "to": 1018,
+        "line": 8
+      },
+      "attrs": [
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[loki.enrich.e.receiver]",
+          "refs": [
+            "loki.enrich.e.receiver"
+          ],
+          "range": {
+            "from": 135,
+            "to": 172,
+            "line": 9
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "stage.match",
+          "index": 0,
+          "range": {
+            "from": 176,
+            "to": 253,
+            "line": 11
+          },
+          "attrs": [
+            {
+              "name": "selector",
+              "kind": "value",
+              "text": "`{service_name=\"audit\"}`",
+              "range": {
+                "from": 193,
+                "to": 228,
+                "line": 12
+              }
+            },
+            {
+              "name": "action",
+              "kind": "value",
+              "text": "\"drop\"",
+              "range": {
+                "from": 232,
+                "to": 249,
+                "line": 13
+              }
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "stage.match",
+          "index": 1,
+          "range": {
+            "from": 257,
+            "to": 467,
+            "line": 16
+          },
+          "attrs": [
+            {
+              "name": "selector",
+              "kind": "value",
+              "text": "`{service_name=\"api\"}`",
+              "range": {
+                "from": 274,
+                "to": 307,
+                "line": 17
+              }
+            }
+          ],
+          "blocks": [
+            {
+              "name": "stage.logfmt",
+              "index": 0,
+              "range": {
+                "from": 312,
+                "to": 463,
+                "line": 19
+              },
+              "attrs": [
+                {
+                  "name": "mapping",
+                  "kind": "value",
+                  "text": "{\n\t\t\t\t\tts         = \"\",\n\t\t\t\t\tmsg        = \"\",\n\t\t\t\t\tlevel      = \"\",\n\t\t\t\t\tuser_id    = \"\",\n\t\t\t\t\trequest_id = \"\",\n\t\t\t\t}",
+                  "range": {
+                    "from": 331,
+                    "to": 458,
+                    "line": 20
+                  }
+                }
+              ],
+              "blocks": []
+            }
+          ]
+        },
+        {
+          "name": "stage.match",
+          "index": 2,
+          "range": {
+            "from": 471,
+            "to": 686,
+            "line": 30
+          },
+          "attrs": [
+            {
+              "name": "selector",
+              "kind": "value",
+              "text": "`{service_name=\"worker\"}`",
+              "range": {
+                "from": 488,
+                "to": 524,
+                "line": 31
+              }
+            }
+          ],
+          "blocks": [
+            {
+              "name": "stage.json",
+              "index": 0,
+              "range": {
+                "from": 529,
+                "to": 682,
+                "line": 33
+              },
+              "attrs": [
+                {
+                  "name": "expressions",
+                  "kind": "value",
+                  "text": "{\n\t\t\t\t\tts         = \"\",\n\t\t\t\t\tmsg        = \"\",\n\t\t\t\t\tlevel      = \"\",\n\t\t\t\t\tuser_id    = \"\",\n\t\t\t\t\trequest_id = \"\",\n\t\t\t\t}",
+                  "range": {
+                    "from": 546,
+                    "to": 677,
+                    "line": 34
+                  }
+                }
+              ],
+              "blocks": []
+            }
+          ]
+        },
+        {
+          "name": "stage.timestamp",
+          "index": 0,
+          "range": {
+            "from": 690,
+            "to": 750,
+            "line": 44
+          },
+          "attrs": [
+            {
+              "name": "source",
+              "kind": "value",
+              "text": "\"ts\"",
+              "range": {
+                "from": 711,
+                "to": 724,
+                "line": 45
+              }
+            },
+            {
+              "name": "format",
+              "kind": "value",
+              "text": "\"RFC3339\"",
+              "range": {
+                "from": 728,
+                "to": 746,
+                "line": 46
+              }
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "stage.labels",
+          "index": 0,
+          "range": {
+            "from": 754,
+            "to": 807,
+            "line": 49
+          },
+          "attrs": [
+            {
+              "name": "values",
+              "kind": "value",
+              "text": "{\n\t\t\t\tlevel = \"\",\n\t\t\t}",
+              "range": {
+                "from": 772,
+                "to": 803,
+                "line": 50
+              }
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "stage.structured_metadata",
+          "index": 0,
+          "range": {
+            "from": 811,
+            "to": 924,
+            "line": 55
+          },
+          "attrs": [
+            {
+              "name": "values",
+              "kind": "value",
+              "text": "{\n\t\t\t\tpod        = \"\",\n\t\t\t\trequest_id = \"\",\n\t\t\t\tuser_id    = \"\",\n\t\t\t}",
+              "range": {
+                "from": 842,
+                "to": 920,
+                "line": 56
+              }
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "stage.label_drop",
+          "index": 0,
+          "range": {
+            "from": 928,
+            "to": 975,
+            "line": 63
+          },
+          "attrs": [
+            {
+              "name": "values",
+              "kind": "value",
+              "text": "[\"filename\"]",
+              "range": {
+                "from": 950,
+                "to": 971,
+                "line": 64
+              }
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "stage.output",
+          "index": 0,
+          "range": {
+            "from": 979,
+            "to": 1015,
+            "line": 67
+          },
+          "attrs": [
+            {
+              "name": "source",
+              "kind": "value",
+              "text": "\"msg\"",
+              "range": {
+                "from": 997,
+                "to": 1011,
+                "line": 68
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "receiver"
+      ]
+    },
+    {
+      "id": "declare:alloy-examples/loki_pipeline/loki.enrich.e",
+      "kind": "component",
+      "component": "loki.enrich",
+      "label": "e",
+      "ref": "loki.enrich.e",
+      "origin": "builtin",
+      "scope": "declare:alloy-examples/loki_pipeline",
+      "parent": "file:alloy-examples/declare-loki-pipeline.alloy/declare.loki_pipeline",
+      "file": "alloy-examples/declare-loki-pipeline.alloy",
+      "range": {
+        "from": 1021,
+        "to": 1413,
+        "line": 72
+      },
+      "attrs": [
+        {
+          "name": "targets",
+          "kind": "value",
+          "text": "[\n\t\t\t{\n\t\t\t\tservice_name = \"api\",\n\t\t\t\tcluster      = \"prod-eu\",\n\t\t\t\tdropme       = \"not-important\",\n\t\t\t},\n\t\t\t{\n\t\t\t\tservice_name = \"worker\",\n\t\t\t\tcluster      = \"prod-us\",\n\t\t\t\tdropme       = \"not-important\",\n\t\t\t},\n\t\t]",
+          "range": {
+            "from": 1041,
+            "to": 1265,
+            "line": 73
+          }
+        },
+        {
+          "name": "target_to_log_match",
+          "kind": "value",
+          "text": "{\"service_name\" = \"service_name\"}",
+          "range": {
+            "from": 1269,
+            "to": 1324,
+            "line": 86
+          }
+        },
+        {
+          "name": "labels_to_copy",
+          "kind": "value",
+          "text": "[\"cluster\"]",
+          "range": {
+            "from": 1327,
+            "to": 1360,
+            "line": 87
+          }
+        },
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[loki.relabel.r.receiver]",
+          "refs": [
+            "loki.relabel.r.receiver"
+          ],
+          "range": {
+            "from": 1363,
+            "to": 1410,
+            "line": 88
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": [
+        "receiver"
+      ]
+    },
+    {
+      "id": "declare:alloy-examples/loki_pipeline/loki.relabel.r",
+      "kind": "component",
+      "component": "loki.relabel",
+      "label": "r",
+      "ref": "loki.relabel.r",
+      "origin": "builtin",
+      "scope": "declare:alloy-examples/loki_pipeline",
+      "parent": "file:alloy-examples/declare-loki-pipeline.alloy/declare.loki_pipeline",
+      "file": "alloy-examples/declare-loki-pipeline.alloy",
+      "range": {
+        "from": 1416,
+        "to": 1544,
+        "line": 91
+      },
+      "attrs": [
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[loki.secretfilter.s.receiver]",
+          "refs": [
+            "loki.secretfilter.s.receiver"
+          ],
+          "range": {
+            "from": 1437,
+            "to": 1480,
+            "line": 92
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "rule",
+          "index": 0,
+          "range": {
+            "from": 1484,
+            "to": 1541,
+            "line": 94
+          },
+          "attrs": [
+            {
+              "name": "action",
+              "kind": "value",
+              "text": "\"labeldrop\"",
+              "range": {
+                "from": 1494,
+                "to": 1514,
+                "line": 95
+              }
+            },
+            {
+              "name": "regex",
+              "kind": "value",
+              "text": "\"^dropme$\"",
+              "range": {
+                "from": 1518,
+                "to": 1537,
+                "line": 96
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "receiver",
+        "rules"
+      ]
+    },
+    {
+      "id": "declare:alloy-examples/loki_pipeline/loki.secretfilter.s",
+      "kind": "component",
+      "component": "loki.secretfilter",
+      "label": "s",
+      "ref": "loki.secretfilter.s",
+      "origin": "builtin",
+      "scope": "declare:alloy-examples/loki_pipeline",
+      "parent": "file:alloy-examples/declare-loki-pipeline.alloy/declare.loki_pipeline",
+      "file": "alloy-examples/declare-loki-pipeline.alloy",
+      "range": {
+        "from": 1547,
+        "to": 1673,
+        "line": 100
+      },
+      "attrs": [
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "argument.forward_to.value",
+          "refs": [
+            "argument.forward_to.value"
+          ],
+          "range": {
+            "from": 1573,
+            "to": 1613,
+            "line": 101
+          }
+        },
+        {
+          "name": "origin_label",
+          "kind": "value",
+          "text": "\"job\"",
+          "range": {
+            "from": 1616,
+            "to": 1636,
+            "line": 102
+          }
+        },
+        {
+          "name": "redact_with",
+          "kind": "value",
+          "text": "\"***REDACTED***\"",
+          "range": {
+            "from": 1639,
+            "to": 1670,
+            "line": 103
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": [
+        "receiver"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/docker-compose.alloy/logging",
+      "kind": "config",
+      "component": "logging",
+      "label": "",
+      "scope": "file:alloy-examples/docker-compose.alloy",
+      "file": "alloy-examples/docker-compose.alloy",
+      "range": {
+        "from": 257,
+        "to": 384,
+        "line": 7
+      },
+      "attrs": [
+        {
+          "name": "level",
+          "kind": "value",
+          "text": "\"debug\"",
+          "range": {
+            "from": 268,
+            "to": 283,
+            "line": 8
+          }
+        },
+        {
+          "name": "write_to",
+          "kind": "refs",
+          "text": "[loki.process.example.receiver]",
+          "refs": [
+            "loki.process.example.receiver"
+          ],
+          "range": {
+            "from": 340,
+            "to": 382,
+            "line": 11
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "file:alloy-examples/docker-compose.alloy/loki.process.example",
+      "kind": "component",
+      "component": "loki.process",
+      "label": "example",
+      "ref": "loki.process.example",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/docker-compose.alloy",
+      "file": "alloy-examples/docker-compose.alloy",
+      "range": {
+        "from": 386,
+        "to": 587,
+        "line": 14
+      },
+      "attrs": [
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[loki.relabel.alloy_logs.receiver]",
+          "refs": [
+            "loki.relabel.alloy_logs.receiver"
+          ],
+          "range": {
+            "from": 414,
+            "to": 461,
+            "line": 15
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "stage.labels",
+          "index": 0,
+          "range": {
+            "from": 469,
+            "to": 585,
+            "line": 17
+          },
+          "attrs": [
+            {
+              "name": "values",
+              "kind": "expr",
+              "text": "{\n            version = string.format(\"Hello%s\", constants.version),\n        }",
+              "range": {
+                "from": 492,
+                "to": 579,
+                "line": 18
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "receiver"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/docker-compose.alloy/loki.relabel.alloy_logs",
+      "kind": "component",
+      "component": "loki.relabel",
+      "label": "alloy_logs",
+      "ref": "loki.relabel.alloy_logs",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/docker-compose.alloy",
+      "file": "alloy-examples/docker-compose.alloy",
+      "range": {
+        "from": 589,
+        "to": 833,
+        "line": 24
+      },
+      "attrs": [
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[loki.write.loki.receiver]",
+          "refs": [
+            "loki.write.loki.receiver"
+          ],
+          "range": {
+            "from": 792,
+            "to": 831,
+            "line": 37
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "rule",
+          "index": 0,
+          "range": {
+            "from": 619,
+            "to": 718,
+            "line": 27
+          },
+          "attrs": [
+            {
+              "name": "target_label",
+              "kind": "value",
+              "text": "\"instance\"",
+              "range": {
+                "from": 628,
+                "to": 653,
+                "line": 28
+              }
+            },
+            {
+              "name": "replacement",
+              "kind": "expr",
+              "text": "string.format(\"version%s\", constants.version)",
+              "range": {
+                "from": 656,
+                "to": 715,
+                "line": 29
+              }
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "rule",
+          "index": 1,
+          "range": {
+            "from": 721,
+            "to": 789,
+            "line": 32
+          },
+          "attrs": [
+            {
+              "name": "target_label",
+              "kind": "value",
+              "text": "\"job\"",
+              "range": {
+                "from": 730,
+                "to": 750,
+                "line": 33
+              }
+            },
+            {
+              "name": "replacement",
+              "kind": "value",
+              "text": "\"integrations/self\"",
+              "range": {
+                "from": 753,
+                "to": 786,
+                "line": 34
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "receiver",
+        "rules"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/docker-compose.alloy/tracing",
+      "kind": "config",
+      "component": "tracing",
+      "label": "",
+      "scope": "file:alloy-examples/docker-compose.alloy",
+      "file": "alloy-examples/docker-compose.alloy",
+      "range": {
+        "from": 835,
+        "to": 1026,
+        "line": 40
+      },
+      "attrs": [
+        {
+          "name": "sampling_fraction",
+          "kind": "value",
+          "text": "1.0",
+          "range": {
+            "from": 896,
+            "to": 919,
+            "line": 42
+          }
+        },
+        {
+          "name": "write_to",
+          "kind": "refs",
+          "text": "[otelcol.exporter.otlp.tempo.input]",
+          "refs": [
+            "otelcol.exporter.otlp.tempo.input"
+          ],
+          "range": {
+            "from": 978,
+            "to": 1024,
+            "line": 45
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "file:alloy-examples/docker-compose.alloy/prometheus.exporter.self.alloy",
+      "kind": "component",
+      "component": "prometheus.exporter.self",
+      "label": "alloy",
+      "ref": "prometheus.exporter.self.alloy",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/docker-compose.alloy",
+      "file": "alloy-examples/docker-compose.alloy",
+      "range": {
+        "from": 1115,
+        "to": 1150,
+        "line": 50
+      },
+      "comment": "// Collect metrics from the local running Alloy instance and forward to\n// Prometheus.",
+      "attrs": [],
+      "blocks": [],
+      "exports": [
+        "targets"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/docker-compose.alloy/prometheus.scrape.alloy",
+      "kind": "component",
+      "component": "prometheus.scrape",
+      "label": "alloy",
+      "ref": "prometheus.scrape.alloy",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/docker-compose.alloy",
+      "file": "alloy-examples/docker-compose.alloy",
+      "range": {
+        "from": 1151,
+        "to": 1288,
+        "line": 51
+      },
+      "attrs": [
+        {
+          "name": "targets",
+          "kind": "refs",
+          "text": "prometheus.exporter.self.alloy.targets",
+          "refs": [
+            "prometheus.exporter.self.alloy.targets"
+          ],
+          "range": {
+            "from": 1180,
+            "to": 1231,
+            "line": 52
+          }
+        },
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[prometheus.remote_write.mimir.receiver]",
+          "refs": [
+            "prometheus.remote_write.mimir.receiver"
+          ],
+          "range": {
+            "from": 1233,
+            "to": 1286,
+            "line": 53
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "file:alloy-examples/docker-compose.alloy/pyroscope.scrape.default",
+      "kind": "component",
+      "component": "pyroscope.scrape",
+      "label": "default",
+      "ref": "pyroscope.scrape.default",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/docker-compose.alloy",
+      "file": "alloy-examples/docker-compose.alloy",
+      "range": {
+        "from": 1377,
+        "to": 1544,
+        "line": 58
+      },
+      "comment": "// Collect profiles from the local running Alloy instance and forward to\n// Pyroscope.",
+      "attrs": [
+        {
+          "name": "targets",
+          "kind": "value",
+          "text": "[\n    {\"__address__\" = \"localhost:12345\", \"service_name\" = \"alloy\"},\n  ]",
+          "range": {
+            "from": 1408,
+            "to": 1490,
+            "line": 59
+          }
+        },
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[pyroscope.write.pyroscope.receiver]",
+          "refs": [
+            "pyroscope.write.pyroscope.receiver"
+          ],
+          "range": {
+            "from": 1493,
+            "to": 1542,
+            "line": 62
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "file:alloy-examples/docker-compose.alloy/prometheus.remote_write.mimir",
+      "kind": "component",
+      "component": "prometheus.remote_write",
+      "label": "mimir",
+      "ref": "prometheus.remote_write.mimir",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/docker-compose.alloy",
+      "file": "alloy-examples/docker-compose.alloy",
+      "range": {
+        "from": 1546,
+        "to": 1712,
+        "line": 65
+      },
+      "attrs": [],
+      "blocks": [
+        {
+          "name": "endpoint",
+          "index": 0,
+          "range": {
+            "from": 1581,
+            "to": 1710,
+            "line": 66
+          },
+          "attrs": [
+            {
+              "name": "url",
+              "kind": "expr",
+              "text": "string.format(\n\t\t\t\"http://%s/api/v1/push\",\n\t\t\tcoalesce(sys.env(\"REMOTE_WRITE_HOST\"), \"localhost:9009\"),\n\t\t)",
+              "range": {
+                "from": 1594,
+                "to": 1707,
+                "line": 67
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "receiver"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/docker-compose.alloy/loki.write.loki",
+      "kind": "component",
+      "component": "loki.write",
+      "label": "loki",
+      "ref": "loki.write.loki",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/docker-compose.alloy",
+      "file": "alloy-examples/docker-compose.alloy",
+      "range": {
+        "from": 1714,
+        "to": 1863,
+        "line": 74
+      },
+      "attrs": [],
+      "blocks": [
+        {
+          "name": "endpoint",
+          "index": 0,
+          "range": {
+            "from": 1735,
+            "to": 1861,
+            "line": 75
+          },
+          "attrs": [
+            {
+              "name": "url",
+              "kind": "expr",
+              "text": "string.format(\n\t\t\t\"http://%s/loki/api/v1/push\",\n\t\t\tcoalesce(sys.env(\"LOKI_HOST\"), \"localhost:3100\"),\n\t\t)",
+              "range": {
+                "from": 1748,
+                "to": 1858,
+                "line": 76
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "receiver"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/docker-compose.alloy/otelcol.exporter.otlp.tempo",
+      "kind": "component",
+      "component": "otelcol.exporter.otlp",
+      "label": "tempo",
+      "ref": "otelcol.exporter.otlp.tempo",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/docker-compose.alloy",
+      "file": "alloy-examples/docker-compose.alloy",
+      "range": {
+        "from": 1865,
+        "to": 2006,
+        "line": 83
+      },
+      "attrs": [],
+      "blocks": [
+        {
+          "name": "client",
+          "index": 0,
+          "range": {
+            "from": 1898,
+            "to": 2004,
+            "line": 84
+          },
+          "attrs": [
+            {
+              "name": "endpoint",
+              "kind": "expr",
+              "text": "coalesce(sys.env(\"TEMPO_HOST\"), \"localhost:4317\")",
+              "range": {
+                "from": 1909,
+                "to": 1969,
+                "line": 85
+              }
+            }
+          ],
+          "blocks": [
+            {
+              "name": "tls",
+              "index": 0,
+              "range": {
+                "from": 1973,
+                "to": 2001,
+                "line": 87
+              },
+              "attrs": [
+                {
+                  "name": "insecure",
+                  "kind": "value",
+                  "text": "true",
+                  "range": {
+                    "from": 1982,
+                    "to": 1997,
+                    "line": 88
+                  }
+                }
+              ],
+              "blocks": []
+            }
+          ]
+        }
+      ],
+      "exports": [
+        "input"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/docker-compose.alloy/pyroscope.write.pyroscope",
+      "kind": "component",
+      "component": "pyroscope.write",
+      "label": "pyroscope",
+      "ref": "pyroscope.write.pyroscope",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/docker-compose.alloy",
+      "file": "alloy-examples/docker-compose.alloy",
+      "range": {
+        "from": 2008,
+        "to": 2155,
+        "line": 93
+      },
+      "attrs": [],
+      "blocks": [
+        {
+          "name": "endpoint",
+          "index": 0,
+          "range": {
+            "from": 2039,
+            "to": 2153,
+            "line": 94
+          },
+          "attrs": [
+            {
+              "name": "url",
+              "kind": "expr",
+              "text": "string.format(\n\t\t\t\"http://%s\",\n\t\t\tcoalesce(sys.env(\"PYROSCOPE_HOST\"), \"localhost:4040\"),\n\t\t)",
+              "range": {
+                "from": 2052,
+                "to": 2150,
+                "line": 95
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "receiver"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/oracledb-comments.alloy/prometheus.exporter.oracledb.oracledb_a",
+      "kind": "component",
+      "component": "prometheus.exporter.oracledb",
+      "label": "oracledb_a",
+      "ref": "prometheus.exporter.oracledb.oracledb_a",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/oracledb-comments.alloy",
+      "file": "alloy-examples/oracledb-comments.alloy",
+      "range": {
+        "from": 337,
+        "to": 514,
+        "line": 6
+      },
+      "attrs": [
+        {
+          "name": "connection_string",
+          "kind": "value",
+          "text": "\"oracle://system:testpassword@oracledb1:1521/FREEPDB1\"",
+          "range": {
+            "from": 382,
+            "to": 456,
+            "line": 7
+          }
+        },
+        {
+          "name": "custom_metrics",
+          "kind": "value",
+          "text": "[\"/etc/alloy/custom-metrics.toml\"]",
+          "range": {
+            "from": 458,
+            "to": 512,
+            "line": 8
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": [
+        "targets"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/oracledb-comments.alloy/prometheus.exporter.oracledb.oracledb_b",
+      "kind": "component",
+      "component": "prometheus.exporter.oracledb",
+      "label": "oracledb_b",
+      "ref": "prometheus.exporter.oracledb.oracledb_b",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/oracledb-comments.alloy",
+      "file": "alloy-examples/oracledb-comments.alloy",
+      "range": {
+        "from": 516,
+        "to": 693,
+        "line": 11
+      },
+      "attrs": [
+        {
+          "name": "connection_string",
+          "kind": "value",
+          "text": "\"oracle://system:testpassword@oracledb1:1521/FREEPDB1\"",
+          "range": {
+            "from": 561,
+            "to": 635,
+            "line": 12
+          }
+        },
+        {
+          "name": "custom_metrics",
+          "kind": "value",
+          "text": "[\"/etc/alloy/custom-metrics.toml\"]",
+          "range": {
+            "from": 637,
+            "to": 691,
+            "line": 13
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": [
+        "targets"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/oracledb-comments.alloy/prometheus.exporter.oracledb.oracledb_c",
+      "kind": "component",
+      "component": "prometheus.exporter.oracledb",
+      "label": "oracledb_c",
+      "ref": "prometheus.exporter.oracledb.oracledb_c",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/oracledb-comments.alloy",
+      "file": "alloy-examples/oracledb-comments.alloy",
+      "range": {
+        "from": 695,
+        "to": 1051,
+        "line": 16
+      },
+      "attrs": [
+        {
+          "name": "custom_metrics",
+          "kind": "value",
+          "text": "[\"/etc/alloy/custom-metrics.toml\"]",
+          "range": {
+            "from": 740,
+            "to": 791,
+            "line": 17
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "database",
+          "index": 0,
+          "range": {
+            "from": 794,
+            "to": 920,
+            "line": 19
+          },
+          "attrs": [
+            {
+              "name": "name",
+              "kind": "value",
+              "text": "\"oracledb_c1\"",
+              "range": {
+                "from": 807,
+                "to": 840,
+                "line": 20
+              }
+            },
+            {
+              "name": "connection_string",
+              "kind": "value",
+              "text": "\"oracle://system:testpassword@oracledb1:1521/FREEPDB1\"",
+              "range": {
+                "from": 843,
+                "to": 917,
+                "line": 21
+              }
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "database",
+          "index": 1,
+          "range": {
+            "from": 923,
+            "to": 1049,
+            "line": 24
+          },
+          "attrs": [
+            {
+              "name": "name",
+              "kind": "value",
+              "text": "\"oracledb_c2\"",
+              "range": {
+                "from": 936,
+                "to": 969,
+                "line": 25
+              }
+            },
+            {
+              "name": "connection_string",
+              "kind": "value",
+              "text": "\"oracle://system:testpassword@oracledb2:1521/FREEPDB1\"",
+              "range": {
+                "from": 972,
+                "to": 1046,
+                "line": 26
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "targets"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/oracledb-comments.alloy/prometheus.exporter.oracledb.oracledb_d",
+      "kind": "component",
+      "component": "prometheus.exporter.oracledb",
+      "label": "oracledb_d",
+      "ref": "prometheus.exporter.oracledb.oracledb_d",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/oracledb-comments.alloy",
+      "file": "alloy-examples/oracledb-comments.alloy",
+      "range": {
+        "from": 1053,
+        "to": 1409,
+        "line": 30
+      },
+      "attrs": [
+        {
+          "name": "custom_metrics",
+          "kind": "value",
+          "text": "[\"/etc/alloy/custom-metrics.toml\"]",
+          "range": {
+            "from": 1098,
+            "to": 1149,
+            "line": 31
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "database",
+          "index": 0,
+          "range": {
+            "from": 1152,
+            "to": 1278,
+            "line": 33
+          },
+          "attrs": [
+            {
+              "name": "name",
+              "kind": "value",
+              "text": "\"oracledb_d1\"",
+              "range": {
+                "from": 1165,
+                "to": 1198,
+                "line": 34
+              }
+            },
+            {
+              "name": "connection_string",
+              "kind": "value",
+              "text": "\"oracle://system:testpassword@oracledb1:1521/FREEPDB1\"",
+              "range": {
+                "from": 1201,
+                "to": 1275,
+                "line": 35
+              }
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "database",
+          "index": 1,
+          "range": {
+            "from": 1281,
+            "to": 1407,
+            "line": 38
+          },
+          "attrs": [
+            {
+              "name": "name",
+              "kind": "value",
+              "text": "\"oracledb_d2\"",
+              "range": {
+                "from": 1294,
+                "to": 1327,
+                "line": 39
+              }
+            },
+            {
+              "name": "connection_string",
+              "kind": "value",
+              "text": "\"oracle://system:testpassword@oracledb2:1521/FREEPDB1\"",
+              "range": {
+                "from": 1330,
+                "to": 1404,
+                "line": 40
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "targets"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/oracledb-comments.alloy/prometheus.scrape.oracledb_a",
+      "kind": "component",
+      "component": "prometheus.scrape",
+      "label": "oracledb_a",
+      "ref": "prometheus.scrape.oracledb_a",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/oracledb-comments.alloy",
+      "file": "alloy-examples/oracledb-comments.alloy",
+      "range": {
+        "from": 1411,
+        "to": 1627,
+        "line": 44
+      },
+      "attrs": [
+        {
+          "name": "targets",
+          "kind": "refs",
+          "text": "prometheus.exporter.oracledb.oracledb_a.targets",
+          "refs": [
+            "prometheus.exporter.oracledb.oracledb_a.targets"
+          ],
+          "range": {
+            "from": 1445,
+            "to": 1510,
+            "line": 45
+          }
+        },
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[prometheus.remote_write.oracledb_a.receiver]",
+          "refs": [
+            "prometheus.remote_write.oracledb_a.receiver"
+          ],
+          "range": {
+            "from": 1512,
+            "to": 1575,
+            "line": 46
+          }
+        },
+        {
+          "name": "scrape_interval",
+          "kind": "value",
+          "text": "\"31s\"",
+          "range": {
+            "from": 1577,
+            "to": 1600,
+            "line": 47
+          }
+        },
+        {
+          "name": "scrape_timeout",
+          "kind": "value",
+          "text": "\"30s\"",
+          "range": {
+            "from": 1602,
+            "to": 1625,
+            "line": 48
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "file:alloy-examples/oracledb-comments.alloy/prometheus.scrape.oracledb_b",
+      "kind": "component",
+      "component": "prometheus.scrape",
+      "label": "oracledb_b",
+      "ref": "prometheus.scrape.oracledb_b",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/oracledb-comments.alloy",
+      "file": "alloy-examples/oracledb-comments.alloy",
+      "range": {
+        "from": 1629,
+        "to": 1845,
+        "line": 51
+      },
+      "attrs": [
+        {
+          "name": "targets",
+          "kind": "refs",
+          "text": "prometheus.exporter.oracledb.oracledb_b.targets",
+          "refs": [
+            "prometheus.exporter.oracledb.oracledb_b.targets"
+          ],
+          "range": {
+            "from": 1663,
+            "to": 1728,
+            "line": 52
+          }
+        },
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[prometheus.remote_write.oracledb_b.receiver]",
+          "refs": [
+            "prometheus.remote_write.oracledb_b.receiver"
+          ],
+          "range": {
+            "from": 1730,
+            "to": 1793,
+            "line": 53
+          }
+        },
+        {
+          "name": "scrape_interval",
+          "kind": "value",
+          "text": "\"31s\"",
+          "range": {
+            "from": 1795,
+            "to": 1818,
+            "line": 54
+          }
+        },
+        {
+          "name": "scrape_timeout",
+          "kind": "value",
+          "text": "\"30s\"",
+          "range": {
+            "from": 1820,
+            "to": 1843,
+            "line": 55
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "file:alloy-examples/oracledb-comments.alloy/prometheus.scrape.oracledb_c",
+      "kind": "component",
+      "component": "prometheus.scrape",
+      "label": "oracledb_c",
+      "ref": "prometheus.scrape.oracledb_c",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/oracledb-comments.alloy",
+      "file": "alloy-examples/oracledb-comments.alloy",
+      "range": {
+        "from": 1847,
+        "to": 2063,
+        "line": 58
+      },
+      "attrs": [
+        {
+          "name": "targets",
+          "kind": "refs",
+          "text": "prometheus.exporter.oracledb.oracledb_c.targets",
+          "refs": [
+            "prometheus.exporter.oracledb.oracledb_c.targets"
+          ],
+          "range": {
+            "from": 1881,
+            "to": 1946,
+            "line": 59
+          }
+        },
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[prometheus.remote_write.oracledb_c.receiver]",
+          "refs": [
+            "prometheus.remote_write.oracledb_c.receiver"
+          ],
+          "range": {
+            "from": 1948,
+            "to": 2011,
+            "line": 60
+          }
+        },
+        {
+          "name": "scrape_interval",
+          "kind": "value",
+          "text": "\"60s\"",
+          "range": {
+            "from": 2013,
+            "to": 2036,
+            "line": 61
+          }
+        },
+        {
+          "name": "scrape_timeout",
+          "kind": "value",
+          "text": "\"55s\"",
+          "range": {
+            "from": 2038,
+            "to": 2061,
+            "line": 62
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "file:alloy-examples/oracledb-comments.alloy/prometheus.scrape.oracledb_d",
+      "kind": "component",
+      "component": "prometheus.scrape",
+      "label": "oracledb_d",
+      "ref": "prometheus.scrape.oracledb_d",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/oracledb-comments.alloy",
+      "file": "alloy-examples/oracledb-comments.alloy",
+      "range": {
+        "from": 2065,
+        "to": 2281,
+        "line": 65
+      },
+      "attrs": [
+        {
+          "name": "targets",
+          "kind": "refs",
+          "text": "prometheus.exporter.oracledb.oracledb_d.targets",
+          "refs": [
+            "prometheus.exporter.oracledb.oracledb_d.targets"
+          ],
+          "range": {
+            "from": 2099,
+            "to": 2164,
+            "line": 66
+          }
+        },
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[prometheus.remote_write.oracledb_d.receiver]",
+          "refs": [
+            "prometheus.remote_write.oracledb_d.receiver"
+          ],
+          "range": {
+            "from": 2166,
+            "to": 2229,
+            "line": 67
+          }
+        },
+        {
+          "name": "scrape_interval",
+          "kind": "value",
+          "text": "\"60s\"",
+          "range": {
+            "from": 2231,
+            "to": 2254,
+            "line": 68
+          }
+        },
+        {
+          "name": "scrape_timeout",
+          "kind": "value",
+          "text": "\"55s\"",
+          "range": {
+            "from": 2256,
+            "to": 2279,
+            "line": 69
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "file:alloy-examples/oracledb-comments.alloy/prometheus.remote_write.oracledb_a",
+      "kind": "component",
+      "component": "prometheus.remote_write",
+      "label": "oracledb_a",
+      "ref": "prometheus.remote_write.oracledb_a",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/oracledb-comments.alloy",
+      "file": "alloy-examples/oracledb-comments.alloy",
+      "range": {
+        "from": 2283,
+        "to": 2547,
+        "line": 72
+      },
+      "attrs": [
+        {
+          "name": "external_labels",
+          "kind": "value",
+          "text": "{\n\t\ttest_name = \"oracledb_multi_component_a\",\n\t}",
+          "range": {
+            "from": 2479,
+            "to": 2545,
+            "line": 84
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "endpoint",
+          "index": 0,
+          "range": {
+            "from": 2323,
+            "to": 2477,
+            "line": 73
+          },
+          "attrs": [
+            {
+              "name": "url",
+              "kind": "value",
+              "text": "\"http://mimir:9009/api/v1/push\"",
+              "range": {
+                "from": 2336,
+                "to": 2373,
+                "line": 74
+              }
+            }
+          ],
+          "blocks": [
+            {
+              "name": "metadata_config",
+              "index": 0,
+              "range": {
+                "from": 2377,
+                "to": 2422,
+                "line": 76
+              },
+              "attrs": [
+                {
+                  "name": "send_interval",
+                  "kind": "value",
+                  "text": "\"1s\"",
+                  "range": {
+                    "from": 2398,
+                    "to": 2418,
+                    "line": 77
+                  }
+                }
+              ],
+              "blocks": []
+            },
+            {
+              "name": "queue_config",
+              "index": 0,
+              "range": {
+                "from": 2426,
+                "to": 2474,
+                "line": 80
+              },
+              "attrs": [
+                {
+                  "name": "max_samples_per_send",
+                  "kind": "value",
+                  "text": "100",
+                  "range": {
+                    "from": 2444,
+                    "to": 2470,
+                    "line": 81
+                  }
+                }
+              ],
+              "blocks": []
+            }
+          ]
+        }
+      ],
+      "exports": [
+        "receiver"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/oracledb-comments.alloy/prometheus.remote_write.oracledb_b",
+      "kind": "component",
+      "component": "prometheus.remote_write",
+      "label": "oracledb_b",
+      "ref": "prometheus.remote_write.oracledb_b",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/oracledb-comments.alloy",
+      "file": "alloy-examples/oracledb-comments.alloy",
+      "range": {
+        "from": 2549,
+        "to": 2813,
+        "line": 89
+      },
+      "attrs": [
+        {
+          "name": "external_labels",
+          "kind": "value",
+          "text": "{\n\t\ttest_name = \"oracledb_multi_component_b\",\n\t}",
+          "range": {
+            "from": 2745,
+            "to": 2811,
+            "line": 101
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "endpoint",
+          "index": 0,
+          "range": {
+            "from": 2589,
+            "to": 2743,
+            "line": 90
+          },
+          "attrs": [
+            {
+              "name": "url",
+              "kind": "value",
+              "text": "\"http://mimir:9009/api/v1/push\"",
+              "range": {
+                "from": 2602,
+                "to": 2639,
+                "line": 91
+              }
+            }
+          ],
+          "blocks": [
+            {
+              "name": "metadata_config",
+              "index": 0,
+              "range": {
+                "from": 2643,
+                "to": 2688,
+                "line": 93
+              },
+              "attrs": [
+                {
+                  "name": "send_interval",
+                  "kind": "value",
+                  "text": "\"1s\"",
+                  "range": {
+                    "from": 2664,
+                    "to": 2684,
+                    "line": 94
+                  }
+                }
+              ],
+              "blocks": []
+            },
+            {
+              "name": "queue_config",
+              "index": 0,
+              "range": {
+                "from": 2692,
+                "to": 2740,
+                "line": 97
+              },
+              "attrs": [
+                {
+                  "name": "max_samples_per_send",
+                  "kind": "value",
+                  "text": "100",
+                  "range": {
+                    "from": 2710,
+                    "to": 2736,
+                    "line": 98
+                  }
+                }
+              ],
+              "blocks": []
+            }
+          ]
+        }
+      ],
+      "exports": [
+        "receiver"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/oracledb-comments.alloy/prometheus.remote_write.oracledb_c",
+      "kind": "component",
+      "component": "prometheus.remote_write",
+      "label": "oracledb_c",
+      "ref": "prometheus.remote_write.oracledb_c",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/oracledb-comments.alloy",
+      "file": "alloy-examples/oracledb-comments.alloy",
+      "range": {
+        "from": 2815,
+        "to": 3079,
+        "line": 106
+      },
+      "attrs": [
+        {
+          "name": "external_labels",
+          "kind": "value",
+          "text": "{\n\t\ttest_name = \"oracledb_multi_component_c\",\n\t}",
+          "range": {
+            "from": 3011,
+            "to": 3077,
+            "line": 118
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "endpoint",
+          "index": 0,
+          "range": {
+            "from": 2855,
+            "to": 3009,
+            "line": 107
+          },
+          "attrs": [
+            {
+              "name": "url",
+              "kind": "value",
+              "text": "\"http://mimir:9009/api/v1/push\"",
+              "range": {
+                "from": 2868,
+                "to": 2905,
+                "line": 108
+              }
+            }
+          ],
+          "blocks": [
+            {
+              "name": "metadata_config",
+              "index": 0,
+              "range": {
+                "from": 2909,
+                "to": 2954,
+                "line": 110
+              },
+              "attrs": [
+                {
+                  "name": "send_interval",
+                  "kind": "value",
+                  "text": "\"1s\"",
+                  "range": {
+                    "from": 2930,
+                    "to": 2950,
+                    "line": 111
+                  }
+                }
+              ],
+              "blocks": []
+            },
+            {
+              "name": "queue_config",
+              "index": 0,
+              "range": {
+                "from": 2958,
+                "to": 3006,
+                "line": 114
+              },
+              "attrs": [
+                {
+                  "name": "max_samples_per_send",
+                  "kind": "value",
+                  "text": "100",
+                  "range": {
+                    "from": 2976,
+                    "to": 3002,
+                    "line": 115
+                  }
+                }
+              ],
+              "blocks": []
+            }
+          ]
+        }
+      ],
+      "exports": [
+        "receiver"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/oracledb-comments.alloy/prometheus.remote_write.oracledb_d",
+      "kind": "component",
+      "component": "prometheus.remote_write",
+      "label": "oracledb_d",
+      "ref": "prometheus.remote_write.oracledb_d",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/oracledb-comments.alloy",
+      "file": "alloy-examples/oracledb-comments.alloy",
+      "range": {
+        "from": 3081,
+        "to": 3345,
+        "line": 123
+      },
+      "attrs": [
+        {
+          "name": "external_labels",
+          "kind": "value",
+          "text": "{\n\t\ttest_name = \"oracledb_multi_component_d\",\n\t}",
+          "range": {
+            "from": 3277,
+            "to": 3343,
+            "line": 135
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "endpoint",
+          "index": 0,
+          "range": {
+            "from": 3121,
+            "to": 3275,
+            "line": 124
+          },
+          "attrs": [
+            {
+              "name": "url",
+              "kind": "value",
+              "text": "\"http://mimir:9009/api/v1/push\"",
+              "range": {
+                "from": 3134,
+                "to": 3171,
+                "line": 125
+              }
+            }
+          ],
+          "blocks": [
+            {
+              "name": "metadata_config",
+              "index": 0,
+              "range": {
+                "from": 3175,
+                "to": 3220,
+                "line": 127
+              },
+              "attrs": [
+                {
+                  "name": "send_interval",
+                  "kind": "value",
+                  "text": "\"1s\"",
+                  "range": {
+                    "from": 3196,
+                    "to": 3216,
+                    "line": 128
+                  }
+                }
+              ],
+              "blocks": []
+            },
+            {
+              "name": "queue_config",
+              "index": 0,
+              "range": {
+                "from": 3224,
+                "to": 3272,
+                "line": 131
+              },
+              "attrs": [
+                {
+                  "name": "max_samples_per_send",
+                  "kind": "value",
+                  "text": "100",
+                  "range": {
+                    "from": 3242,
+                    "to": 3268,
+                    "line": 132
+                  }
+                }
+              ],
+              "blocks": []
+            }
+          ]
+        }
+      ],
+      "exports": [
+        "receiver"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/prometheus-operator.alloy/logging",
+      "kind": "config",
+      "component": "logging",
+      "label": "",
+      "scope": "file:alloy-examples/prometheus-operator.alloy",
+      "file": "alloy-examples/prometheus-operator.alloy",
+      "range": {
+        "from": 0,
+        "to": 29,
+        "line": 1
+      },
+      "attrs": [
+        {
+          "name": "level",
+          "kind": "value",
+          "text": "\"debug\"",
+          "range": {
+            "from": 12,
+            "to": 27,
+            "line": 2
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "file:alloy-examples/prometheus-operator.alloy/livedebugging",
+      "kind": "config",
+      "component": "livedebugging",
+      "label": "",
+      "scope": "file:alloy-examples/prometheus-operator.alloy",
+      "file": "alloy-examples/prometheus-operator.alloy",
+      "range": {
+        "from": 31,
+        "to": 65,
+        "line": 5
+      },
+      "attrs": [
+        {
+          "name": "enabled",
+          "kind": "value",
+          "text": "true",
+          "range": {
+            "from": 49,
+            "to": 63,
+            "line": 6
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "file:alloy-examples/prometheus-operator.alloy/prometheus.operator.servicemonitors.default",
+      "kind": "component",
+      "component": "prometheus.operator.servicemonitors",
+      "label": "default",
+      "ref": "prometheus.operator.servicemonitors.default",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/prometheus-operator.alloy",
+      "file": "alloy-examples/prometheus-operator.alloy",
+      "range": {
+        "from": 67,
+        "to": 888,
+        "line": 9
+      },
+      "attrs": [
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[prometheus.relabel.servicemonitors.receiver]",
+          "refs": [
+            "prometheus.relabel.servicemonitors.receiver"
+          ],
+          "range": {
+            "from": 117,
+            "to": 175,
+            "line": 10
+          }
+        },
+        {
+          "name": "namespaces",
+          "kind": "expr",
+          "text": "[sys.env(\"POD_NAMESPACE\")]",
+          "range": {
+            "from": 178,
+            "to": 217,
+            "line": 11
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "scrape",
+          "index": 0,
+          "range": {
+            "from": 282,
+            "to": 411,
+            "line": 13
+          },
+          "comment": "// honor_metadata forwards TYPE/HELP; asserted in k8s_test.",
+          "attrs": [
+            {
+              "name": "honor_metadata",
+              "kind": "value",
+              "text": "true",
+              "range": {
+                "from": 295,
+                "to": 329,
+                "line": 14
+              }
+            },
+            {
+              "name": "scrape_native_histograms",
+              "kind": "value",
+              "text": "true",
+              "range": {
+                "from": 334,
+                "to": 368,
+                "line": 15
+              }
+            },
+            {
+              "name": "scrape_classic_histograms",
+              "kind": "value",
+              "text": "true",
+              "range": {
+                "from": 373,
+                "to": 407,
+                "line": 16
+              }
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "scrape_class",
+          "index": 0,
+          "range": {
+            "from": 633,
+            "to": 801,
+            "line": 21
+          },
+          "comment": "// Referenced by name from the ServiceMonitor's scrapeClass field rather than\n  // marked default, so the named lookup is what gets exercised. The relabel\n  // rule makes the class observable on the resulting series.",
+          "attrs": [
+            {
+              "name": "name",
+              "kind": "value",
+              "text": "\"test-class\"",
+              "range": {
+                "from": 652,
+                "to": 671,
+                "line": 22
+              }
+            }
+          ],
+          "blocks": [
+            {
+              "name": "relabel_rule",
+              "index": 0,
+              "range": {
+                "from": 676,
+                "to": 797,
+                "line": 23
+              },
+              "attrs": [
+                {
+                  "name": "action",
+                  "kind": "value",
+                  "text": "\"replace\"",
+                  "range": {
+                    "from": 697,
+                    "to": 721,
+                    "line": 24
+                  }
+                },
+                {
+                  "name": "target_label",
+                  "kind": "value",
+                  "text": "\"scrape_class\"",
+                  "range": {
+                    "from": 728,
+                    "to": 757,
+                    "line": 25
+                  }
+                },
+                {
+                  "name": "replacement",
+                  "kind": "value",
+                  "text": "\"test-class\"",
+                  "range": {
+                    "from": 764,
+                    "to": 791,
+                    "line": 26
+                  }
+                }
+              ],
+              "blocks": []
+            }
+          ]
+        },
+        {
+          "name": "selector",
+          "index": 0,
+          "range": {
+            "from": 804,
+            "to": 886,
+            "line": 29
+          },
+          "attrs": [
+            {
+              "name": "match_labels",
+              "kind": "value",
+              "text": "{\n      \"alloy-integration-test\" = \"true\",\n    }",
+              "range": {
+                "from": 819,
+                "to": 882,
+                "line": 30
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": []
+    },
+    {
+      "id": "file:alloy-examples/prometheus-operator.alloy/prometheus.relabel.servicemonitors",
+      "kind": "component",
+      "component": "prometheus.relabel",
+      "label": "servicemonitors",
+      "ref": "prometheus.relabel.servicemonitors",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/prometheus-operator.alloy",
+      "file": "alloy-examples/prometheus-operator.alloy",
+      "range": {
+        "from": 890,
+        "to": 1281,
+        "line": 36
+      },
+      "attrs": [
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[prometheus.remote_write.mimir.receiver]",
+          "refs": [
+            "prometheus.remote_write.mimir.receiver"
+          ],
+          "range": {
+            "from": 931,
+            "to": 984,
+            "line": 37
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "rule",
+          "index": 0,
+          "range": {
+            "from": 987,
+            "to": 1099,
+            "line": 38
+          },
+          "attrs": [
+            {
+              "name": "action",
+              "kind": "value",
+              "text": "\"replace\"",
+              "range": {
+                "from": 998,
+                "to": 1022,
+                "line": 39
+              }
+            },
+            {
+              "name": "target_label",
+              "kind": "value",
+              "text": "\"alloy_test_name\"",
+              "range": {
+                "from": 1027,
+                "to": 1059,
+                "line": 40
+              }
+            },
+            {
+              "name": "replacement",
+              "kind": "value",
+              "text": "\"servicemonitor\"",
+              "range": {
+                "from": 1064,
+                "to": 1095,
+                "line": 41
+              }
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "rule",
+          "index": 1,
+          "range": {
+            "from": 1102,
+            "to": 1279,
+            "line": 43
+          },
+          "attrs": [
+            {
+              "name": "action",
+              "kind": "value",
+              "text": "\"replace\"",
+              "range": {
+                "from": 1113,
+                "to": 1138,
+                "line": 44
+              }
+            },
+            {
+              "name": "source_labels",
+              "kind": "value",
+              "text": "[\"__name__\"]",
+              "range": {
+                "from": 1143,
+                "to": 1171,
+                "line": 45
+              }
+            },
+            {
+              "name": "regex",
+              "kind": "value",
+              "text": "\"(.*)\"",
+              "range": {
+                "from": 1176,
+                "to": 1198,
+                "line": 46
+              }
+            },
+            {
+              "name": "target_label",
+              "kind": "value",
+              "text": "\"__name__\"",
+              "range": {
+                "from": 1203,
+                "to": 1229,
+                "line": 47
+              }
+            },
+            {
+              "name": "replacement",
+              "kind": "value",
+              "text": "\"test_servicemonitors_$1\"",
+              "range": {
+                "from": 1234,
+                "to": 1275,
+                "line": 48
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "receiver",
+        "rules"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/prometheus-operator.alloy/prometheus.operator.podmonitors.default",
+      "kind": "component",
+      "component": "prometheus.operator.podmonitors",
+      "label": "default",
+      "ref": "prometheus.operator.podmonitors.default",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/prometheus-operator.alloy",
+      "file": "alloy-examples/prometheus-operator.alloy",
+      "range": {
+        "from": 1283,
+        "to": 1644,
+        "line": 52
+      },
+      "attrs": [
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[prometheus.relabel.podmonitors.receiver]",
+          "refs": [
+            "prometheus.relabel.podmonitors.receiver"
+          ],
+          "range": {
+            "from": 1329,
+            "to": 1383,
+            "line": 53
+          }
+        },
+        {
+          "name": "namespaces",
+          "kind": "expr",
+          "text": "[sys.env(\"POD_NAMESPACE\")]",
+          "range": {
+            "from": 1386,
+            "to": 1425,
+            "line": 54
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "scrape",
+          "index": 0,
+          "range": {
+            "from": 1428,
+            "to": 1557,
+            "line": 55
+          },
+          "attrs": [
+            {
+              "name": "honor_metadata",
+              "kind": "value",
+              "text": "true",
+              "range": {
+                "from": 1441,
+                "to": 1475,
+                "line": 56
+              }
+            },
+            {
+              "name": "scrape_native_histograms",
+              "kind": "value",
+              "text": "true",
+              "range": {
+                "from": 1480,
+                "to": 1514,
+                "line": 57
+              }
+            },
+            {
+              "name": "scrape_classic_histograms",
+              "kind": "value",
+              "text": "true",
+              "range": {
+                "from": 1519,
+                "to": 1553,
+                "line": 58
+              }
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "selector",
+          "index": 0,
+          "range": {
+            "from": 1560,
+            "to": 1642,
+            "line": 60
+          },
+          "attrs": [
+            {
+              "name": "match_labels",
+              "kind": "value",
+              "text": "{\n      \"alloy-integration-test\" = \"true\",\n    }",
+              "range": {
+                "from": 1575,
+                "to": 1638,
+                "line": 61
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": []
+    },
+    {
+      "id": "file:alloy-examples/prometheus-operator.alloy/prometheus.relabel.podmonitors",
+      "kind": "component",
+      "component": "prometheus.relabel",
+      "label": "podmonitors",
+      "ref": "prometheus.relabel.podmonitors",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/prometheus-operator.alloy",
+      "file": "alloy-examples/prometheus-operator.alloy",
+      "range": {
+        "from": 1646,
+        "to": 2025,
+        "line": 67
+      },
+      "attrs": [
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[prometheus.remote_write.mimir.receiver]",
+          "refs": [
+            "prometheus.remote_write.mimir.receiver"
+          ],
+          "range": {
+            "from": 1683,
+            "to": 1736,
+            "line": 68
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "rule",
+          "index": 0,
+          "range": {
+            "from": 1739,
+            "to": 1847,
+            "line": 69
+          },
+          "attrs": [
+            {
+              "name": "action",
+              "kind": "value",
+              "text": "\"replace\"",
+              "range": {
+                "from": 1750,
+                "to": 1774,
+                "line": 70
+              }
+            },
+            {
+              "name": "target_label",
+              "kind": "value",
+              "text": "\"alloy_test_name\"",
+              "range": {
+                "from": 1779,
+                "to": 1811,
+                "line": 71
+              }
+            },
+            {
+              "name": "replacement",
+              "kind": "value",
+              "text": "\"podmonitor\"",
+              "range": {
+                "from": 1816,
+                "to": 1843,
+                "line": 72
+              }
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "rule",
+          "index": 1,
+          "range": {
+            "from": 1850,
+            "to": 2023,
+            "line": 74
+          },
+          "attrs": [
+            {
+              "name": "action",
+              "kind": "value",
+              "text": "\"replace\"",
+              "range": {
+                "from": 1861,
+                "to": 1886,
+                "line": 75
+              }
+            },
+            {
+              "name": "source_labels",
+              "kind": "value",
+              "text": "[\"__name__\"]",
+              "range": {
+                "from": 1891,
+                "to": 1919,
+                "line": 76
+              }
+            },
+            {
+              "name": "regex",
+              "kind": "value",
+              "text": "\"(.*)\"",
+              "range": {
+                "from": 1924,
+                "to": 1946,
+                "line": 77
+              }
+            },
+            {
+              "name": "target_label",
+              "kind": "value",
+              "text": "\"__name__\"",
+              "range": {
+                "from": 1951,
+                "to": 1977,
+                "line": 78
+              }
+            },
+            {
+              "name": "replacement",
+              "kind": "value",
+              "text": "\"test_podmonitors_$1\"",
+              "range": {
+                "from": 1982,
+                "to": 2019,
+                "line": 79
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "receiver",
+        "rules"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/prometheus-operator.alloy/prometheus.operator.probes.default",
+      "kind": "component",
+      "component": "prometheus.operator.probes",
+      "label": "default",
+      "ref": "prometheus.operator.probes.default",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/prometheus-operator.alloy",
+      "file": "alloy-examples/prometheus-operator.alloy",
+      "range": {
+        "from": 2027,
+        "to": 2287,
+        "line": 83
+      },
+      "attrs": [
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[prometheus.relabel.probes.receiver]",
+          "refs": [
+            "prometheus.relabel.probes.receiver"
+          ],
+          "range": {
+            "from": 2068,
+            "to": 2117,
+            "line": 84
+          }
+        },
+        {
+          "name": "namespaces",
+          "kind": "expr",
+          "text": "[sys.env(\"POD_NAMESPACE\")]",
+          "range": {
+            "from": 2120,
+            "to": 2159,
+            "line": 85
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "scrape",
+          "index": 0,
+          "range": {
+            "from": 2162,
+            "to": 2200,
+            "line": 86
+          },
+          "attrs": [
+            {
+              "name": "honor_metadata",
+              "kind": "value",
+              "text": "true",
+              "range": {
+                "from": 2175,
+                "to": 2196,
+                "line": 87
+              }
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "selector",
+          "index": 0,
+          "range": {
+            "from": 2203,
+            "to": 2285,
+            "line": 89
+          },
+          "attrs": [
+            {
+              "name": "match_labels",
+              "kind": "value",
+              "text": "{\n      \"alloy-integration-test\" = \"true\",\n    }",
+              "range": {
+                "from": 2218,
+                "to": 2281,
+                "line": 90
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": []
+    },
+    {
+      "id": "file:alloy-examples/prometheus-operator.alloy/prometheus.relabel.probes",
+      "kind": "component",
+      "component": "prometheus.relabel",
+      "label": "probes",
+      "ref": "prometheus.relabel.probes",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/prometheus-operator.alloy",
+      "file": "alloy-examples/prometheus-operator.alloy",
+      "range": {
+        "from": 2289,
+        "to": 2653,
+        "line": 96
+      },
+      "attrs": [
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[prometheus.remote_write.mimir.receiver]",
+          "refs": [
+            "prometheus.remote_write.mimir.receiver"
+          ],
+          "range": {
+            "from": 2321,
+            "to": 2374,
+            "line": 97
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "rule",
+          "index": 0,
+          "range": {
+            "from": 2377,
+            "to": 2480,
+            "line": 98
+          },
+          "attrs": [
+            {
+              "name": "action",
+              "kind": "value",
+              "text": "\"replace\"",
+              "range": {
+                "from": 2388,
+                "to": 2412,
+                "line": 99
+              }
+            },
+            {
+              "name": "target_label",
+              "kind": "value",
+              "text": "\"alloy_test_name\"",
+              "range": {
+                "from": 2417,
+                "to": 2449,
+                "line": 100
+              }
+            },
+            {
+              "name": "replacement",
+              "kind": "value",
+              "text": "\"probe\"",
+              "range": {
+                "from": 2454,
+                "to": 2476,
+                "line": 101
+              }
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "rule",
+          "index": 1,
+          "range": {
+            "from": 2483,
+            "to": 2651,
+            "line": 103
+          },
+          "attrs": [
+            {
+              "name": "action",
+              "kind": "value",
+              "text": "\"replace\"",
+              "range": {
+                "from": 2494,
+                "to": 2519,
+                "line": 104
+              }
+            },
+            {
+              "name": "source_labels",
+              "kind": "value",
+              "text": "[\"__name__\"]",
+              "range": {
+                "from": 2524,
+                "to": 2552,
+                "line": 105
+              }
+            },
+            {
+              "name": "regex",
+              "kind": "value",
+              "text": "\"(.*)\"",
+              "range": {
+                "from": 2557,
+                "to": 2579,
+                "line": 106
+              }
+            },
+            {
+              "name": "target_label",
+              "kind": "value",
+              "text": "\"__name__\"",
+              "range": {
+                "from": 2584,
+                "to": 2610,
+                "line": 107
+              }
+            },
+            {
+              "name": "replacement",
+              "kind": "value",
+              "text": "\"test_probes_$1\"",
+              "range": {
+                "from": 2615,
+                "to": 2647,
+                "line": 108
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "receiver",
+        "rules"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/prometheus-operator.alloy/prometheus.operator.scrapeconfigs.default",
+      "kind": "component",
+      "component": "prometheus.operator.scrapeconfigs",
+      "label": "default",
+      "ref": "prometheus.operator.scrapeconfigs.default",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/prometheus-operator.alloy",
+      "file": "alloy-examples/prometheus-operator.alloy",
+      "range": {
+        "from": 2655,
+        "to": 2929,
+        "line": 112
+      },
+      "attrs": [
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[prometheus.relabel.scrapeconfigs.receiver]",
+          "refs": [
+            "prometheus.relabel.scrapeconfigs.receiver"
+          ],
+          "range": {
+            "from": 2703,
+            "to": 2759,
+            "line": 113
+          }
+        },
+        {
+          "name": "namespaces",
+          "kind": "expr",
+          "text": "[sys.env(\"POD_NAMESPACE\")]",
+          "range": {
+            "from": 2762,
+            "to": 2801,
+            "line": 114
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "scrape",
+          "index": 0,
+          "range": {
+            "from": 2804,
+            "to": 2842,
+            "line": 115
+          },
+          "attrs": [
+            {
+              "name": "honor_metadata",
+              "kind": "value",
+              "text": "true",
+              "range": {
+                "from": 2817,
+                "to": 2838,
+                "line": 116
+              }
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "selector",
+          "index": 0,
+          "range": {
+            "from": 2845,
+            "to": 2927,
+            "line": 118
+          },
+          "attrs": [
+            {
+              "name": "match_labels",
+              "kind": "value",
+              "text": "{\n      \"alloy-integration-test\" = \"true\",\n    }",
+              "range": {
+                "from": 2860,
+                "to": 2923,
+                "line": 119
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": []
+    },
+    {
+      "id": "file:alloy-examples/prometheus-operator.alloy/prometheus.relabel.scrapeconfigs",
+      "kind": "component",
+      "component": "prometheus.relabel",
+      "label": "scrapeconfigs",
+      "ref": "prometheus.relabel.scrapeconfigs",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/prometheus-operator.alloy",
+      "file": "alloy-examples/prometheus-operator.alloy",
+      "range": {
+        "from": 2931,
+        "to": 3316,
+        "line": 125
+      },
+      "attrs": [
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[prometheus.remote_write.mimir.receiver]",
+          "refs": [
+            "prometheus.remote_write.mimir.receiver"
+          ],
+          "range": {
+            "from": 2970,
+            "to": 3023,
+            "line": 126
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "rule",
+          "index": 0,
+          "range": {
+            "from": 3026,
+            "to": 3136,
+            "line": 127
+          },
+          "attrs": [
+            {
+              "name": "action",
+              "kind": "value",
+              "text": "\"replace\"",
+              "range": {
+                "from": 3037,
+                "to": 3061,
+                "line": 128
+              }
+            },
+            {
+              "name": "target_label",
+              "kind": "value",
+              "text": "\"alloy_test_name\"",
+              "range": {
+                "from": 3066,
+                "to": 3098,
+                "line": 129
+              }
+            },
+            {
+              "name": "replacement",
+              "kind": "value",
+              "text": "\"scrapeconfig\"",
+              "range": {
+                "from": 3103,
+                "to": 3132,
+                "line": 130
+              }
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "rule",
+          "index": 1,
+          "range": {
+            "from": 3139,
+            "to": 3314,
+            "line": 132
+          },
+          "attrs": [
+            {
+              "name": "action",
+              "kind": "value",
+              "text": "\"replace\"",
+              "range": {
+                "from": 3150,
+                "to": 3175,
+                "line": 133
+              }
+            },
+            {
+              "name": "source_labels",
+              "kind": "value",
+              "text": "[\"__name__\"]",
+              "range": {
+                "from": 3180,
+                "to": 3208,
+                "line": 134
+              }
+            },
+            {
+              "name": "regex",
+              "kind": "value",
+              "text": "\"(.*)\"",
+              "range": {
+                "from": 3213,
+                "to": 3235,
+                "line": 135
+              }
+            },
+            {
+              "name": "target_label",
+              "kind": "value",
+              "text": "\"__name__\"",
+              "range": {
+                "from": 3240,
+                "to": 3266,
+                "line": 136
+              }
+            },
+            {
+              "name": "replacement",
+              "kind": "value",
+              "text": "\"test_scrapeconfigs_$1\"",
+              "range": {
+                "from": 3271,
+                "to": 3310,
+                "line": 137
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "receiver",
+        "rules"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/prometheus-operator.alloy/prometheus.remote_write.mimir",
+      "kind": "component",
+      "component": "prometheus.remote_write",
+      "label": "mimir",
+      "ref": "prometheus.remote_write.mimir",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/prometheus-operator.alloy",
+      "file": "alloy-examples/prometheus-operator.alloy",
+      "range": {
+        "from": 3318,
+        "to": 3527,
+        "line": 141
+      },
+      "attrs": [],
+      "blocks": [
+        {
+          "name": "endpoint",
+          "index": 0,
+          "range": {
+            "from": 3354,
+            "to": 3525,
+            "line": 142
+          },
+          "attrs": [
+            {
+              "name": "url",
+              "kind": "value",
+              "text": "\"http://mimir:9009/api/v1/push\"",
+              "range": {
+                "from": 3369,
+                "to": 3425,
+                "line": 143
+              }
+            },
+            {
+              "name": "protobuf_message",
+              "kind": "value",
+              "text": "\"io.prometheus.write.v2.Request\"",
+              "range": {
+                "from": 3430,
+                "to": 3487,
+                "line": 144
+              }
+            },
+            {
+              "name": "send_native_histograms",
+              "kind": "value",
+              "text": "true",
+              "range": {
+                "from": 3492,
+                "to": 3521,
+                "line": 145
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "receiver"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/promtail-kubernetes.alloy/discovery.kubernetes.fun",
+      "kind": "component",
+      "component": "discovery.kubernetes",
+      "label": "fun",
+      "ref": "discovery.kubernetes.fun",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/promtail-kubernetes.alloy",
+      "file": "alloy-examples/promtail-kubernetes.alloy",
+      "range": {
+        "from": 0,
+        "to": 547,
+        "line": 1
+      },
+      "attrs": [
+        {
+          "name": "api_server",
+          "kind": "value",
+          "text": "\"http://toby.pets.com/\"",
+          "range": {
+            "from": 30,
+            "to": 66,
+            "line": 2
+          }
+        },
+        {
+          "name": "role",
+          "kind": "value",
+          "text": "\"pod\"",
+          "range": {
+            "from": 68,
+            "to": 86,
+            "line": 3
+          }
+        },
+        {
+          "name": "proxy_url",
+          "kind": "value",
+          "text": "\"http://proxy.example.com\"",
+          "range": {
+            "from": 174,
+            "to": 212,
+            "line": 9
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "basic_auth",
+          "index": 0,
+          "range": {
+            "from": 89,
+            "to": 172,
+            "line": 5
+          },
+          "attrs": [
+            {
+              "name": "username",
+              "kind": "value",
+              "text": "\"robin\"",
+              "range": {
+                "from": 104,
+                "to": 127,
+                "line": 6
+              }
+            },
+            {
+              "name": "password_file",
+              "kind": "value",
+              "text": "\"/home/robin/.password\"",
+              "range": {
+                "from": 130,
+                "to": 169,
+                "line": 7
+              }
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "tls_config",
+          "index": 0,
+          "range": {
+            "from": 215,
+            "to": 433,
+            "line": 11
+          },
+          "attrs": [
+            {
+              "name": "ca_file",
+              "kind": "value",
+              "text": "\"/home/robin/.ca\"",
+              "range": {
+                "from": 230,
+                "to": 270,
+                "line": 12
+              }
+            },
+            {
+              "name": "cert_file",
+              "kind": "value",
+              "text": "\"/home/robin/.cert\"",
+              "range": {
+                "from": 273,
+                "to": 315,
+                "line": 13
+              }
+            },
+            {
+              "name": "key_file",
+              "kind": "value",
+              "text": "\"/home/robin/.key\"",
+              "range": {
+                "from": 318,
+                "to": 359,
+                "line": 14
+              }
+            },
+            {
+              "name": "server_name",
+              "kind": "value",
+              "text": "\"example.local\"",
+              "range": {
+                "from": 362,
+                "to": 400,
+                "line": 15
+              }
+            },
+            {
+              "name": "insecure_skip_verify",
+              "kind": "value",
+              "text": "true",
+              "range": {
+                "from": 403,
+                "to": 430,
+                "line": 16
+              }
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "selectors",
+          "index": 0,
+          "range": {
+            "from": 436,
+            "to": 545,
+            "line": 19
+          },
+          "attrs": [
+            {
+              "name": "role",
+              "kind": "value",
+              "text": "\"pod\"",
+              "range": {
+                "from": 450,
+                "to": 463,
+                "line": 20
+              }
+            },
+            {
+              "name": "field",
+              "kind": "expr",
+              "text": "\"spec.nodeName=\" + coalesce(sys.env(\"HOSTNAME\"), constants.hostname)",
+              "range": {
+                "from": 466,
+                "to": 542,
+                "line": 21
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "targets"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/promtail-kubernetes.alloy/discovery.kubernetes.fun_2",
+      "kind": "component",
+      "component": "discovery.kubernetes",
+      "label": "fun_2",
+      "ref": "discovery.kubernetes.fun_2",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/promtail-kubernetes.alloy",
+      "file": "alloy-examples/promtail-kubernetes.alloy",
+      "range": {
+        "from": 549,
+        "to": 763,
+        "line": 25
+      },
+      "attrs": [
+        {
+          "name": "role",
+          "kind": "value",
+          "text": "\"pod\"",
+          "range": {
+            "from": 581,
+            "to": 604,
+            "line": 26
+          }
+        },
+        {
+          "name": "kubeconfig_file",
+          "kind": "value",
+          "text": "\"/home/toby/.kube/config\"",
+          "range": {
+            "from": 606,
+            "to": 649,
+            "line": 27
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "selectors",
+          "index": 0,
+          "range": {
+            "from": 652,
+            "to": 761,
+            "line": 29
+          },
+          "attrs": [
+            {
+              "name": "role",
+              "kind": "value",
+              "text": "\"pod\"",
+              "range": {
+                "from": 666,
+                "to": 679,
+                "line": 30
+              }
+            },
+            {
+              "name": "field",
+              "kind": "expr",
+              "text": "\"spec.nodeName=\" + coalesce(sys.env(\"HOSTNAME\"), constants.hostname)",
+              "range": {
+                "from": 682,
+                "to": 758,
+                "line": 31
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "targets"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/promtail-kubernetes.alloy/discovery.kubernetes.fun_3",
+      "kind": "component",
+      "component": "discovery.kubernetes",
+      "label": "fun_3",
+      "ref": "discovery.kubernetes.fun_3",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/promtail-kubernetes.alloy",
+      "file": "alloy-examples/promtail-kubernetes.alloy",
+      "range": {
+        "from": 765,
+        "to": 1068,
+        "line": 35
+      },
+      "attrs": [
+        {
+          "name": "api_server",
+          "kind": "value",
+          "text": "\"http://toby.pets.com/\"",
+          "range": {
+            "from": 797,
+            "to": 833,
+            "line": 36
+          }
+        },
+        {
+          "name": "role",
+          "kind": "value",
+          "text": "\"pod\"",
+          "range": {
+            "from": 835,
+            "to": 853,
+            "line": 37
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "authorization",
+          "index": 0,
+          "range": {
+            "from": 856,
+            "to": 954,
+            "line": 39
+          },
+          "attrs": [
+            {
+              "name": "type",
+              "kind": "value",
+              "text": "\"Bearer\"",
+              "range": {
+                "from": 874,
+                "to": 901,
+                "line": 40
+              }
+            },
+            {
+              "name": "credentials_file",
+              "kind": "value",
+              "text": "\"/home/robin/.special_token\"",
+              "range": {
+                "from": 904,
+                "to": 951,
+                "line": 41
+              }
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "selectors",
+          "index": 0,
+          "range": {
+            "from": 957,
+            "to": 1066,
+            "line": 44
+          },
+          "attrs": [
+            {
+              "name": "role",
+              "kind": "value",
+              "text": "\"pod\"",
+              "range": {
+                "from": 971,
+                "to": 984,
+                "line": 45
+              }
+            },
+            {
+              "name": "field",
+              "kind": "expr",
+              "text": "\"spec.nodeName=\" + coalesce(sys.env(\"HOSTNAME\"), constants.hostname)",
+              "range": {
+                "from": 987,
+                "to": 1063,
+                "line": 46
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "targets"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/promtail-kubernetes.alloy/discovery.kubernetes.fun_4",
+      "kind": "component",
+      "component": "discovery.kubernetes",
+      "label": "fun_4",
+      "ref": "discovery.kubernetes.fun_4",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/promtail-kubernetes.alloy",
+      "file": "alloy-examples/promtail-kubernetes.alloy",
+      "range": {
+        "from": 1070,
+        "to": 1364,
+        "line": 50
+      },
+      "attrs": [
+        {
+          "name": "api_server",
+          "kind": "value",
+          "text": "\"http://toby.pets.com/\"",
+          "range": {
+            "from": 1102,
+            "to": 1138,
+            "line": 51
+          }
+        },
+        {
+          "name": "role",
+          "kind": "value",
+          "text": "\"pod\"",
+          "range": {
+            "from": 1140,
+            "to": 1158,
+            "line": 52
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "authorization",
+          "index": 0,
+          "range": {
+            "from": 1161,
+            "to": 1250,
+            "line": 54
+          },
+          "attrs": [
+            {
+              "name": "type",
+              "kind": "value",
+              "text": "\"Bearer\"",
+              "range": {
+                "from": 1179,
+                "to": 1206,
+                "line": 55
+              }
+            },
+            {
+              "name": "credentials_file",
+              "kind": "value",
+              "text": "\"/home/toby/.token\"",
+              "range": {
+                "from": 1209,
+                "to": 1247,
+                "line": 56
+              }
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "selectors",
+          "index": 0,
+          "range": {
+            "from": 1253,
+            "to": 1362,
+            "line": 59
+          },
+          "attrs": [
+            {
+              "name": "role",
+              "kind": "value",
+              "text": "\"pod\"",
+              "range": {
+                "from": 1267,
+                "to": 1280,
+                "line": 60
+              }
+            },
+            {
+              "name": "field",
+              "kind": "expr",
+              "text": "\"spec.nodeName=\" + coalesce(sys.env(\"HOSTNAME\"), constants.hostname)",
+              "range": {
+                "from": 1283,
+                "to": 1359,
+                "line": 61
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "targets"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/promtail-kubernetes.alloy/discovery.kubernetes.fun_5",
+      "kind": "component",
+      "component": "discovery.kubernetes",
+      "label": "fun_5",
+      "ref": "discovery.kubernetes.fun_5",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/promtail-kubernetes.alloy",
+      "file": "alloy-examples/promtail-kubernetes.alloy",
+      "range": {
+        "from": 1366,
+        "to": 1763,
+        "line": 65
+      },
+      "attrs": [
+        {
+          "name": "api_server",
+          "kind": "value",
+          "text": "\"http://toby.pets.com/\"",
+          "range": {
+            "from": 1398,
+            "to": 1434,
+            "line": 66
+          }
+        },
+        {
+          "name": "role",
+          "kind": "value",
+          "text": "\"node\"",
+          "range": {
+            "from": 1436,
+            "to": 1455,
+            "line": 67
+          }
+        },
+        {
+          "name": "proxy_from_environment",
+          "kind": "value",
+          "text": "true",
+          "range": {
+            "from": 1732,
+            "to": 1761,
+            "line": 81
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "oauth2",
+          "index": 0,
+          "range": {
+            "from": 1458,
+            "to": 1730,
+            "line": 69
+          },
+          "attrs": [
+            {
+              "name": "client_id",
+              "kind": "value",
+              "text": "\"client_id\"",
+              "range": {
+                "from": 1469,
+                "to": 1501,
+                "line": 70
+              }
+            },
+            {
+              "name": "client_secret_file",
+              "kind": "value",
+              "text": "\"foo/bar\"",
+              "range": {
+                "from": 1504,
+                "to": 1534,
+                "line": 71
+              }
+            },
+            {
+              "name": "scopes",
+              "kind": "value",
+              "text": "[\"scope1\", \"scope2\"]",
+              "range": {
+                "from": 1537,
+                "to": 1578,
+                "line": 72
+              }
+            },
+            {
+              "name": "token_url",
+              "kind": "value",
+              "text": "\"https://example/oauth2/token\"",
+              "range": {
+                "from": 1581,
+                "to": 1632,
+                "line": 73
+              }
+            },
+            {
+              "name": "endpoint_params",
+              "kind": "value",
+              "text": "{\n\t\t\thost = \"example\",\n\t\t\tpath = \"/oauth2/token\",\n\t\t}",
+              "range": {
+                "from": 1635,
+                "to": 1709,
+                "line": 74
+              }
+            }
+          ],
+          "blocks": [
+            {
+              "name": "tls_config",
+              "index": 0,
+              "range": {
+                "from": 1713,
+                "to": 1727,
+                "line": 79
+              },
+              "attrs": [],
+              "blocks": []
+            }
+          ]
+        }
+      ],
+      "exports": [
+        "targets"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/promtail-kubernetes.alloy/loki.source.file.fun",
+      "kind": "component",
+      "component": "loki.source.file",
+      "label": "fun",
+      "ref": "loki.source.file.fun",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/promtail-kubernetes.alloy",
+      "file": "alloy-examples/promtail-kubernetes.alloy",
+      "range": {
+        "from": 1765,
+        "to": 2110,
+        "line": 84
+      },
+      "attrs": [
+        {
+          "name": "targets",
+          "kind": "expr",
+          "text": "array.concat(\n\t\tdiscovery.kubernetes.fun.targets,\n\t\tdiscovery.kubernetes.fun_2.targets,\n\t\tdiscovery.kubernetes.fun_3.targets,\n\t\tdiscovery.kubernetes.fun_4.targets,\n\t\tdiscovery.kubernetes.fun_5.targets,\n\t)",
+          "refs": [
+            "discovery.kubernetes.fun.targets",
+            "discovery.kubernetes.fun_2.targets",
+            "discovery.kubernetes.fun_3.targets",
+            "discovery.kubernetes.fun_4.targets",
+            "discovery.kubernetes.fun_5.targets"
+          ],
+          "range": {
+            "from": 1791,
+            "to": 2005,
+            "line": 85
+          }
+        },
+        {
+          "name": "forward_to",
+          "kind": "value",
+          "text": "[]",
+          "range": {
+            "from": 2007,
+            "to": 2022,
+            "line": 92
+          }
+        },
+        {
+          "name": "legacy_positions_file",
+          "kind": "value",
+          "text": "\"/var/log/positions.yaml\"",
+          "range": {
+            "from": 2059,
+            "to": 2108,
+            "line": 97
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "file_match",
+          "index": 0,
+          "range": {
+            "from": 2025,
+            "to": 2057,
+            "line": 94
+          },
+          "attrs": [
+            {
+              "name": "enabled",
+              "kind": "value",
+              "text": "true",
+              "range": {
+                "from": 2040,
+                "to": 2054,
+                "line": 95
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": []
+    },
+    {
+      "id": "file:alloy-examples/promtail-mixed-pipeline.alloy/discovery.kubernetes.uber_pipeline",
+      "kind": "component",
+      "component": "discovery.kubernetes",
+      "label": "uber_pipeline",
+      "ref": "discovery.kubernetes.uber_pipeline",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/promtail-mixed-pipeline.alloy",
+      "file": "alloy-examples/promtail-mixed-pipeline.alloy",
+      "range": {
+        "from": 0,
+        "to": 222,
+        "line": 1
+      },
+      "attrs": [
+        {
+          "name": "role",
+          "kind": "value",
+          "text": "\"pod\"",
+          "range": {
+            "from": 40,
+            "to": 63,
+            "line": 2
+          }
+        },
+        {
+          "name": "kubeconfig_file",
+          "kind": "value",
+          "text": "\"/home/toby/.kube/config\"",
+          "range": {
+            "from": 65,
+            "to": 108,
+            "line": 3
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "selectors",
+          "index": 0,
+          "range": {
+            "from": 111,
+            "to": 220,
+            "line": 5
+          },
+          "attrs": [
+            {
+              "name": "role",
+              "kind": "value",
+              "text": "\"pod\"",
+              "range": {
+                "from": 125,
+                "to": 138,
+                "line": 6
+              }
+            },
+            {
+              "name": "field",
+              "kind": "expr",
+              "text": "\"spec.nodeName=\" + coalesce(sys.env(\"HOSTNAME\"), constants.hostname)",
+              "range": {
+                "from": 141,
+                "to": 217,
+                "line": 7
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "targets"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/promtail-mixed-pipeline.alloy/discovery.consulagent.uber_pipeline",
+      "kind": "component",
+      "component": "discovery.consulagent",
+      "label": "uber_pipeline",
+      "ref": "discovery.consulagent.uber_pipeline",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/promtail-mixed-pipeline.alloy",
+      "file": "alloy-examples/promtail-mixed-pipeline.alloy",
+      "range": {
+        "from": 224,
+        "to": 289,
+        "line": 11
+      },
+      "attrs": [
+        {
+          "name": "datacenter",
+          "kind": "value",
+          "text": "\"bigdata\"",
+          "range": {
+            "from": 265,
+            "to": 287,
+            "line": 12
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": [
+        "targets"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.process.uber_pipeline",
+      "kind": "component",
+      "component": "loki.process",
+      "label": "uber_pipeline",
+      "ref": "loki.process.uber_pipeline",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/promtail-mixed-pipeline.alloy",
+      "file": "alloy-examples/promtail-mixed-pipeline.alloy",
+      "range": {
+        "from": 291,
+        "to": 501,
+        "line": 15
+      },
+      "attrs": [
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[loki.write.default.receiver]",
+          "refs": [
+            "loki.write.default.receiver"
+          ],
+          "range": {
+            "from": 323,
+            "to": 365,
+            "line": 16
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "stage.json",
+          "index": 0,
+          "range": {
+            "from": 368,
+            "to": 499,
+            "line": 18
+          },
+          "attrs": [
+            {
+              "name": "expressions",
+              "kind": "value",
+              "text": "{\n\t\t\tface = \"smiley\",\n\t\t\thand = \"thumbs-up\",\n\t\t}",
+              "range": {
+                "from": 383,
+                "to": 445,
+                "line": 19
+              }
+            },
+            {
+              "name": "source",
+              "kind": "value",
+              "text": "\"video\"",
+              "range": {
+                "from": 448,
+                "to": 472,
+                "line": 23
+              }
+            },
+            {
+              "name": "drop_malformed",
+              "kind": "value",
+              "text": "true",
+              "range": {
+                "from": 475,
+                "to": 496,
+                "line": 24
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "receiver"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/promtail-mixed-pipeline.alloy/discovery.relabel.uber_pipeline",
+      "kind": "component",
+      "component": "discovery.relabel",
+      "label": "uber_pipeline",
+      "ref": "discovery.relabel.uber_pipeline",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/promtail-mixed-pipeline.alloy",
+      "file": "alloy-examples/promtail-mixed-pipeline.alloy",
+      "range": {
+        "from": 503,
+        "to": 734,
+        "line": 28
+      },
+      "attrs": [
+        {
+          "name": "targets",
+          "kind": "expr",
+          "text": "array.concat(\n\t\tdiscovery.kubernetes.uber_pipeline.targets,\n\t\tdiscovery.consulagent.uber_pipeline.targets,\n\t)",
+          "refs": [
+            "discovery.kubernetes.uber_pipeline.targets",
+            "discovery.consulagent.uber_pipeline.targets"
+          ],
+          "range": {
+            "from": 540,
+            "to": 659,
+            "line": 29
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "rule",
+          "index": 0,
+          "range": {
+            "from": 662,
+            "to": 732,
+            "line": 34
+          },
+          "attrs": [
+            {
+              "name": "source_labels",
+              "kind": "value",
+              "text": "[\"__trail__\"]",
+              "range": {
+                "from": 671,
+                "to": 700,
+                "line": 35
+              }
+            },
+            {
+              "name": "target_label",
+              "kind": "value",
+              "text": "\"__path__\"",
+              "range": {
+                "from": 703,
+                "to": 729,
+                "line": 36
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "output",
+        "rules"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.source.file.uber_pipeline",
+      "kind": "component",
+      "component": "loki.source.file",
+      "label": "uber_pipeline",
+      "ref": "loki.source.file.uber_pipeline",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/promtail-mixed-pipeline.alloy",
+      "file": "alloy-examples/promtail-mixed-pipeline.alloy",
+      "range": {
+        "from": 736,
+        "to": 959,
+        "line": 40
+      },
+      "attrs": [
+        {
+          "name": "targets",
+          "kind": "refs",
+          "text": "discovery.relabel.uber_pipeline.output",
+          "refs": [
+            "discovery.relabel.uber_pipeline.output"
+          ],
+          "range": {
+            "from": 772,
+            "to": 823,
+            "line": 41
+          }
+        },
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[loki.process.uber_pipeline.receiver]",
+          "refs": [
+            "loki.process.uber_pipeline.receiver"
+          ],
+          "range": {
+            "from": 825,
+            "to": 875,
+            "line": 42
+          }
+        },
+        {
+          "name": "legacy_positions_file",
+          "kind": "value",
+          "text": "\"/tmp/positions.yaml\"",
+          "range": {
+            "from": 912,
+            "to": 957,
+            "line": 47
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "file_match",
+          "index": 0,
+          "range": {
+            "from": 878,
+            "to": 910,
+            "line": 44
+          },
+          "attrs": [
+            {
+              "name": "enabled",
+              "kind": "value",
+              "text": "true",
+              "range": {
+                "from": 893,
+                "to": 907,
+                "line": 45
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": []
+    },
+    {
+      "id": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.source.api.uber_pipeline",
+      "kind": "component",
+      "component": "loki.source.api",
+      "label": "uber_pipeline",
+      "ref": "loki.source.api.uber_pipeline",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/promtail-mixed-pipeline.alloy",
+      "file": "alloy-examples/promtail-mixed-pipeline.alloy",
+      "range": {
+        "from": 961,
+        "to": 1336,
+        "line": 50
+      },
+      "attrs": [
+        {
+          "name": "graceful_shutdown_timeout",
+          "kind": "value",
+          "text": "\"0s\"",
+          "range": {
+            "from": 1017,
+            "to": 1049,
+            "line": 54
+          }
+        },
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[loki.process.uber_pipeline.receiver]",
+          "refs": [
+            "loki.process.uber_pipeline.receiver"
+          ],
+          "range": {
+            "from": 1051,
+            "to": 1116,
+            "line": 55
+          }
+        },
+        {
+          "name": "labels",
+          "kind": "value",
+          "text": "{\n\t\tidentity    = \"unidentified\",\n\t\tobject_type = \"flying\",\n\t}",
+          "range": {
+            "from": 1118,
+            "to": 1208,
+            "line": 56
+          }
+        },
+        {
+          "name": "relabel_rules",
+          "kind": "refs",
+          "text": "discovery.relabel.uber_pipeline.rules",
+          "refs": [
+            "discovery.relabel.uber_pipeline.rules"
+          ],
+          "range": {
+            "from": 1210,
+            "to": 1272,
+            "line": 60
+          }
+        },
+        {
+          "name": "use_incoming_timestamp",
+          "kind": "value",
+          "text": "true",
+          "range": {
+            "from": 1274,
+            "to": 1303,
+            "line": 61
+          }
+        },
+        {
+          "name": "max_send_message_size",
+          "kind": "value",
+          "text": "\"0B\"",
+          "range": {
+            "from": 1305,
+            "to": 1334,
+            "line": 62
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "http",
+          "index": 0,
+          "range": {
+            "from": 996,
+            "to": 1004,
+            "line": 51
+          },
+          "attrs": [],
+          "blocks": []
+        },
+        {
+          "name": "grpc",
+          "index": 0,
+          "range": {
+            "from": 1007,
+            "to": 1015,
+            "line": 53
+          },
+          "attrs": [],
+          "blocks": []
+        }
+      ],
+      "exports": []
+    },
+    {
+      "id": "file:alloy-examples/promtail-mixed-pipeline.alloy/discovery.docker.uber_pipeline",
+      "kind": "component",
+      "component": "discovery.docker",
+      "label": "uber_pipeline",
+      "ref": "discovery.docker.uber_pipeline",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/promtail-mixed-pipeline.alloy",
+      "file": "alloy-examples/promtail-mixed-pipeline.alloy",
+      "range": {
+        "from": 1338,
+        "to": 1427,
+        "line": 65
+      },
+      "attrs": [
+        {
+          "name": "host",
+          "kind": "value",
+          "text": "\"unix:///var/run/second_docker_why_not.sock\"",
+          "range": {
+            "from": 1374,
+            "to": 1425,
+            "line": 66
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": [
+        "targets"
+      ]
+    },
+    {
+      "id": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.source.docker.uber_pipeline",
+      "kind": "component",
+      "component": "loki.source.docker",
+      "label": "uber_pipeline",
+      "ref": "loki.source.docker.uber_pipeline",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/promtail-mixed-pipeline.alloy",
+      "file": "alloy-examples/promtail-mixed-pipeline.alloy",
+      "range": {
+        "from": 1429,
+        "to": 1695,
+        "line": 69
+      },
+      "attrs": [
+        {
+          "name": "host",
+          "kind": "value",
+          "text": "\"unix:///var/run/second_docker_why_not.sock\"",
+          "range": {
+            "from": 1467,
+            "to": 1527,
+            "line": 70
+          }
+        },
+        {
+          "name": "targets",
+          "kind": "refs",
+          "text": "discovery.docker.uber_pipeline.targets",
+          "refs": [
+            "discovery.docker.uber_pipeline.targets"
+          ],
+          "range": {
+            "from": 1529,
+            "to": 1583,
+            "line": 71
+          }
+        },
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[loki.process.uber_pipeline.receiver]",
+          "refs": [
+            "loki.process.uber_pipeline.receiver"
+          ],
+          "range": {
+            "from": 1585,
+            "to": 1638,
+            "line": 72
+          }
+        },
+        {
+          "name": "relabel_rules",
+          "kind": "refs",
+          "text": "discovery.relabel.uber_pipeline.rules",
+          "refs": [
+            "discovery.relabel.uber_pipeline.rules"
+          ],
+          "range": {
+            "from": 1640,
+            "to": 1693,
+            "line": 73
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.write.default",
+      "kind": "component",
+      "component": "loki.write",
+      "label": "default",
+      "ref": "loki.write.default",
+      "origin": "builtin",
+      "scope": "file:alloy-examples/promtail-mixed-pipeline.alloy",
+      "file": "alloy-examples/promtail-mixed-pipeline.alloy",
+      "range": {
+        "from": 1697,
+        "to": 1835,
+        "line": 76
+      },
+      "attrs": [
+        {
+          "name": "external_labels",
+          "kind": "value",
+          "text": "{}",
+          "range": {
+            "from": 1813,
+            "to": 1833,
+            "line": 81
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "endpoint",
+          "index": 0,
+          "range": {
+            "from": 1721,
+            "to": 1811,
+            "line": 77
+          },
+          "attrs": [
+            {
+              "name": "url",
+              "kind": "value",
+              "text": "\"http://gateway:3100/loki/api/v1/push\"",
+              "range": {
+                "from": 1734,
+                "to": 1784,
+                "line": 78
+              }
+            },
+            {
+              "name": "tenant_id",
+              "kind": "value",
+              "text": "\"tenant1\"",
+              "range": {
+                "from": 1787,
+                "to": 1808,
+                "line": 79
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "receiver"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "declare:alloy-examples/loki_pipeline/export.receiver|value|0",
+      "source": "declare:alloy-examples/loki_pipeline/export.receiver",
+      "sourceHandle": "attr:value",
+      "target": "declare:alloy-examples/loki_pipeline/loki.process.p",
+      "targetHandle": "export:receiver",
+      "holder": "declare:alloy-examples/loki_pipeline/export.receiver",
+      "attr": "value",
+      "index": 0,
+      "exporter": "declare:alloy-examples/loki_pipeline/loki.process.p",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "declare:alloy-examples/loki_pipeline/loki.process.p|forward_to|0",
+      "source": "declare:alloy-examples/loki_pipeline/loki.process.p",
+      "sourceHandle": "attr:forward_to",
+      "target": "declare:alloy-examples/loki_pipeline/loki.enrich.e",
+      "targetHandle": "export:receiver",
+      "holder": "declare:alloy-examples/loki_pipeline/loki.process.p",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "declare:alloy-examples/loki_pipeline/loki.enrich.e",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "declare:alloy-examples/loki_pipeline/loki.enrich.e|forward_to|0",
+      "source": "declare:alloy-examples/loki_pipeline/loki.enrich.e",
+      "sourceHandle": "attr:forward_to",
+      "target": "declare:alloy-examples/loki_pipeline/loki.relabel.r",
+      "targetHandle": "export:receiver",
+      "holder": "declare:alloy-examples/loki_pipeline/loki.enrich.e",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "declare:alloy-examples/loki_pipeline/loki.relabel.r",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "declare:alloy-examples/loki_pipeline/loki.relabel.r|forward_to|0",
+      "source": "declare:alloy-examples/loki_pipeline/loki.relabel.r",
+      "sourceHandle": "attr:forward_to",
+      "target": "declare:alloy-examples/loki_pipeline/loki.secretfilter.s",
+      "targetHandle": "export:receiver",
+      "holder": "declare:alloy-examples/loki_pipeline/loki.relabel.r",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "declare:alloy-examples/loki_pipeline/loki.secretfilter.s",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "declare:alloy-examples/loki_pipeline/loki.secretfilter.s|forward_to|0",
+      "source": "declare:alloy-examples/loki_pipeline/loki.secretfilter.s",
+      "sourceHandle": "attr:forward_to",
+      "target": "declare:alloy-examples/loki_pipeline/argument.forward_to",
+      "targetHandle": "export:value",
+      "holder": "declare:alloy-examples/loki_pipeline/loki.secretfilter.s",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "declare:alloy-examples/loki_pipeline/argument.forward_to",
+      "export": "value",
+      "push": true
+    },
+    {
+      "id": "file:alloy-examples/docker-compose.alloy/logging|write_to|0",
+      "source": "file:alloy-examples/docker-compose.alloy/logging",
+      "sourceHandle": "attr:write_to",
+      "target": "file:alloy-examples/docker-compose.alloy/loki.process.example",
+      "targetHandle": "export:receiver",
+      "holder": "file:alloy-examples/docker-compose.alloy/logging",
+      "attr": "write_to",
+      "index": 0,
+      "exporter": "file:alloy-examples/docker-compose.alloy/loki.process.example",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "file:alloy-examples/docker-compose.alloy/loki.process.example|forward_to|0",
+      "source": "file:alloy-examples/docker-compose.alloy/loki.process.example",
+      "sourceHandle": "attr:forward_to",
+      "target": "file:alloy-examples/docker-compose.alloy/loki.relabel.alloy_logs",
+      "targetHandle": "export:receiver",
+      "holder": "file:alloy-examples/docker-compose.alloy/loki.process.example",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "file:alloy-examples/docker-compose.alloy/loki.relabel.alloy_logs",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "file:alloy-examples/docker-compose.alloy/loki.relabel.alloy_logs|forward_to|0",
+      "source": "file:alloy-examples/docker-compose.alloy/loki.relabel.alloy_logs",
+      "sourceHandle": "attr:forward_to",
+      "target": "file:alloy-examples/docker-compose.alloy/loki.write.loki",
+      "targetHandle": "export:receiver",
+      "holder": "file:alloy-examples/docker-compose.alloy/loki.relabel.alloy_logs",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "file:alloy-examples/docker-compose.alloy/loki.write.loki",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "file:alloy-examples/docker-compose.alloy/tracing|write_to|0",
+      "source": "file:alloy-examples/docker-compose.alloy/tracing",
+      "sourceHandle": "attr:write_to",
+      "target": "file:alloy-examples/docker-compose.alloy/otelcol.exporter.otlp.tempo",
+      "targetHandle": "export:input",
+      "holder": "file:alloy-examples/docker-compose.alloy/tracing",
+      "attr": "write_to",
+      "index": 0,
+      "exporter": "file:alloy-examples/docker-compose.alloy/otelcol.exporter.otlp.tempo",
+      "export": "input",
+      "push": true
+    },
+    {
+      "id": "file:alloy-examples/docker-compose.alloy/prometheus.scrape.alloy|targets|0",
+      "source": "file:alloy-examples/docker-compose.alloy/prometheus.exporter.self.alloy",
+      "sourceHandle": "export:targets",
+      "target": "file:alloy-examples/docker-compose.alloy/prometheus.scrape.alloy",
+      "targetHandle": "attr:targets",
+      "holder": "file:alloy-examples/docker-compose.alloy/prometheus.scrape.alloy",
+      "attr": "targets",
+      "index": 0,
+      "exporter": "file:alloy-examples/docker-compose.alloy/prometheus.exporter.self.alloy",
+      "export": "targets",
+      "push": false
+    },
+    {
+      "id": "file:alloy-examples/docker-compose.alloy/prometheus.scrape.alloy|forward_to|0",
+      "source": "file:alloy-examples/docker-compose.alloy/prometheus.scrape.alloy",
+      "sourceHandle": "attr:forward_to",
+      "target": "file:alloy-examples/docker-compose.alloy/prometheus.remote_write.mimir",
+      "targetHandle": "export:receiver",
+      "holder": "file:alloy-examples/docker-compose.alloy/prometheus.scrape.alloy",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "file:alloy-examples/docker-compose.alloy/prometheus.remote_write.mimir",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "file:alloy-examples/docker-compose.alloy/pyroscope.scrape.default|forward_to|0",
+      "source": "file:alloy-examples/docker-compose.alloy/pyroscope.scrape.default",
+      "sourceHandle": "attr:forward_to",
+      "target": "file:alloy-examples/docker-compose.alloy/pyroscope.write.pyroscope",
+      "targetHandle": "export:receiver",
+      "holder": "file:alloy-examples/docker-compose.alloy/pyroscope.scrape.default",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "file:alloy-examples/docker-compose.alloy/pyroscope.write.pyroscope",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "file:alloy-examples/oracledb-comments.alloy/prometheus.scrape.oracledb_a|targets|0",
+      "source": "file:alloy-examples/oracledb-comments.alloy/prometheus.exporter.oracledb.oracledb_a",
+      "sourceHandle": "export:targets",
+      "target": "file:alloy-examples/oracledb-comments.alloy/prometheus.scrape.oracledb_a",
+      "targetHandle": "attr:targets",
+      "holder": "file:alloy-examples/oracledb-comments.alloy/prometheus.scrape.oracledb_a",
+      "attr": "targets",
+      "index": 0,
+      "exporter": "file:alloy-examples/oracledb-comments.alloy/prometheus.exporter.oracledb.oracledb_a",
+      "export": "targets",
+      "push": false
+    },
+    {
+      "id": "file:alloy-examples/oracledb-comments.alloy/prometheus.scrape.oracledb_a|forward_to|0",
+      "source": "file:alloy-examples/oracledb-comments.alloy/prometheus.scrape.oracledb_a",
+      "sourceHandle": "attr:forward_to",
+      "target": "file:alloy-examples/oracledb-comments.alloy/prometheus.remote_write.oracledb_a",
+      "targetHandle": "export:receiver",
+      "holder": "file:alloy-examples/oracledb-comments.alloy/prometheus.scrape.oracledb_a",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "file:alloy-examples/oracledb-comments.alloy/prometheus.remote_write.oracledb_a",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "file:alloy-examples/oracledb-comments.alloy/prometheus.scrape.oracledb_b|targets|0",
+      "source": "file:alloy-examples/oracledb-comments.alloy/prometheus.exporter.oracledb.oracledb_b",
+      "sourceHandle": "export:targets",
+      "target": "file:alloy-examples/oracledb-comments.alloy/prometheus.scrape.oracledb_b",
+      "targetHandle": "attr:targets",
+      "holder": "file:alloy-examples/oracledb-comments.alloy/prometheus.scrape.oracledb_b",
+      "attr": "targets",
+      "index": 0,
+      "exporter": "file:alloy-examples/oracledb-comments.alloy/prometheus.exporter.oracledb.oracledb_b",
+      "export": "targets",
+      "push": false
+    },
+    {
+      "id": "file:alloy-examples/oracledb-comments.alloy/prometheus.scrape.oracledb_b|forward_to|0",
+      "source": "file:alloy-examples/oracledb-comments.alloy/prometheus.scrape.oracledb_b",
+      "sourceHandle": "attr:forward_to",
+      "target": "file:alloy-examples/oracledb-comments.alloy/prometheus.remote_write.oracledb_b",
+      "targetHandle": "export:receiver",
+      "holder": "file:alloy-examples/oracledb-comments.alloy/prometheus.scrape.oracledb_b",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "file:alloy-examples/oracledb-comments.alloy/prometheus.remote_write.oracledb_b",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "file:alloy-examples/oracledb-comments.alloy/prometheus.scrape.oracledb_c|targets|0",
+      "source": "file:alloy-examples/oracledb-comments.alloy/prometheus.exporter.oracledb.oracledb_c",
+      "sourceHandle": "export:targets",
+      "target": "file:alloy-examples/oracledb-comments.alloy/prometheus.scrape.oracledb_c",
+      "targetHandle": "attr:targets",
+      "holder": "file:alloy-examples/oracledb-comments.alloy/prometheus.scrape.oracledb_c",
+      "attr": "targets",
+      "index": 0,
+      "exporter": "file:alloy-examples/oracledb-comments.alloy/prometheus.exporter.oracledb.oracledb_c",
+      "export": "targets",
+      "push": false
+    },
+    {
+      "id": "file:alloy-examples/oracledb-comments.alloy/prometheus.scrape.oracledb_c|forward_to|0",
+      "source": "file:alloy-examples/oracledb-comments.alloy/prometheus.scrape.oracledb_c",
+      "sourceHandle": "attr:forward_to",
+      "target": "file:alloy-examples/oracledb-comments.alloy/prometheus.remote_write.oracledb_c",
+      "targetHandle": "export:receiver",
+      "holder": "file:alloy-examples/oracledb-comments.alloy/prometheus.scrape.oracledb_c",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "file:alloy-examples/oracledb-comments.alloy/prometheus.remote_write.oracledb_c",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "file:alloy-examples/oracledb-comments.alloy/prometheus.scrape.oracledb_d|targets|0",
+      "source": "file:alloy-examples/oracledb-comments.alloy/prometheus.exporter.oracledb.oracledb_d",
+      "sourceHandle": "export:targets",
+      "target": "file:alloy-examples/oracledb-comments.alloy/prometheus.scrape.oracledb_d",
+      "targetHandle": "attr:targets",
+      "holder": "file:alloy-examples/oracledb-comments.alloy/prometheus.scrape.oracledb_d",
+      "attr": "targets",
+      "index": 0,
+      "exporter": "file:alloy-examples/oracledb-comments.alloy/prometheus.exporter.oracledb.oracledb_d",
+      "export": "targets",
+      "push": false
+    },
+    {
+      "id": "file:alloy-examples/oracledb-comments.alloy/prometheus.scrape.oracledb_d|forward_to|0",
+      "source": "file:alloy-examples/oracledb-comments.alloy/prometheus.scrape.oracledb_d",
+      "sourceHandle": "attr:forward_to",
+      "target": "file:alloy-examples/oracledb-comments.alloy/prometheus.remote_write.oracledb_d",
+      "targetHandle": "export:receiver",
+      "holder": "file:alloy-examples/oracledb-comments.alloy/prometheus.scrape.oracledb_d",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "file:alloy-examples/oracledb-comments.alloy/prometheus.remote_write.oracledb_d",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "file:alloy-examples/prometheus-operator.alloy/prometheus.operator.servicemonitors.default|forward_to|0",
+      "source": "file:alloy-examples/prometheus-operator.alloy/prometheus.operator.servicemonitors.default",
+      "sourceHandle": "attr:forward_to",
+      "target": "file:alloy-examples/prometheus-operator.alloy/prometheus.relabel.servicemonitors",
+      "targetHandle": "export:receiver",
+      "holder": "file:alloy-examples/prometheus-operator.alloy/prometheus.operator.servicemonitors.default",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "file:alloy-examples/prometheus-operator.alloy/prometheus.relabel.servicemonitors",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "file:alloy-examples/prometheus-operator.alloy/prometheus.relabel.servicemonitors|forward_to|0",
+      "source": "file:alloy-examples/prometheus-operator.alloy/prometheus.relabel.servicemonitors",
+      "sourceHandle": "attr:forward_to",
+      "target": "file:alloy-examples/prometheus-operator.alloy/prometheus.remote_write.mimir",
+      "targetHandle": "export:receiver",
+      "holder": "file:alloy-examples/prometheus-operator.alloy/prometheus.relabel.servicemonitors",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "file:alloy-examples/prometheus-operator.alloy/prometheus.remote_write.mimir",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "file:alloy-examples/prometheus-operator.alloy/prometheus.operator.podmonitors.default|forward_to|0",
+      "source": "file:alloy-examples/prometheus-operator.alloy/prometheus.operator.podmonitors.default",
+      "sourceHandle": "attr:forward_to",
+      "target": "file:alloy-examples/prometheus-operator.alloy/prometheus.relabel.podmonitors",
+      "targetHandle": "export:receiver",
+      "holder": "file:alloy-examples/prometheus-operator.alloy/prometheus.operator.podmonitors.default",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "file:alloy-examples/prometheus-operator.alloy/prometheus.relabel.podmonitors",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "file:alloy-examples/prometheus-operator.alloy/prometheus.relabel.podmonitors|forward_to|0",
+      "source": "file:alloy-examples/prometheus-operator.alloy/prometheus.relabel.podmonitors",
+      "sourceHandle": "attr:forward_to",
+      "target": "file:alloy-examples/prometheus-operator.alloy/prometheus.remote_write.mimir",
+      "targetHandle": "export:receiver",
+      "holder": "file:alloy-examples/prometheus-operator.alloy/prometheus.relabel.podmonitors",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "file:alloy-examples/prometheus-operator.alloy/prometheus.remote_write.mimir",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "file:alloy-examples/prometheus-operator.alloy/prometheus.operator.probes.default|forward_to|0",
+      "source": "file:alloy-examples/prometheus-operator.alloy/prometheus.operator.probes.default",
+      "sourceHandle": "attr:forward_to",
+      "target": "file:alloy-examples/prometheus-operator.alloy/prometheus.relabel.probes",
+      "targetHandle": "export:receiver",
+      "holder": "file:alloy-examples/prometheus-operator.alloy/prometheus.operator.probes.default",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "file:alloy-examples/prometheus-operator.alloy/prometheus.relabel.probes",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "file:alloy-examples/prometheus-operator.alloy/prometheus.relabel.probes|forward_to|0",
+      "source": "file:alloy-examples/prometheus-operator.alloy/prometheus.relabel.probes",
+      "sourceHandle": "attr:forward_to",
+      "target": "file:alloy-examples/prometheus-operator.alloy/prometheus.remote_write.mimir",
+      "targetHandle": "export:receiver",
+      "holder": "file:alloy-examples/prometheus-operator.alloy/prometheus.relabel.probes",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "file:alloy-examples/prometheus-operator.alloy/prometheus.remote_write.mimir",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "file:alloy-examples/prometheus-operator.alloy/prometheus.operator.scrapeconfigs.default|forward_to|0",
+      "source": "file:alloy-examples/prometheus-operator.alloy/prometheus.operator.scrapeconfigs.default",
+      "sourceHandle": "attr:forward_to",
+      "target": "file:alloy-examples/prometheus-operator.alloy/prometheus.relabel.scrapeconfigs",
+      "targetHandle": "export:receiver",
+      "holder": "file:alloy-examples/prometheus-operator.alloy/prometheus.operator.scrapeconfigs.default",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "file:alloy-examples/prometheus-operator.alloy/prometheus.relabel.scrapeconfigs",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "file:alloy-examples/prometheus-operator.alloy/prometheus.relabel.scrapeconfigs|forward_to|0",
+      "source": "file:alloy-examples/prometheus-operator.alloy/prometheus.relabel.scrapeconfigs",
+      "sourceHandle": "attr:forward_to",
+      "target": "file:alloy-examples/prometheus-operator.alloy/prometheus.remote_write.mimir",
+      "targetHandle": "export:receiver",
+      "holder": "file:alloy-examples/prometheus-operator.alloy/prometheus.relabel.scrapeconfigs",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "file:alloy-examples/prometheus-operator.alloy/prometheus.remote_write.mimir",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "file:alloy-examples/promtail-kubernetes.alloy/loki.source.file.fun|targets|0",
+      "source": "file:alloy-examples/promtail-kubernetes.alloy/discovery.kubernetes.fun",
+      "sourceHandle": "export:targets",
+      "target": "file:alloy-examples/promtail-kubernetes.alloy/loki.source.file.fun",
+      "targetHandle": "attr:targets",
+      "holder": "file:alloy-examples/promtail-kubernetes.alloy/loki.source.file.fun",
+      "attr": "targets",
+      "index": 0,
+      "exporter": "file:alloy-examples/promtail-kubernetes.alloy/discovery.kubernetes.fun",
+      "export": "targets",
+      "push": false,
+      "expr": true
+    },
+    {
+      "id": "file:alloy-examples/promtail-kubernetes.alloy/loki.source.file.fun|targets|1",
+      "source": "file:alloy-examples/promtail-kubernetes.alloy/discovery.kubernetes.fun_2",
+      "sourceHandle": "export:targets",
+      "target": "file:alloy-examples/promtail-kubernetes.alloy/loki.source.file.fun",
+      "targetHandle": "attr:targets",
+      "holder": "file:alloy-examples/promtail-kubernetes.alloy/loki.source.file.fun",
+      "attr": "targets",
+      "index": 1,
+      "exporter": "file:alloy-examples/promtail-kubernetes.alloy/discovery.kubernetes.fun_2",
+      "export": "targets",
+      "push": false,
+      "expr": true
+    },
+    {
+      "id": "file:alloy-examples/promtail-kubernetes.alloy/loki.source.file.fun|targets|2",
+      "source": "file:alloy-examples/promtail-kubernetes.alloy/discovery.kubernetes.fun_3",
+      "sourceHandle": "export:targets",
+      "target": "file:alloy-examples/promtail-kubernetes.alloy/loki.source.file.fun",
+      "targetHandle": "attr:targets",
+      "holder": "file:alloy-examples/promtail-kubernetes.alloy/loki.source.file.fun",
+      "attr": "targets",
+      "index": 2,
+      "exporter": "file:alloy-examples/promtail-kubernetes.alloy/discovery.kubernetes.fun_3",
+      "export": "targets",
+      "push": false,
+      "expr": true
+    },
+    {
+      "id": "file:alloy-examples/promtail-kubernetes.alloy/loki.source.file.fun|targets|3",
+      "source": "file:alloy-examples/promtail-kubernetes.alloy/discovery.kubernetes.fun_4",
+      "sourceHandle": "export:targets",
+      "target": "file:alloy-examples/promtail-kubernetes.alloy/loki.source.file.fun",
+      "targetHandle": "attr:targets",
+      "holder": "file:alloy-examples/promtail-kubernetes.alloy/loki.source.file.fun",
+      "attr": "targets",
+      "index": 3,
+      "exporter": "file:alloy-examples/promtail-kubernetes.alloy/discovery.kubernetes.fun_4",
+      "export": "targets",
+      "push": false,
+      "expr": true
+    },
+    {
+      "id": "file:alloy-examples/promtail-kubernetes.alloy/loki.source.file.fun|targets|4",
+      "source": "file:alloy-examples/promtail-kubernetes.alloy/discovery.kubernetes.fun_5",
+      "sourceHandle": "export:targets",
+      "target": "file:alloy-examples/promtail-kubernetes.alloy/loki.source.file.fun",
+      "targetHandle": "attr:targets",
+      "holder": "file:alloy-examples/promtail-kubernetes.alloy/loki.source.file.fun",
+      "attr": "targets",
+      "index": 4,
+      "exporter": "file:alloy-examples/promtail-kubernetes.alloy/discovery.kubernetes.fun_5",
+      "export": "targets",
+      "push": false,
+      "expr": true
+    },
+    {
+      "id": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.process.uber_pipeline|forward_to|0",
+      "source": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.process.uber_pipeline",
+      "sourceHandle": "attr:forward_to",
+      "target": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.write.default",
+      "targetHandle": "export:receiver",
+      "holder": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.process.uber_pipeline",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.write.default",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "file:alloy-examples/promtail-mixed-pipeline.alloy/discovery.relabel.uber_pipeline|targets|0",
+      "source": "file:alloy-examples/promtail-mixed-pipeline.alloy/discovery.kubernetes.uber_pipeline",
+      "sourceHandle": "export:targets",
+      "target": "file:alloy-examples/promtail-mixed-pipeline.alloy/discovery.relabel.uber_pipeline",
+      "targetHandle": "attr:targets",
+      "holder": "file:alloy-examples/promtail-mixed-pipeline.alloy/discovery.relabel.uber_pipeline",
+      "attr": "targets",
+      "index": 0,
+      "exporter": "file:alloy-examples/promtail-mixed-pipeline.alloy/discovery.kubernetes.uber_pipeline",
+      "export": "targets",
+      "push": false,
+      "expr": true
+    },
+    {
+      "id": "file:alloy-examples/promtail-mixed-pipeline.alloy/discovery.relabel.uber_pipeline|targets|1",
+      "source": "file:alloy-examples/promtail-mixed-pipeline.alloy/discovery.consulagent.uber_pipeline",
+      "sourceHandle": "export:targets",
+      "target": "file:alloy-examples/promtail-mixed-pipeline.alloy/discovery.relabel.uber_pipeline",
+      "targetHandle": "attr:targets",
+      "holder": "file:alloy-examples/promtail-mixed-pipeline.alloy/discovery.relabel.uber_pipeline",
+      "attr": "targets",
+      "index": 1,
+      "exporter": "file:alloy-examples/promtail-mixed-pipeline.alloy/discovery.consulagent.uber_pipeline",
+      "export": "targets",
+      "push": false,
+      "expr": true
+    },
+    {
+      "id": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.source.file.uber_pipeline|targets|0",
+      "source": "file:alloy-examples/promtail-mixed-pipeline.alloy/discovery.relabel.uber_pipeline",
+      "sourceHandle": "export:output",
+      "target": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.source.file.uber_pipeline",
+      "targetHandle": "attr:targets",
+      "holder": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.source.file.uber_pipeline",
+      "attr": "targets",
+      "index": 0,
+      "exporter": "file:alloy-examples/promtail-mixed-pipeline.alloy/discovery.relabel.uber_pipeline",
+      "export": "output",
+      "push": false
+    },
+    {
+      "id": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.source.file.uber_pipeline|forward_to|0",
+      "source": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.source.file.uber_pipeline",
+      "sourceHandle": "attr:forward_to",
+      "target": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.process.uber_pipeline",
+      "targetHandle": "export:receiver",
+      "holder": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.source.file.uber_pipeline",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.process.uber_pipeline",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.source.api.uber_pipeline|forward_to|0",
+      "source": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.source.api.uber_pipeline",
+      "sourceHandle": "attr:forward_to",
+      "target": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.process.uber_pipeline",
+      "targetHandle": "export:receiver",
+      "holder": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.source.api.uber_pipeline",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.process.uber_pipeline",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.source.api.uber_pipeline|relabel_rules|0",
+      "source": "file:alloy-examples/promtail-mixed-pipeline.alloy/discovery.relabel.uber_pipeline",
+      "sourceHandle": "export:rules",
+      "target": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.source.api.uber_pipeline",
+      "targetHandle": "attr:relabel_rules",
+      "holder": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.source.api.uber_pipeline",
+      "attr": "relabel_rules",
+      "index": 0,
+      "exporter": "file:alloy-examples/promtail-mixed-pipeline.alloy/discovery.relabel.uber_pipeline",
+      "export": "rules",
+      "push": false
+    },
+    {
+      "id": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.source.docker.uber_pipeline|targets|0",
+      "source": "file:alloy-examples/promtail-mixed-pipeline.alloy/discovery.docker.uber_pipeline",
+      "sourceHandle": "export:targets",
+      "target": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.source.docker.uber_pipeline",
+      "targetHandle": "attr:targets",
+      "holder": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.source.docker.uber_pipeline",
+      "attr": "targets",
+      "index": 0,
+      "exporter": "file:alloy-examples/promtail-mixed-pipeline.alloy/discovery.docker.uber_pipeline",
+      "export": "targets",
+      "push": false
+    },
+    {
+      "id": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.source.docker.uber_pipeline|forward_to|0",
+      "source": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.source.docker.uber_pipeline",
+      "sourceHandle": "attr:forward_to",
+      "target": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.process.uber_pipeline",
+      "targetHandle": "export:receiver",
+      "holder": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.source.docker.uber_pipeline",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.process.uber_pipeline",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.source.docker.uber_pipeline|relabel_rules|0",
+      "source": "file:alloy-examples/promtail-mixed-pipeline.alloy/discovery.relabel.uber_pipeline",
+      "sourceHandle": "export:rules",
+      "target": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.source.docker.uber_pipeline",
+      "targetHandle": "attr:relabel_rules",
+      "holder": "file:alloy-examples/promtail-mixed-pipeline.alloy/loki.source.docker.uber_pipeline",
+      "attr": "relabel_rules",
+      "index": 0,
+      "exporter": "file:alloy-examples/promtail-mixed-pipeline.alloy/discovery.relabel.uber_pipeline",
+      "export": "rules",
+      "push": false
+    }
+  ],
+  "problems": [],
+  "declares": [
+    {
+      "name": "loki_pipeline",
+      "namespace": "alloy-examples",
+      "file": "alloy-examples/declare-loki-pipeline.alloy",
+      "arguments": [
+        "forward_to"
+      ],
+      "exports": [
+        "receiver"
+      ]
+    }
+  ],
+  "imports": [],
+  "layouts": {},
+  "readOnly": false
+}

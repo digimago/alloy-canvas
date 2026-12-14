@@ -1,0 +1,13 @@
+.git
+.claude
+bin
+spikes
+testdata
+docs
+web/node_modules
+web/dist
+server/ui/dist/*
+!server/ui/dist/.keep
+*.md
+!THIRD_PARTY_NOTICES.md
+!testdata/alloy-examples/LICENSE

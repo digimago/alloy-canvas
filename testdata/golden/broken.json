@@ -1,0 +1,253 @@
+{
+  "path": "broken",
+  "alloy": "v1.22.1",
+  "files": [
+    {
+      "path": "broken/dangling-reference.alloy",
+      "text": "",
+      "hash": "b44ae3ebc5166c676d2e900b"
+    },
+    {
+      "path": "broken/duplicate-label.alloy",
+      "text": "",
+      "hash": "e4c0ebe674c73ae1c27900e6"
+    },
+    {
+      "path": "broken/syntax-error.alloy",
+      "text": "",
+      "hash": "b76adafa9faa5b1036ce4df5",
+      "broken": true
+    },
+    {
+      "path": "broken/unknown-component.alloy",
+      "text": "",
+      "hash": "19dfdb14a9b172b109a84ea7"
+    }
+  ],
+  "scopes": [
+    {
+      "id": "file:broken/dangling-reference.alloy",
+      "kind": "file",
+      "name": "broken/dangling-reference.alloy",
+      "file": "broken/dangling-reference.alloy"
+    },
+    {
+      "id": "file:broken/duplicate-label.alloy",
+      "kind": "file",
+      "name": "broken/duplicate-label.alloy",
+      "file": "broken/duplicate-label.alloy"
+    },
+    {
+      "id": "file:broken/unknown-component.alloy",
+      "kind": "file",
+      "name": "broken/unknown-component.alloy",
+      "file": "broken/unknown-component.alloy"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "file:broken/dangling-reference.alloy/loki.source.file.app",
+      "kind": "component",
+      "component": "loki.source.file",
+      "label": "app",
+      "ref": "loki.source.file.app",
+      "origin": "builtin",
+      "scope": "file:broken/dangling-reference.alloy",
+      "file": "broken/dangling-reference.alloy",
+      "range": {
+        "from": 0,
+        "to": 87,
+        "line": 1
+      },
+      "attrs": [
+        {
+          "name": "targets",
+          "kind": "value",
+          "text": "[]",
+          "range": {
+            "from": 26,
+            "to": 41,
+            "line": 2
+          }
+        },
+        {
+          "name": "forward_to",
+          "kind": "expr",
+          "text": "[loki.write.missing.receiver]",
+          "range": {
+            "from": 43,
+            "to": 85,
+            "line": 3
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "file:broken/duplicate-label.alloy/loki.write.default",
+      "kind": "component",
+      "component": "loki.write",
+      "label": "default",
+      "ref": "loki.write.default",
+      "origin": "builtin",
+      "scope": "file:broken/duplicate-label.alloy",
+      "file": "broken/duplicate-label.alloy",
+      "range": {
+        "from": 0,
+        "to": 75,
+        "line": 1
+      },
+      "attrs": [],
+      "blocks": [
+        {
+          "name": "endpoint",
+          "index": 0,
+          "range": {
+            "from": 24,
+            "to": 73,
+            "line": 2
+          },
+          "attrs": [
+            {
+              "name": "url",
+              "kind": "value",
+              "text": "\"http://a/loki/api/v1/push\"",
+              "range": {
+                "from": 37,
+                "to": 70,
+                "line": 3
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "receiver"
+      ]
+    },
+    {
+      "id": "file:broken/duplicate-label.alloy/loki.write.default#7",
+      "kind": "component",
+      "component": "loki.write",
+      "label": "default",
+      "ref": "loki.write.default",
+      "origin": "builtin",
+      "scope": "file:broken/duplicate-label.alloy",
+      "file": "broken/duplicate-label.alloy",
+      "range": {
+        "from": 77,
+        "to": 152,
+        "line": 7
+      },
+      "attrs": [],
+      "blocks": [
+        {
+          "name": "endpoint",
+          "index": 0,
+          "range": {
+            "from": 101,
+            "to": 150,
+            "line": 8
+          },
+          "attrs": [
+            {
+              "name": "url",
+              "kind": "value",
+              "text": "\"http://b/loki/api/v1/push\"",
+              "range": {
+                "from": 114,
+                "to": 147,
+                "line": 9
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "receiver"
+      ]
+    },
+    {
+      "id": "file:broken/unknown-component.alloy/foo.bar.x",
+      "kind": "component",
+      "component": "foo.bar",
+      "label": "x",
+      "ref": "foo.bar.x",
+      "origin": "unknown",
+      "scope": "file:broken/unknown-component.alloy",
+      "file": "broken/unknown-component.alloy",
+      "range": {
+        "from": 0,
+        "to": 29,
+        "line": 1
+      },
+      "attrs": [
+        {
+          "name": "anything",
+          "kind": "value",
+          "text": "1",
+          "range": {
+            "from": 15,
+            "to": 27,
+            "line": 2
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": []
+    }
+  ],
+  "edges": [],
+  "problems": [
+    {
+      "severity": "error",
+      "message": "expected }, got EOF",
+      "file": "broken/syntax-error.alloy",
+      "range": {
+        "from": 87,
+        "to": 87,
+        "line": 5
+      }
+    },
+    {
+      "severity": "error",
+      "message": "loki.write \"default\" is declared twice in this scope",
+      "file": "broken/duplicate-label.alloy",
+      "range": {
+        "from": 77,
+        "to": 152,
+        "line": 7
+      },
+      "node": "file:broken/duplicate-label.alloy/loki.write.default"
+    },
+    {
+      "severity": "warning",
+      "message": "unknown component \"foo.bar\" (not in the Alloy v1.22.1 catalog, not declared in this directory)",
+      "file": "broken/unknown-component.alloy",
+      "range": {
+        "from": 0,
+        "to": 7,
+        "line": 1
+      },
+      "node": "file:broken/unknown-component.alloy/foo.bar.x"
+    },
+    {
+      "severity": "error",
+      "message": "forward_to: \"loki.write.missing.receiver\" does not refer to a component in this scope",
+      "file": "broken/dangling-reference.alloy",
+      "range": {
+        "from": 43,
+        "to": 85,
+        "line": 3
+      },
+      "node": "file:broken/dangling-reference.alloy/loki.source.file.app"
+    }
+  ],
+  "declares": [],
+  "imports": [],
+  "layouts": {},
+  "readOnly": false
+}

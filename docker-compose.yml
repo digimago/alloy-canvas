@@ -1,0 +1,24 @@
+# Local use with Docker/Colima: `make up` (PROJECT=/path/to/alloy/files).
+# Colima shares only the home directory, so the project must live under ~.
+services:
+  alloy-canvas:
+    build: .
+    image: alloy-canvas:dev
+    ports:
+      - "127.0.0.1:8080:8080" # no authentication yet: never expose beyond localhost
+    # Run as the owner of the project files, so edits keep their ownership.
+    user: "${HOST_UID:-10001}:${HOST_GID:-10001}"
+    volumes:
+      - "${PROJECT_DIR:?set PROJECT_DIR or use make up}:/work:${MOUNT_MODE:-rw}"
+      # Canvas positions, kept out of the repositories (they are not configuration).
+      - "${LAYOUT_DIR:?set LAYOUT_DIR or use make up}:/layouts"
+    environment:
+      ALLOY_CANVAS_NAME: "${PROJECT_NAME:-project}"
+      ALLOY_CANVAS_LAYOUTS: /layouts
+      HOME: /tmp # git and ssh need a writable home for any uid
+      # Who Deploy commits as; make up passes your git config.
+      GIT_AUTHOR_NAME: "${GIT_AUTHOR_NAME:-alloy-canvas}"
+      GIT_AUTHOR_EMAIL: "${GIT_AUTHOR_EMAIL:-alloy-canvas@localhost}"
+      GIT_COMMITTER_NAME: "${GIT_AUTHOR_NAME:-alloy-canvas}"
+      GIT_COMMITTER_EMAIL: "${GIT_AUTHOR_EMAIL:-alloy-canvas@localhost}"
+    restart: unless-stopped

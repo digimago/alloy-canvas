@@ -1,0 +1,11 @@
+// Used by "make check" to load the modules from the working tree. It reads no
+// logs and sends nothing.
+
+import.file "modules" {
+	filename = sys.env("MODULES_DIR")
+}
+
+modules.pipeline "default" {
+	collector = "check"
+	log_dir   = "/nonexistent"
+}

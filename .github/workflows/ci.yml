@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ALLOY_VERSION: v1.22.1
+
+jobs:
+  test:
+    name: Go, TypeScript and browser tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install Alloy (for the validation tests)
+        run: |
+          curl -fsSL -o /tmp/alloy.zip "https://github.com/grafana/alloy/releases/download/${ALLOY_VERSION}/alloy-linux-amd64.zip"
+          unzip -q /tmp/alloy.zip -d /tmp/alloy
+          sudo install -m 0755 /tmp/alloy/alloy-linux-amd64 /usr/local/bin/alloy
+          alloy --version
+
+      - name: Go vet, Go tests, TypeScript check
+        run: make test
+
+      - name: Install Chromium for Playwright
+        working-directory: web
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser tests
+        working-directory: web
+        run: npm run e2e
+
+      - name: Keep the Playwright traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results
+          path: web/test-results
+          retention-days: 7
+
+  image:
+    name: Container image builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build the image (not pushed)
+        run: docker build -t alloy-canvas:ci .

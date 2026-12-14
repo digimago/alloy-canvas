@@ -1,0 +1,96 @@
+// Connects the other modules. This is the only component the bootstrap
+// configs use, so a push to this repository can change the whole pipeline.
+declare "pipeline" {
+	argument "collector" { }
+
+	argument "log_dir" { }
+
+	// --- web ---
+
+	log_source "nginx" {
+		log_dir    = argument.log_dir.value
+		domain     = "web"
+		service    = "nginx"
+		host       = "web"
+		forward_to = [parse_nginx.default.receiver]
+	}
+
+	parse_nginx "default" {
+		forward_to = [loki.process.collect.receiver]
+	}
+
+	// --- app ---
+
+	log_source "checkout" {
+		log_dir    = argument.log_dir.value
+		domain     = "app"
+		service    = "checkout"
+		host       = "app"
+		forward_to = [parse_app.default.receiver]
+	}
+
+	log_source "payments" {
+		log_dir    = argument.log_dir.value
+		domain     = "app"
+		service    = "payments"
+		host       = "app"
+		forward_to = [parse_app.default.receiver]
+	}
+
+	parse_app "default" {
+		forward_to = [loki.process.collect.receiver]
+	}
+
+	// --- infra ---
+
+	log_source "firewall" {
+		log_dir    = argument.log_dir.value
+		domain     = "infra"
+		service    = "firewall"
+		host       = "fw"
+		forward_to = [parse_firewall.default.receiver]
+	}
+
+	parse_firewall "default" {
+		forward_to = [loki.process.collect.receiver]
+	}
+
+	log_source "waf" {
+		log_dir    = argument.log_dir.value
+		domain     = "infra"
+		service    = "waf"
+		host       = "waf"
+		forward_to = [parse_waf.default.receiver]
+	}
+
+	parse_waf "default" {
+		forward_to = [loki.process.collect.receiver]
+	}
+
+	log_source "sshd" {
+		log_dir    = argument.log_dir.value
+		domain     = "infra"
+		service    = "sshd"
+		host       = "bastion"
+		forward_to = [parse_sshd.default.receiver]
+	}
+
+	parse_sshd "default" {
+		forward_to = [loki.process.collect.receiver]
+	}
+
+	// --- out ---
+
+	// All logs come together here.
+	loki.process "collect" {
+		forward_to = [routing.default.receiver]
+	}
+
+	routing "default" {
+		forward_to = [output.default.receiver]
+	}
+
+	output "default" {
+		collector = argument.collector.value
+	}
+}

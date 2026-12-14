@@ -1,0 +1,42 @@
+// Sets the stream label: "security" for security events, "operational" for
+// everything else.
+declare "routing" {
+	argument "forward_to" { }
+
+	export "receiver" {
+		value = loki.process.default.receiver
+	}
+
+	loki.process "default" {
+		stage.static_labels {
+			values = {stream = "operational"}
+		}
+
+		stage.match {
+			selector = `{service="sshd"} |= "Failed password"`
+
+			stage.static_labels {
+				values = {stream = "security"}
+			}
+		}
+
+		// "action=deny" on the firewall, "act=deny" on the WAF.
+		stage.match {
+			selector = `{service=~"firewall|waf"} |~ "act(ion)?=deny"`
+
+			stage.static_labels {
+				values = {stream = "security"}
+			}
+		}
+
+		stage.match {
+			selector = `{service="payments"} |= "\"status\":\"declined\""`
+
+			stage.static_labels {
+				values = {stream = "security"}
+			}
+		}
+
+		forward_to = argument.forward_to.value
+	}
+}

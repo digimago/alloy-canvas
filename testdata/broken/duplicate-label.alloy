@@ -1,0 +1,11 @@
+loki.write "default" {
+	endpoint {
+		url = "http://a/loki/api/v1/push"
+	}
+}
+
+loki.write "default" {
+	endpoint {
+		url = "http://b/loki/api/v1/push"
+	}
+}

@@ -1,0 +1,14 @@
+.DS_Store
+node_modules/
+/web/dist/
+/bin/
+*.canvas.json.bak
+.env
+.claude/settings.local.json
+spikes/s2/out/
+server/ui/dist/*
+!server/ui/dist/.keep
+go.work
+go.work.sum
+*.tsbuildinfo
+/.play/

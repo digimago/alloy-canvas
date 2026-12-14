@@ -1,0 +1,58 @@
+// Tails the log file of one service, for both environments.
+declare "log_source" {
+	argument "log_dir" {
+		comment = "Directory that holds <env>/<service>.log."
+	}
+
+	argument "domain" { }
+
+	argument "service" { }
+
+	argument "host" {
+		comment = "Host name prefix. The full name is <host>-<env>-01."
+	}
+
+	argument "forward_to" { }
+
+	loki.source.file "default" {
+		targets = [
+			{
+				__path__ = argument.log_dir.value + "/prod/" + argument.service.value + ".log",
+				domain   = argument.domain.value,
+				service  = argument.service.value,
+				env      = "prod",
+				host     = argument.host.value + "-prod-01",
+			},
+			{
+				__path__ = argument.log_dir.value + "/acc/" + argument.service.value + ".log",
+				domain   = argument.domain.value,
+				service  = argument.service.value,
+				env      = "acc",
+				host     = argument.host.value + "-acc-01",
+			},
+		]
+
+		// Keep looking for files that do not exist yet.
+		file_match {
+			enabled = true
+		}
+
+		// A source that is added later starts with new lines only.
+		tail_from_end = true
+		forward_to    = [loki.process.labels.receiver]
+	}
+
+	loki.process "labels" {
+		// Keep the label set small: host becomes structured metadata, and the
+		// file name adds nothing to env and service.
+		stage.structured_metadata {
+			values = {host = ""}
+		}
+
+		stage.label_drop {
+			values = ["filename"]
+		}
+
+		forward_to = argument.forward_to.value
+	}
+}

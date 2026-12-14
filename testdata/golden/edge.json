@@ -1,0 +1,283 @@
+{
+  "path": "edge",
+  "alloy": "v1.22.1",
+  "files": [
+    {
+      "path": "edge/comments-everywhere.alloy",
+      "text": "",
+      "hash": "650665c09b4974198d8e9926"
+    }
+  ],
+  "scopes": [
+    {
+      "id": "file:edge/comments-everywhere.alloy",
+      "kind": "file",
+      "name": "edge/comments-everywhere.alloy",
+      "file": "edge/comments-everywhere.alloy"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "file:edge/comments-everywhere.alloy/local.file_match.app",
+      "kind": "component",
+      "component": "local.file_match",
+      "label": "app",
+      "ref": "local.file_match.app",
+      "origin": "builtin",
+      "scope": "file:edge/comments-everywhere.alloy",
+      "file": "edge/comments-everywhere.alloy",
+      "range": {
+        "from": 88,
+        "to": 234,
+        "line": 5
+      },
+      "comment": "/* Block comment before a component. */",
+      "attrs": [
+        {
+          "name": "path_targets",
+          "kind": "expr",
+          "text": "[{\"__path__\" = sys.env(\"LOG_DIR\") + \"/*.log\"}]",
+          "range": {
+            "from": 151,
+            "to": 212,
+            "line": 7
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": [
+        "targets"
+      ]
+    },
+    {
+      "id": "file:edge/comments-everywhere.alloy/loki.source.file.app",
+      "kind": "component",
+      "component": "loki.source.file",
+      "label": "app",
+      "ref": "loki.source.file.app",
+      "origin": "builtin",
+      "scope": "file:edge/comments-everywhere.alloy",
+      "file": "edge/comments-everywhere.alloy",
+      "range": {
+        "from": 268,
+        "to": 436,
+        "line": 11
+      },
+      "comment": "// Comment owned by the source.",
+      "attrs": [
+        {
+          "name": "targets",
+          "kind": "refs",
+          "text": "local.file_match.app.targets",
+          "refs": [
+            "local.file_match.app.targets"
+          ],
+          "range": {
+            "from": 294,
+            "to": 335,
+            "line": 12
+          }
+        },
+        {
+          "name": "forward_to",
+          "kind": "refs",
+          "text": "[\n\t\tloki.process.parse.receiver, // first receiver\n\t\tloki.write.default.receiver,\n\t]",
+          "refs": [
+            "loki.process.parse.receiver",
+            "loki.write.default.receiver"
+          ],
+          "range": {
+            "from": 337,
+            "to": 434,
+            "line": 13
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "file:edge/comments-everywhere.alloy/loki.process.parse",
+      "kind": "component",
+      "component": "loki.process",
+      "label": "parse",
+      "ref": "loki.process.parse",
+      "origin": "builtin",
+      "scope": "file:edge/comments-everywhere.alloy",
+      "file": "edge/comments-everywhere.alloy",
+      "range": {
+        "from": 438,
+        "to": 721,
+        "line": 19
+      },
+      "attrs": [
+        {
+          "name": "forward_to",
+          "kind": "expr",
+          "text": "coalesce([], [loki.write.default.receiver])",
+          "refs": [
+            "loki.write.default.receiver"
+          ],
+          "range": {
+            "from": 462,
+            "to": 518,
+            "line": 20
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "stage.regex",
+          "index": 0,
+          "range": {
+            "from": 556,
+            "to": 617,
+            "line": 23
+          },
+          "comment": "// Comment before a nested block.",
+          "attrs": [
+            {
+              "name": "expression",
+              "kind": "value",
+              "text": "`(?P\u003clevel\u003e\\w+): (?P\u003cmsg\u003e.*)`",
+              "range": {
+                "from": 572,
+                "to": 614,
+                "line": 24
+              }
+            }
+          ],
+          "blocks": []
+        },
+        {
+          "name": "stage.labels",
+          "index": 0,
+          "range": {
+            "from": 620,
+            "to": 675,
+            "line": 27
+          },
+          "attrs": [
+            {
+              "name": "values",
+              "kind": "value",
+              "text": "{level = \"\"}",
+              "range": {
+                "from": 637,
+                "to": 658,
+                "line": 28
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "receiver"
+      ]
+    },
+    {
+      "id": "file:edge/comments-everywhere.alloy/loki.write.default",
+      "kind": "component",
+      "component": "loki.write",
+      "label": "default",
+      "ref": "loki.write.default",
+      "origin": "builtin",
+      "scope": "file:edge/comments-everywhere.alloy",
+      "file": "edge/comments-everywhere.alloy",
+      "range": {
+        "from": 723,
+        "to": 825,
+        "line": 33
+      },
+      "attrs": [],
+      "blocks": [
+        {
+          "name": "endpoint",
+          "index": 0,
+          "range": {
+            "from": 747,
+            "to": 823,
+            "line": 34
+          },
+          "attrs": [
+            {
+              "name": "url",
+              "kind": "expr",
+              "text": "\"http://\" + sys.env(\"LOKI_HOST\") + \"/loki/api/v1/push\"",
+              "range": {
+                "from": 760,
+                "to": 820,
+                "line": 35
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [
+        "receiver"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "file:edge/comments-everywhere.alloy/loki.source.file.app|targets|0",
+      "source": "file:edge/comments-everywhere.alloy/local.file_match.app",
+      "sourceHandle": "export:targets",
+      "target": "file:edge/comments-everywhere.alloy/loki.source.file.app",
+      "targetHandle": "attr:targets",
+      "holder": "file:edge/comments-everywhere.alloy/loki.source.file.app",
+      "attr": "targets",
+      "index": 0,
+      "exporter": "file:edge/comments-everywhere.alloy/local.file_match.app",
+      "export": "targets",
+      "push": false
+    },
+    {
+      "id": "file:edge/comments-everywhere.alloy/loki.source.file.app|forward_to|0",
+      "source": "file:edge/comments-everywhere.alloy/loki.source.file.app",
+      "sourceHandle": "attr:forward_to",
+      "target": "file:edge/comments-everywhere.alloy/loki.process.parse",
+      "targetHandle": "export:receiver",
+      "holder": "file:edge/comments-everywhere.alloy/loki.source.file.app",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "file:edge/comments-everywhere.alloy/loki.process.parse",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "file:edge/comments-everywhere.alloy/loki.source.file.app|forward_to|1",
+      "source": "file:edge/comments-everywhere.alloy/loki.source.file.app",
+      "sourceHandle": "attr:forward_to",
+      "target": "file:edge/comments-everywhere.alloy/loki.write.default",
+      "targetHandle": "export:receiver",
+      "holder": "file:edge/comments-everywhere.alloy/loki.source.file.app",
+      "attr": "forward_to",
+      "index": 1,
+      "exporter": "file:edge/comments-everywhere.alloy/loki.write.default",
+      "export": "receiver",
+      "push": true
+    },
+    {
+      "id": "file:edge/comments-everywhere.alloy/loki.process.parse|forward_to|0",
+      "source": "file:edge/comments-everywhere.alloy/loki.process.parse",
+      "sourceHandle": "attr:forward_to",
+      "target": "file:edge/comments-everywhere.alloy/loki.write.default",
+      "targetHandle": "export:receiver",
+      "holder": "file:edge/comments-everywhere.alloy/loki.process.parse",
+      "attr": "forward_to",
+      "index": 0,
+      "exporter": "file:edge/comments-everywhere.alloy/loki.write.default",
+      "export": "receiver",
+      "push": true,
+      "expr": true
+    }
+  ],
+  "problems": [],
+  "declares": [],
+  "imports": [],
+  "layouts": {},
+  "readOnly": false
+}

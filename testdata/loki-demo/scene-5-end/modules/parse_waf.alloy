@@ -1,0 +1,29 @@
+// WAF logs are CEF, a header with pipes followed by key=value pairs:
+//   CEF:0|Acme|WebShield|2.1|942100|SQL Injection|8|src=... dst=... dpt=443 act=deny msg=...
+declare "parse_waf" {
+	argument "forward_to" { }
+
+	export "receiver" {
+		value = loki.process.default.receiver
+	}
+
+	loki.process "default" {
+		// Split off the header.
+		stage.pattern {
+			pattern = "CEF:<_>|<_>|<_>|<_>|<_>|<_>|<_>|<extension>"
+		}
+
+		// Same field names as the firewall. logfmt does not work here, because
+		// the value of msg contains spaces without quotes.
+		stage.regex {
+			source     = "extension"
+			expression = `src=(?P<src_ip>\S+) dst=(?P<dst_ip>\S+) .*act=(?P<action>\S+)`
+		}
+
+		stage.structured_metadata {
+			values = {src_ip = "", dst_ip = "", action = ""}
+		}
+
+		forward_to = argument.forward_to.value
+	}
+}

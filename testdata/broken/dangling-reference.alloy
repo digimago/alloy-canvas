@@ -1,0 +1,4 @@
+loki.source.file "app" {
+	targets    = []
+	forward_to = [loki.write.missing.receiver]
+}

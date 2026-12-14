@@ -1,0 +1,9 @@
+# Added by "make up GIT_SSH_KEY=~/.ssh/<deploy key>": lets Deploy push over SSH
+# with one key, mounted read-only. Nothing is copied into the image.
+services:
+  alloy-canvas:
+    volumes:
+      - "${GIT_SSH_KEY:?}:/run/secrets/git_ssh_key:ro"
+      - "${GIT_KNOWN_HOSTS:?}:/run/secrets/known_hosts:ro"
+    environment:
+      GIT_SSH_COMMAND: "ssh -i /run/secrets/git_ssh_key -o IdentitiesOnly=yes -o BatchMode=yes -o UserKnownHostsFile=/run/secrets/known_hosts"

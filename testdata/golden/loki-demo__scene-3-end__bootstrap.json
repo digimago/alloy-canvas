@@ -1,0 +1,403 @@
+{
+  "path": "loki-demo/scene-3-end/bootstrap",
+  "alloy": "v1.22.1",
+  "files": [
+    {
+      "path": "loki-demo/scene-3-end/bootstrap/check.alloy",
+      "text": "",
+      "hash": "d7985c8c2d5e59348e5c72eb"
+    },
+    {
+      "path": "loki-demo/scene-3-end/bootstrap/homelab.alloy",
+      "text": "",
+      "hash": "492844ad087240964a897183"
+    },
+    {
+      "path": "loki-demo/scene-3-end/bootstrap/laptop.alloy",
+      "text": "",
+      "hash": "5f1075108f543dae20798558"
+    }
+  ],
+  "scopes": [
+    {
+      "id": "file:loki-demo/scene-3-end/bootstrap/check.alloy",
+      "kind": "file",
+      "name": "loki-demo/scene-3-end/bootstrap/check.alloy",
+      "file": "loki-demo/scene-3-end/bootstrap/check.alloy"
+    },
+    {
+      "id": "file:loki-demo/scene-3-end/bootstrap/homelab.alloy",
+      "kind": "file",
+      "name": "loki-demo/scene-3-end/bootstrap/homelab.alloy",
+      "file": "loki-demo/scene-3-end/bootstrap/homelab.alloy"
+    },
+    {
+      "id": "file:loki-demo/scene-3-end/bootstrap/laptop.alloy",
+      "kind": "file",
+      "name": "loki-demo/scene-3-end/bootstrap/laptop.alloy",
+      "file": "loki-demo/scene-3-end/bootstrap/laptop.alloy"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "file:loki-demo/scene-3-end/bootstrap/check.alloy/import.file.modules",
+      "kind": "import",
+      "component": "import.file",
+      "label": "modules",
+      "scope": "file:loki-demo/scene-3-end/bootstrap/check.alloy",
+      "file": "loki-demo/scene-3-end/bootstrap/check.alloy",
+      "range": {
+        "from": 107,
+        "to": 167,
+        "line": 4
+      },
+      "attrs": [
+        {
+          "name": "filename",
+          "kind": "expr",
+          "text": "sys.env(\"MODULES_DIR\")",
+          "range": {
+            "from": 132,
+            "to": 165,
+            "line": 5
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": [],
+      "note": "filename cannot be worked out here (set the variables it uses in check.env of alloy-canvas.json)"
+    },
+    {
+      "id": "file:loki-demo/scene-3-end/bootstrap/check.alloy/modules.pipeline.default",
+      "kind": "component",
+      "component": "modules.pipeline",
+      "label": "default",
+      "ref": "modules.pipeline.default",
+      "origin": "imported",
+      "scope": "file:loki-demo/scene-3-end/bootstrap/check.alloy",
+      "file": "loki-demo/scene-3-end/bootstrap/check.alloy",
+      "range": {
+        "from": 169,
+        "to": 248,
+        "line": 8
+      },
+      "attrs": [
+        {
+          "name": "collector",
+          "kind": "value",
+          "text": "\"check\"",
+          "range": {
+            "from": 199,
+            "to": 218,
+            "line": 9
+          }
+        },
+        {
+          "name": "log_dir",
+          "kind": "value",
+          "text": "\"/nonexistent\"",
+          "range": {
+            "from": 220,
+            "to": 246,
+            "line": 10
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "file:loki-demo/scene-3-end/bootstrap/homelab.alloy/import.git.modules",
+      "kind": "import",
+      "component": "import.git",
+      "label": "modules",
+      "scope": "file:loki-demo/scene-3-end/bootstrap/homelab.alloy",
+      "file": "loki-demo/scene-3-end/bootstrap/homelab.alloy",
+      "range": {
+        "from": 130,
+        "to": 437,
+        "line": 4
+      },
+      "attrs": [
+        {
+          "name": "repository",
+          "kind": "expr",
+          "text": "sys.env(\"GIT_REPOSITORY\")",
+          "range": {
+            "from": 154,
+            "to": 196,
+            "line": 5
+          }
+        },
+        {
+          "name": "revision",
+          "kind": "value",
+          "text": "\"main\"",
+          "range": {
+            "from": 198,
+            "to": 221,
+            "line": 6
+          }
+        },
+        {
+          "name": "path",
+          "kind": "value",
+          "text": "\"alloy/modules\"",
+          "range": {
+            "from": 223,
+            "to": 255,
+            "line": 7
+          }
+        },
+        {
+          "name": "pull_frequency",
+          "kind": "expr",
+          "text": "coalesce(sys.env(\"PULL_FREQUENCY\"), \"60s\")",
+          "range": {
+            "from": 257,
+            "to": 316,
+            "line": 8
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "ssh_key",
+          "index": 0,
+          "range": {
+            "from": 363,
+            "to": 435,
+            "line": 11
+          },
+          "comment": "// Read-only deploy key of this collector.",
+          "attrs": [
+            {
+              "name": "username",
+              "kind": "value",
+              "text": "\"git\"",
+              "range": {
+                "from": 375,
+                "to": 391,
+                "line": 12
+              }
+            },
+            {
+              "name": "key_file",
+              "kind": "expr",
+              "text": "sys.env(\"GIT_SSH_KEY_FILE\")",
+              "range": {
+                "from": 394,
+                "to": 432,
+                "line": 13
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [],
+      "note": "alloy/modules is not found in the project"
+    },
+    {
+      "id": "file:loki-demo/scene-3-end/bootstrap/homelab.alloy/modules.pipeline.default",
+      "kind": "component",
+      "component": "modules.pipeline",
+      "label": "default",
+      "ref": "modules.pipeline.default",
+      "origin": "imported",
+      "scope": "file:loki-demo/scene-3-end/bootstrap/homelab.alloy",
+      "file": "loki-demo/scene-3-end/bootstrap/homelab.alloy",
+      "range": {
+        "from": 439,
+        "to": 524,
+        "line": 17
+      },
+      "attrs": [
+        {
+          "name": "collector",
+          "kind": "value",
+          "text": "\"homelab\"",
+          "range": {
+            "from": 469,
+            "to": 490,
+            "line": 18
+          }
+        },
+        {
+          "name": "log_dir",
+          "kind": "expr",
+          "text": "sys.env(\"LOG_DIR\")",
+          "range": {
+            "from": 492,
+            "to": 522,
+            "line": 19
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": []
+    },
+    {
+      "id": "file:loki-demo/scene-3-end/bootstrap/laptop.alloy/import.git.modules",
+      "kind": "import",
+      "component": "import.git",
+      "label": "modules",
+      "scope": "file:loki-demo/scene-3-end/bootstrap/laptop.alloy",
+      "file": "loki-demo/scene-3-end/bootstrap/laptop.alloy",
+      "range": {
+        "from": 129,
+        "to": 436,
+        "line": 4
+      },
+      "attrs": [
+        {
+          "name": "repository",
+          "kind": "expr",
+          "text": "sys.env(\"GIT_REPOSITORY\")",
+          "range": {
+            "from": 153,
+            "to": 195,
+            "line": 5
+          }
+        },
+        {
+          "name": "revision",
+          "kind": "value",
+          "text": "\"demo\"",
+          "range": {
+            "from": 197,
+            "to": 220,
+            "line": 6
+          }
+        },
+        {
+          "name": "path",
+          "kind": "value",
+          "text": "\"alloy/modules\"",
+          "range": {
+            "from": 222,
+            "to": 254,
+            "line": 7
+          }
+        },
+        {
+          "name": "pull_frequency",
+          "kind": "expr",
+          "text": "coalesce(sys.env(\"PULL_FREQUENCY\"), \"15s\")",
+          "range": {
+            "from": 256,
+            "to": 315,
+            "line": 8
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "name": "ssh_key",
+          "index": 0,
+          "range": {
+            "from": 362,
+            "to": 434,
+            "line": 11
+          },
+          "comment": "// Read-only deploy key of this collector.",
+          "attrs": [
+            {
+              "name": "username",
+              "kind": "value",
+              "text": "\"git\"",
+              "range": {
+                "from": 374,
+                "to": 390,
+                "line": 12
+              }
+            },
+            {
+              "name": "key_file",
+              "kind": "expr",
+              "text": "sys.env(\"GIT_SSH_KEY_FILE\")",
+              "range": {
+                "from": 393,
+                "to": 431,
+                "line": 13
+              }
+            }
+          ],
+          "blocks": []
+        }
+      ],
+      "exports": [],
+      "note": "alloy/modules is not found in the project"
+    },
+    {
+      "id": "file:loki-demo/scene-3-end/bootstrap/laptop.alloy/modules.pipeline.default",
+      "kind": "component",
+      "component": "modules.pipeline",
+      "label": "default",
+      "ref": "modules.pipeline.default",
+      "origin": "imported",
+      "scope": "file:loki-demo/scene-3-end/bootstrap/laptop.alloy",
+      "file": "loki-demo/scene-3-end/bootstrap/laptop.alloy",
+      "range": {
+        "from": 438,
+        "to": 522,
+        "line": 17
+      },
+      "attrs": [
+        {
+          "name": "collector",
+          "kind": "value",
+          "text": "\"laptop\"",
+          "range": {
+            "from": 468,
+            "to": 488,
+            "line": 18
+          }
+        },
+        {
+          "name": "log_dir",
+          "kind": "expr",
+          "text": "sys.env(\"LOG_DIR\")",
+          "range": {
+            "from": 490,
+            "to": 520,
+            "line": 19
+          }
+        }
+      ],
+      "blocks": [],
+      "exports": []
+    }
+  ],
+  "edges": [],
+  "problems": [],
+  "declares": [],
+  "imports": [
+    {
+      "label": "modules",
+      "kind": "file",
+      "scope": "file:loki-demo/scene-3-end/bootstrap/check.alloy",
+      "node": "file:loki-demo/scene-3-end/bootstrap/check.alloy/import.file.modules",
+      "note": "filename cannot be worked out here (set the variables it uses in check.env of alloy-canvas.json)",
+      "declares": []
+    },
+    {
+      "label": "modules",
+      "kind": "git",
+      "scope": "file:loki-demo/scene-3-end/bootstrap/homelab.alloy",
+      "node": "file:loki-demo/scene-3-end/bootstrap/homelab.alloy/import.git.modules",
+      "note": "alloy/modules is not found in the project",
+      "declares": []
+    },
+    {
+      "label": "modules",
+      "kind": "git",
+      "scope": "file:loki-demo/scene-3-end/bootstrap/laptop.alloy",
+      "node": "file:loki-demo/scene-3-end/bootstrap/laptop.alloy/import.git.modules",
+      "note": "alloy/modules is not found in the project",
+      "declares": []
+    }
+  ],
+  "layouts": {},
+  "readOnly": false
+}
