@@ -6,6 +6,19 @@ Notable changes to alloy-canvas. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Maps and lists in the inspector are edited as rows, one key and value (or one item) per row,
+  with + and ×; the app writes the braces, commas and quotes, and keys that need quotes get them.
+- A broken regular expression is explained in plain words (what is wrong and how to fix it) with
+  the spot marked, in the regex tester and right under the field in the inspector. Quotes pasted
+  along with an expression and doubled backslashes get a warning.
+
+### Changed
+
+- Regexes, URLs and optional strings are edited without quotes or backticks, like other strings;
+  a `` `…` `` string stays one when it is written back.
+
 ## [0.1.0] - 2026-12-14
 
 The first version.

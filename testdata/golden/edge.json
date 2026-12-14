@@ -41,7 +41,13 @@
             "from": 151,
             "to": 212,
             "line": 7
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "{\"__path__\" = sys.env(\"LOG_DIR\") + \"/*.log\"}"
+            }
+          ]
         }
       ],
       "blocks": [],
@@ -166,7 +172,14 @@
                 "from": 637,
                 "to": 658,
                 "line": 28
-              }
+              },
+              "shape": "map",
+              "entries": [
+                {
+                  "key": "level",
+                  "text": "\"\""
+                }
+              ]
             }
           ],
           "blocks": []

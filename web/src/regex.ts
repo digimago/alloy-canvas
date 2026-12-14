@@ -87,7 +87,9 @@ export interface Span { from: number; to: number }
 export interface Group { name?: string; index: number; value: string; span?: Span }
 export interface Match { span: Span; groups: Group[] }
 export interface LineResult { matches: Match[]; replaced?: string }
-export interface RegexResult { error?: string; groups: string[]; lines: LineResult[]; clipped?: boolean }
+/** Why an expression does not compile, in plain words, and where. */
+export interface RegexProblem { what: string; hint?: string; span?: Span }
+export interface RegexResult { error?: string; problem?: RegexProblem; warnings?: string[]; groups: string[]; lines: LineResult[]; clipped?: boolean }
 
 export const MAX_LINES = 2000;
 export const MAX_SAMPLE_BYTES = 1 << 20;

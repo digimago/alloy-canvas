@@ -80,6 +80,8 @@ Editing:
   and relabel rules) opens a tester in the code panel: paste log lines or load a file, and see per
   line what matches and what each group captures, as Alloy would (Go's RE2, with each block's own
   rules: relabel expressions must match the whole value). **Apply** writes the expression back.
+  Expressions are typed without quotes or backticks, here and in the inspector; a broken one is
+  explained in plain words with the spot marked, also right under the field in the inspector.
   The sample stays in the browser; it is never written to the project.
 - **▶ Run sample** on a `loki.process` (or "Run the sample through the whole loki.process" in the
   tester) runs the sample through all its stages with the real `alloy` binary, follows
@@ -92,8 +94,11 @@ Editing:
 - **?** in the inspector opens the component's page in the Alloy documentation on grafana.com,
   for the Alloy version of the catalog.
 - In the inspector, type a value and press Enter; × removes it so Alloy's default applies. With
-  **Show defaults** on, click a default to set it. Strings are typed without quotes; **ƒ** switches
-  a field to a raw expression. Nested blocks can be added, moved and removed; edit the label to
+  **Show defaults** on, click a default to set it. Strings, regexes and URLs are typed without
+  quotes (a `` `…` `` string stays one); **ƒ** switches a field to a raw expression. Maps and lists
+  (`stage.json`'s `expressions`, `stage.labels`' `values`, `stage.label_drop`'s `values`, …) are
+  edited as rows with **+** and **×**: the app writes the braces, commas and quotes. A map with
+  comments, or a value that is not a plain map or list, is edited as one expression. Nested blocks can be added, moved and removed; edit the label to
   rename (references follow).
 - Select a node and press ⌫ to delete it; if other blocks refer to it you choose whether those
   references go too.

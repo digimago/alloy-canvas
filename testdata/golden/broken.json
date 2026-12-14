@@ -68,7 +68,8 @@
             "from": 26,
             "to": 41,
             "line": 2
-          }
+          },
+          "shape": "list"
         },
         {
           "name": "forward_to",
@@ -78,7 +79,13 @@
             "from": 43,
             "to": 85,
             "line": 3
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "loki.write.missing.receiver"
+            }
+          ]
         }
       ],
       "blocks": [],

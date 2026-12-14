@@ -1,7 +1,11 @@
 package core
 
 import (
+	"errors"
+	"fmt"
 	"regexp"
+	"regexp/syntax"
+	"strings"
 	"unicode/utf8"
 )
 
@@ -56,12 +60,16 @@ type LineResult struct {
 	Replaced *string `json:"replaced,omitempty"` // relabel: the replacement, when the line matched
 }
 
-// RegexResult answers a RegexTest. Error is set when the expression does not compile.
+// RegexResult answers a RegexTest. Error is set when the expression does not
+// compile: Problem then says in plain words what is wrong and where.
 type RegexResult struct {
-	Error   string       `json:"error,omitempty"`
-	Groups  []string     `json:"groups"` // names of the capture groups, "" for unnamed ones
-	Lines   []LineResult `json:"lines"`
-	Clipped bool         `json:"clipped,omitempty"` // more lines than MaxRegexLines were sent
+	Error   string        `json:"error,omitempty"`
+	Problem *RegexProblem `json:"problem,omitempty"`
+	// Warnings point at likely mistakes in an expression that does compile.
+	Warnings []string     `json:"warnings,omitempty"`
+	Groups   []string     `json:"groups"` // names of the capture groups, "" for unnamed ones
+	Lines    []LineResult `json:"lines"`
+	Clipped  bool         `json:"clipped,omitempty"` // more lines than MaxRegexLines were sent
 }
 
 // TestRegex runs t with Go's regexp package, the engine Alloy uses (RE2 syntax).
@@ -72,9 +80,9 @@ func TestRegex(t RegexTest) RegexResult {
 	}
 	re, err := regexp.Compile(expr)
 	if err != nil {
-		return RegexResult{Error: err.Error(), Groups: []string{}, Lines: []LineResult{}}
+		return RegexResult{Error: err.Error(), Problem: explainRegex(t.Pattern, err), Warnings: regexWarnings(t.Pattern), Groups: []string{}, Lines: []LineResult{}}
 	}
-	res := RegexResult{Groups: re.SubexpNames()[1:], Lines: []LineResult{}}
+	res := RegexResult{Groups: re.SubexpNames()[1:], Lines: []LineResult{}, Warnings: regexWarnings(t.Pattern)}
 	lines := t.Lines
 	if len(lines) > MaxRegexLines {
 		lines, res.Clipped = lines[:MaxRegexLines], true
@@ -139,4 +147,129 @@ func utf16Offsets(s string) []int {
 	}
 	u[len(s)] = n
 	return u
+}
+
+// RegexProblem explains why an expression does not compile.
+type RegexProblem struct {
+	What string `json:"what"`           // what is wrong, in plain words
+	Hint string `json:"hint,omitempty"` // how to fix it
+	// Span is the offending part of the pattern (UTF-16 offsets), when known.
+	Span *Span `json:"span,omitempty"`
+}
+
+var regexExplain = map[syntax.ErrorCode][2]string{
+	syntax.ErrMissingParen:          {"A ( group is never closed.", "Add the missing ), or write \\( to match a literal parenthesis."},
+	syntax.ErrUnexpectedParen:       {"This ) has no ( to close.", "Remove it, or write \\) to match a literal parenthesis."},
+	syntax.ErrMissingBracket:        {"A [ character class is never closed with ].", "Add the missing ], or write \\[ to match a literal bracket."},
+	syntax.ErrInvalidEscape:         {"This escape does not exist in Go's regular expressions.", "Escapes like \\d, \\s, \\w, \\b and \\. work; for a literal backslash write \\\\."},
+	syntax.ErrInvalidPerlOp:         {"This (? syntax is not supported.", "Alloy uses Go's regular expressions (RE2): lookahead and lookbehind ((?=, (?!, (?<=, (?<!) and backreferences do not exist. Named groups are written (?P<name>…) or (?<name>…)."},
+	syntax.ErrInvalidNamedCapture:   {"This group name is not valid.", "Write (?P<name>…) with a name of letters, digits and _ only, and use each name once."},
+	syntax.ErrMissingRepeatArgument: {"A *, +, ? or {n} has nothing in front of it to repeat.", "Put what should repeat before it, or escape it (\\*, \\+, \\?) to match the character itself."},
+	syntax.ErrInvalidRepeatOp:       {"Two repeat operators follow each other.", "Use one of them, for example .* or .+?; to match the character itself, escape it."},
+	syntax.ErrInvalidRepeatSize:     {"A {n,m} repeat count is invalid.", "Counts go up to 1000 and the first must not be larger than the second."},
+	syntax.ErrInvalidCharRange:      {"A range in a character class is backwards or invalid.", "Write ranges low to high, like [a-z]; put - first or last to match a dash: [a-z-]."},
+	syntax.ErrInvalidCharClass:      {"This character class is not valid.", "Check the [:name:] or \\p{…} inside it."},
+	syntax.ErrTrailingBackslash:     {"The expression ends with a single \\.", "Remove it, or write \\\\ to match a backslash."},
+	syntax.ErrNestingDepth:          {"The expression is nested too deeply.", ""},
+	syntax.ErrLarge:                 {"The expression is too large.", "Use fewer or smaller repeat counts."},
+	syntax.ErrInvalidUTF8:           {"The expression contains invalid UTF-8.", ""},
+}
+
+// explainRegex turns a compile error into words and the place in pattern.
+func explainRegex(pattern string, err error) *RegexProblem {
+	var se *syntax.Error
+	if !errors.As(err, &se) {
+		return &RegexProblem{What: err.Error()}
+	}
+	p := &RegexProblem{What: se.Error()}
+	if e, ok := regexExplain[se.Code]; ok {
+		p.What, p.Hint = e[0], e[1]
+	}
+	// Go reports the whole expression for parentheses: find the culprit.
+	if se.Code == syntax.ErrMissingParen || se.Code == syntax.ErrUnexpectedParen {
+		open, stray := parens(pattern)
+		at := -1
+		switch {
+		case se.Code == syntax.ErrUnexpectedParen && stray >= 0:
+			at = stray
+		case se.Code == syntax.ErrMissingParen && len(open) > 0:
+			at = open[len(open)-1]
+			if len(open) > 1 {
+				p.What = fmt.Sprintf("%d ( groups are never closed; the last one is marked.", len(open))
+			}
+		}
+		if at >= 0 {
+			from := utf16Len(pattern[:at])
+			p.Span = &Span{From: from, To: from + 1}
+			return p
+		}
+	}
+	// The fragment Go reports; the first place it occurs is the best guess.
+	if frag := se.Expr; frag != "" {
+		if i := strings.Index(pattern, frag); i >= 0 {
+			from := utf16Len(pattern[:i])
+			p.Span = &Span{From: from, To: from + utf16Len(frag)}
+		}
+	}
+	return p
+}
+
+// parens finds the unclosed ( (byte offsets, in order) and the first ) without
+// a (, skipping escapes and character classes.
+func parens(pattern string) (open []int, stray int) {
+	stray = -1
+	inClass := false
+	for i := 0; i < len(pattern); i++ {
+		switch c := pattern[i]; {
+		case c == '\\':
+			i++
+		case inClass:
+			if c == ']' {
+				inClass = false
+			}
+		case c == '[':
+			inClass = true
+			// A ] right after [ or [^ is a literal.
+			if i+1 < len(pattern) && pattern[i+1] == '^' {
+				i++
+			}
+			if i+1 < len(pattern) && pattern[i+1] == ']' {
+				i++
+			}
+		case c == '(':
+			open = append(open, i)
+		case c == ')':
+			if len(open) > 0 {
+				open = open[:len(open)-1]
+			} else if stray < 0 {
+				stray = i
+			}
+		}
+	}
+	return open, stray
+}
+
+// regexWarnings points at slips that still compile.
+func regexWarnings(pattern string) []string {
+	var out []string
+	t := strings.TrimSpace(pattern)
+	if len(t) >= 2 && (t[0] == '"' && t[len(t)-1] == '"' || t[0] == '`' && t[len(t)-1] == '`') {
+		out = append(out, "The expression starts and ends with a quote, so the quotes have to be in the text. The app adds the quotes or backticks itself: leave them out.")
+	}
+	if strings.Contains(pattern, `\\d`) || strings.Contains(pattern, `\\s`) || strings.Contains(pattern, `\\w`) || strings.Contains(pattern, `\\.`) {
+		out = append(out, `\\d, \\s, \\w and \\. match a backslash followed by a letter. Copied from a "..." string? Write one backslash here (\d): the app escapes it when needed.`)
+	}
+	return out
+}
+
+func utf16Len(s string) int {
+	n := 0
+	for _, r := range s {
+		if r >= 0x10000 {
+			n += 2
+		} else {
+			n++
+		}
+	}
+	return n
 }

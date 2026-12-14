@@ -44,6 +44,24 @@ writeFileSync(
   join(dir, 'regex.alloy'),
   'loki.process "fw" {\n\tforward_to = []\n\n\tstage.regex {\n\t\texpression = `src=(?P<src>\\S+)`\n\t}\n}\n',
 );
+// For the map/list rows and regex field test.
+writeFileSync(
+  join(dir, 'rows.alloy'),
+  [
+    'loki.process "p" {',
+    '\tforward_to = []',
+    '',
+    '\tstage.json {',
+    '\t\texpressions = {trace_id = ""}',
+    '\t}',
+    '',
+    '\tstage.regex {',
+    '\t\texpression = `^(?P<ip>\\S+)`',
+    '\t}',
+    '}',
+    '',
+  ].join('\n'),
+);
 
 // Canvas positions are kept outside the project, in e2e/.layouts/.work.
 const layouts = join(import.meta.dirname, '.layouts', '.work');

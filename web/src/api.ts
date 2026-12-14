@@ -8,6 +8,10 @@ export interface Attr {
   text: string;
   refs?: string[];
   range: Range;
+  /** Set when the value is a plain map or list literal without comments. */
+  shape?: 'map' | 'list';
+  /** Its items in order: key (maps only) and the value expression, verbatim. */
+  entries?: { key?: string; text: string }[];
 }
 
 export interface Block {

@@ -369,13 +369,15 @@ func (a *analyzer) body(body ast.Body, s *source) ([]Attr, []Block) {
 	for _, st := range body {
 		switch x := st.(type) {
 		case *ast.AttributeStmt:
-			attrs = append(attrs, Attr{
+			attr := Attr{
 				Name:  x.Name.Name,
 				Kind:  valueKind(x.Value),
 				Text:  s.text(x.Value),
 				Refs:  mentions(x.Value), // candidates; resolveScope keeps the ones that resolve
 				Range: s.rng(x.Name.NamePos.Offset(), ast.EndPos(x.Value).Offset()+1),
-			})
+			}
+			attr.Shape, attr.Entries = entries(x.Value, s)
+			attrs = append(attrs, attr)
 		case *ast.BlockStmt:
 			name := x.GetBlockName()
 			blk := Block{

@@ -128,6 +128,18 @@ type Attr struct {
 	Text  string   `json:"text"`           // the value expression, verbatim
 	Refs  []string `json:"refs,omitempty"` // refs: the references; expr: resolved references inside it
 	Range Range    `json:"range"`
+	// Shape is "map" or "list" when the value is a plain object or array
+	// literal without comments; Entries then holds its items in order (none
+	// for {} or []), so the inspector can edit them as rows.
+	Shape   string  `json:"shape,omitempty"`
+	Entries []Entry `json:"entries,omitempty"`
+}
+
+// Entry is one item of a map or list value: Key is the map key (unquoted),
+// Text the value expression, verbatim.
+type Entry struct {
+	Key  string `json:"key,omitempty"`
+	Text string `json:"text"`
 }
 
 // Block is a nested block (stage.regex, endpoint, rule...), in file order.

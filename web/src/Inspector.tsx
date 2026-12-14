@@ -1,11 +1,14 @@
 // Inspector for the selected node: edit attributes, nested blocks and the label.
 // Defaults are hidden unless "Show defaults" is on, and styled as unchanged
 // in the list. Typing a value sets it; × removes it (back to the default).
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import type { Attr, Block, BlockRef, Catalog, CatalogField, Model, ModelNode, Op } from './api';
 import type { Editor } from './store';
 import { docsUrl } from './types';
 import { regexTarget, type RegexTarget } from './regex';
+import { ValueInput } from './ValueInput';
+import { RegexFieldCheck } from './RegexProblem';
+import { EntriesEditor, rowsFit, rowsShape } from './Entries';
 
 const DEFAULTS_KEY = 'alloy-canvas.showDefaults';
 
@@ -58,121 +61,15 @@ function fieldNamed(fields: CatalogField[], name: string): CatalogField | undefi
 
 // ---------- value editing ----------
 
-type Mode = 'string' | 'bool' | 'raw';
-
-const isStringType = (t?: string) => t === 'string' || t === 'time.Duration' || t === 'alloytypes.Secret' || t === 'alloytypes.OptionalSecret';
-
-function unquote(text: string): string | null {
-  if (!/^"[\s\S]*"$/.test(text)) return null;
-  try {
-    return JSON.parse(text) as string;
-  } catch {
-    return null;
-  }
-}
-
-function modeFor(type: string | undefined, text: string | undefined): Mode {
-  if (type === 'bool' && (text === undefined || text === 'true' || text === 'false')) return 'bool';
-  if (isStringType(type) && (text === undefined || unquote(text) !== null)) return 'string';
-  return 'raw';
-}
-
-/** An input that commits on Enter or blur and reverts on Escape. */
-function ValueInput({
-  text,
-  type,
-  placeholder,
-  disabled,
-  autoFocus,
-  onCommit,
-  onCancel,
-}: {
-  text?: string;
-  type?: string;
-  placeholder?: string;
-  disabled: boolean;
-  autoFocus?: boolean;
-  onCommit: (expr: string) => void;
-  onCancel?: () => void;
-}) {
-  const [mode, setMode] = useState<Mode>(() => modeFor(type, text));
-  const shown = (m: Mode) => (text === undefined ? '' : m === 'string' ? (unquote(text) ?? text) : text);
-  const [value, setValue] = useState(shown(mode));
-  const ref = useRef<HTMLInputElement | HTMLTextAreaElement>(null);
-  useEffect(() => setValue(shown(mode)), [text]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const commit = (v = value) => {
-    // Leaving an empty new field sets nothing (an existing value can be emptied).
-    if (text === undefined && v.trim() === '') return onCancel?.();
-    const expr = mode === 'string' ? JSON.stringify(v) : v.trim();
-    if (expr === '' && mode !== 'string') return onCancel?.();
-    if (expr !== text) onCommit(expr);
-    else onCancel?.();
-  };
-
-  if (mode === 'bool') {
-    return (
-      <select className="val-input mono" disabled={disabled} value={value} autoFocus={autoFocus} onChange={(e) => commit(e.target.value)}>
-        {text === undefined && <option value="">{placeholder ?? 'choose…'}</option>}
-        <option value="true">true</option>
-        <option value="false">false</option>
-      </select>
-    );
-  }
-  const multiline = mode === 'raw' && value.includes('\n');
-  const common = {
-    className: `val-input mono ${mode === 'raw' ? 'is-raw' : ''}`,
-    value,
-    placeholder,
-    disabled,
-    autoFocus,
-    spellCheck: false,
-    onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setValue(e.target.value),
-    onBlur: () => commit(),
-    onKeyDown: (e: React.KeyboardEvent) => {
-      if (e.key === 'Enter' && (!multiline || e.metaKey || e.ctrlKey)) {
-        e.preventDefault();
-        (e.target as HTMLElement).blur();
-      } else if (e.key === 'Escape') {
-        e.stopPropagation();
-        setValue(shown(mode));
-        onCancel?.();
-        requestAnimationFrame(() => (ref.current as HTMLElement | null)?.blur());
-      }
-    },
-  };
-  return (
-    <span className="val-wrap">
-      {multiline ? (
-        <textarea ref={ref as React.RefObject<HTMLTextAreaElement>} rows={Math.min(8, value.split('\n').length)} {...common} />
-      ) : (
-        <input ref={ref as React.RefObject<HTMLInputElement>} {...common} />
-      )}
-      {mode === 'string' && (
-        <button
-          className="mode-btn"
-          tabIndex={-1}
-          title="Edit as an expression (for example env(&quot;X&quot;) or a reference)"
-          disabled={disabled}
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={() => {
-            setMode('raw');
-            setValue(value === '' && text === undefined ? '' : JSON.stringify(value));
-          }}
-        >
-          ƒ
-        </button>
-      )}
-    </span>
-  );
-}
-
 // ---------- rows ----------
 
 function AttrRow({ attr, field, prefix, path, block, siblings, ctx }: {
   attr: Attr; field?: CatalogField; prefix: string; path: BlockRef[]; block: string; siblings: Attr[]; ctx: Ctx;
 }) {
   const [rawRefs, setRawRefs] = useState(false);
+  const [raw, setRaw] = useState(false);
+  const rs = rowsShape(field?.type);
+  const asRows = rs !== null && rowsFit(attr, rs);
   const test = regexTarget(ctx.node, block, path, attr, siblings);
   const set = (value: string) => ctx.apply({ op: 'setAttr', path, name: attr.name, value });
   const unset = () => ctx.apply({ op: 'unsetAttr', path, name: attr.name });
@@ -219,7 +116,19 @@ function AttrRow({ attr, field, prefix, path, block, siblings, ctx }: {
         {attr.name}
       </span>
       <span className="attr-edit">
-        <ValueInput text={attr.text} type={field?.type} disabled={!ctx.editable} autoFocus={rawRefs} onCommit={set} onCancel={() => setRawRefs(false)} />
+        {rs && asRows && !raw ? (
+          <EntriesEditor attr={attr} rs={rs} editable={ctx.editable} onSet={set} onRaw={() => setRaw(true)} />
+        ) : (
+          <>
+            <ValueInput text={attr.text} type={field?.type} disabled={!ctx.editable} autoFocus={rawRefs || raw} onCommit={set} onCancel={() => setRawRefs(false)} />
+            {rs && raw && asRows && ctx.editable && (
+              <button className="link entries-raw" onClick={() => setRaw(false)} title={`Edit the ${rs.shape} as rows`}>
+                edit as rows
+              </button>
+            )}
+          </>
+        )}
+        {test && <RegexFieldCheck target={test} />}
         {test && (
           <button className="test-btn" onClick={() => ctx.onTest(test)} title="Try this expression on sample log lines">
             Test
@@ -263,7 +172,20 @@ function UnsetRows({ fields, setNames, path, ctx }: { fields?: CatalogField[]; s
     return (
       <div key={f.name} className={`attr ${required ? 'attr-missing' : 'attr-default'} ${isEditing ? 'editing' : ''}`} title={`${required ? 'Required, not set' : 'Not in the file: Alloy uses the default'}. Type: ${f.type}`}>
         <span className="attr-name mono">{f.name}</span>
-        {isEditing ? (
+        {isEditing && rowsShape(f.type) ? (
+          <span className="attr-edit">
+            <EntriesEditor
+              rs={rowsShape(f.type)!}
+              editable
+              autoAdd
+              onSet={(value) => {
+                setEditing(null);
+                ctx.apply({ op: 'setAttr', path, name: f.name, value });
+              }}
+              onCancel={() => setEditing(null)}
+            />
+          </span>
+        ) : isEditing ? (
           <span className="attr-edit">
             <ValueInput
               type={f.type}

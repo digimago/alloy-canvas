@@ -174,7 +174,13 @@
             "from": 135,
             "to": 172,
             "line": 9
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "loki.enrich.e.receiver"
+            }
+          ]
         }
       ],
       "blocks": [
@@ -248,7 +254,30 @@
                     "from": 331,
                     "to": 458,
                     "line": 20
-                  }
+                  },
+                  "shape": "map",
+                  "entries": [
+                    {
+                      "key": "ts",
+                      "text": "\"\""
+                    },
+                    {
+                      "key": "msg",
+                      "text": "\"\""
+                    },
+                    {
+                      "key": "level",
+                      "text": "\"\""
+                    },
+                    {
+                      "key": "user_id",
+                      "text": "\"\""
+                    },
+                    {
+                      "key": "request_id",
+                      "text": "\"\""
+                    }
+                  ]
                 }
               ],
               "blocks": []
@@ -293,7 +322,30 @@
                     "from": 546,
                     "to": 677,
                     "line": 34
-                  }
+                  },
+                  "shape": "map",
+                  "entries": [
+                    {
+                      "key": "ts",
+                      "text": "\"\""
+                    },
+                    {
+                      "key": "msg",
+                      "text": "\"\""
+                    },
+                    {
+                      "key": "level",
+                      "text": "\"\""
+                    },
+                    {
+                      "key": "user_id",
+                      "text": "\"\""
+                    },
+                    {
+                      "key": "request_id",
+                      "text": "\"\""
+                    }
+                  ]
                 }
               ],
               "blocks": []
@@ -349,7 +401,14 @@
                 "from": 772,
                 "to": 803,
                 "line": 50
-              }
+              },
+              "shape": "map",
+              "entries": [
+                {
+                  "key": "level",
+                  "text": "\"\""
+                }
+              ]
             }
           ],
           "blocks": []
@@ -371,7 +430,22 @@
                 "from": 842,
                 "to": 920,
                 "line": 56
-              }
+              },
+              "shape": "map",
+              "entries": [
+                {
+                  "key": "pod",
+                  "text": "\"\""
+                },
+                {
+                  "key": "request_id",
+                  "text": "\"\""
+                },
+                {
+                  "key": "user_id",
+                  "text": "\"\""
+                }
+              ]
             }
           ],
           "blocks": []
@@ -393,7 +467,13 @@
                 "from": 950,
                 "to": 971,
                 "line": 64
-              }
+              },
+              "shape": "list",
+              "entries": [
+                {
+                  "text": "\"filename\""
+                }
+              ]
             }
           ],
           "blocks": []
@@ -449,7 +529,16 @@
             "from": 1041,
             "to": 1265,
             "line": 73
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "{\n\t\t\t\tservice_name = \"api\",\n\t\t\t\tcluster      = \"prod-eu\",\n\t\t\t\tdropme       = \"not-important\",\n\t\t\t}"
+            },
+            {
+              "text": "{\n\t\t\t\tservice_name = \"worker\",\n\t\t\t\tcluster      = \"prod-us\",\n\t\t\t\tdropme       = \"not-important\",\n\t\t\t}"
+            }
+          ]
         },
         {
           "name": "target_to_log_match",
@@ -459,7 +548,14 @@
             "from": 1269,
             "to": 1324,
             "line": 86
-          }
+          },
+          "shape": "map",
+          "entries": [
+            {
+              "key": "service_name",
+              "text": "\"service_name\""
+            }
+          ]
         },
         {
           "name": "labels_to_copy",
@@ -469,7 +565,13 @@
             "from": 1327,
             "to": 1360,
             "line": 87
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "\"cluster\""
+            }
+          ]
         },
         {
           "name": "forward_to",
@@ -482,7 +584,13 @@
             "from": 1363,
             "to": 1410,
             "line": 88
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "loki.relabel.r.receiver"
+            }
+          ]
         }
       ],
       "blocks": [],
@@ -517,7 +625,13 @@
             "from": 1437,
             "to": 1480,
             "line": 92
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "loki.secretfilter.s.receiver"
+            }
+          ]
         }
       ],
       "blocks": [
@@ -648,7 +762,13 @@
             "from": 340,
             "to": 382,
             "line": 11
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "loki.process.example.receiver"
+            }
+          ]
         }
       ],
       "blocks": [],
@@ -680,7 +800,13 @@
             "from": 414,
             "to": 461,
             "line": 15
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "loki.relabel.alloy_logs.receiver"
+            }
+          ]
         }
       ],
       "blocks": [
@@ -701,7 +827,14 @@
                 "from": 492,
                 "to": 579,
                 "line": 18
-              }
+              },
+              "shape": "map",
+              "entries": [
+                {
+                  "key": "version",
+                  "text": "string.format(\"Hello%s\", constants.version)"
+                }
+              ]
             }
           ],
           "blocks": []
@@ -737,7 +870,13 @@
             "from": 792,
             "to": 831,
             "line": 37
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "loki.write.loki.receiver"
+            }
+          ]
         }
       ],
       "blocks": [
@@ -845,7 +984,13 @@
             "from": 978,
             "to": 1024,
             "line": 45
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "otelcol.exporter.otlp.tempo.input"
+            }
+          ]
         }
       ],
       "blocks": [],
@@ -911,7 +1056,13 @@
             "from": 1233,
             "to": 1286,
             "line": 53
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "prometheus.remote_write.mimir.receiver"
+            }
+          ]
         }
       ],
       "blocks": [],
@@ -941,7 +1092,13 @@
             "from": 1408,
             "to": 1490,
             "line": 59
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "{\"__address__\" = \"localhost:12345\", \"service_name\" = \"alloy\"}"
+            }
+          ]
         },
         {
           "name": "forward_to",
@@ -954,7 +1111,13 @@
             "from": 1493,
             "to": 1542,
             "line": 62
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "pyroscope.write.pyroscope.receiver"
+            }
+          ]
         }
       ],
       "blocks": [],
@@ -1188,7 +1351,13 @@
             "from": 458,
             "to": 512,
             "line": 8
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "\"/etc/alloy/custom-metrics.toml\""
+            }
+          ]
         }
       ],
       "blocks": [],
@@ -1229,7 +1398,13 @@
             "from": 637,
             "to": 691,
             "line": 13
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "\"/etc/alloy/custom-metrics.toml\""
+            }
+          ]
         }
       ],
       "blocks": [],
@@ -1260,7 +1435,13 @@
             "from": 740,
             "to": 791,
             "line": 17
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "\"/etc/alloy/custom-metrics.toml\""
+            }
+          ]
         }
       ],
       "blocks": [
@@ -1356,7 +1537,13 @@
             "from": 1098,
             "to": 1149,
             "line": 31
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "\"/etc/alloy/custom-metrics.toml\""
+            }
+          ]
         }
       ],
       "blocks": [
@@ -1468,7 +1655,13 @@
             "from": 1512,
             "to": 1575,
             "line": 46
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "prometheus.remote_write.oracledb_a.receiver"
+            }
+          ]
         },
         {
           "name": "scrape_interval",
@@ -1533,7 +1726,13 @@
             "from": 1730,
             "to": 1793,
             "line": 53
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "prometheus.remote_write.oracledb_b.receiver"
+            }
+          ]
         },
         {
           "name": "scrape_interval",
@@ -1598,7 +1797,13 @@
             "from": 1948,
             "to": 2011,
             "line": 60
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "prometheus.remote_write.oracledb_c.receiver"
+            }
+          ]
         },
         {
           "name": "scrape_interval",
@@ -1663,7 +1868,13 @@
             "from": 2166,
             "to": 2229,
             "line": 67
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "prometheus.remote_write.oracledb_d.receiver"
+            }
+          ]
         },
         {
           "name": "scrape_interval",
@@ -1712,7 +1923,14 @@
             "from": 2479,
             "to": 2545,
             "line": 84
-          }
+          },
+          "shape": "map",
+          "entries": [
+            {
+              "key": "test_name",
+              "text": "\"oracledb_multi_component_a\""
+            }
+          ]
         }
       ],
       "blocks": [
@@ -1811,7 +2029,14 @@
             "from": 2745,
             "to": 2811,
             "line": 101
-          }
+          },
+          "shape": "map",
+          "entries": [
+            {
+              "key": "test_name",
+              "text": "\"oracledb_multi_component_b\""
+            }
+          ]
         }
       ],
       "blocks": [
@@ -1910,7 +2135,14 @@
             "from": 3011,
             "to": 3077,
             "line": 118
-          }
+          },
+          "shape": "map",
+          "entries": [
+            {
+              "key": "test_name",
+              "text": "\"oracledb_multi_component_c\""
+            }
+          ]
         }
       ],
       "blocks": [
@@ -2009,7 +2241,14 @@
             "from": 3277,
             "to": 3343,
             "line": 135
-          }
+          },
+          "shape": "map",
+          "entries": [
+            {
+              "key": "test_name",
+              "text": "\"oracledb_multi_component_d\""
+            }
+          ]
         }
       ],
       "blocks": [
@@ -2165,7 +2404,13 @@
             "from": 117,
             "to": 175,
             "line": 10
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "prometheus.relabel.servicemonitors.receiver"
+            }
+          ]
         },
         {
           "name": "namespaces",
@@ -2175,7 +2420,13 @@
             "from": 178,
             "to": 217,
             "line": 11
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "sys.env(\"POD_NAMESPACE\")"
+            }
+          ]
         }
       ],
       "blocks": [
@@ -2305,7 +2556,14 @@
                 "from": 819,
                 "to": 882,
                 "line": 30
-              }
+              },
+              "shape": "map",
+              "entries": [
+                {
+                  "key": "alloy-integration-test",
+                  "text": "\"true\""
+                }
+              ]
             }
           ],
           "blocks": []
@@ -2339,7 +2597,13 @@
             "from": 931,
             "to": 984,
             "line": 37
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "prometheus.remote_write.mimir.receiver"
+            }
+          ]
         }
       ],
       "blocks": [
@@ -2412,7 +2676,13 @@
                 "from": 1143,
                 "to": 1171,
                 "line": 45
-              }
+              },
+              "shape": "list",
+              "entries": [
+                {
+                  "text": "\"__name__\""
+                }
+              ]
             },
             {
               "name": "regex",
@@ -2479,7 +2749,13 @@
             "from": 1329,
             "to": 1383,
             "line": 53
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "prometheus.relabel.podmonitors.receiver"
+            }
+          ]
         },
         {
           "name": "namespaces",
@@ -2489,7 +2765,13 @@
             "from": 1386,
             "to": 1425,
             "line": 54
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "sys.env(\"POD_NAMESPACE\")"
+            }
+          ]
         }
       ],
       "blocks": [
@@ -2552,7 +2834,14 @@
                 "from": 1575,
                 "to": 1638,
                 "line": 61
-              }
+              },
+              "shape": "map",
+              "entries": [
+                {
+                  "key": "alloy-integration-test",
+                  "text": "\"true\""
+                }
+              ]
             }
           ],
           "blocks": []
@@ -2586,7 +2875,13 @@
             "from": 1683,
             "to": 1736,
             "line": 68
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "prometheus.remote_write.mimir.receiver"
+            }
+          ]
         }
       ],
       "blocks": [
@@ -2659,7 +2954,13 @@
                 "from": 1891,
                 "to": 1919,
                 "line": 76
-              }
+              },
+              "shape": "list",
+              "entries": [
+                {
+                  "text": "\"__name__\""
+                }
+              ]
             },
             {
               "name": "regex",
@@ -2726,7 +3027,13 @@
             "from": 2068,
             "to": 2117,
             "line": 84
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "prometheus.relabel.probes.receiver"
+            }
+          ]
         },
         {
           "name": "namespaces",
@@ -2736,7 +3043,13 @@
             "from": 2120,
             "to": 2159,
             "line": 85
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "sys.env(\"POD_NAMESPACE\")"
+            }
+          ]
         }
       ],
       "blocks": [
@@ -2779,7 +3092,14 @@
                 "from": 2218,
                 "to": 2281,
                 "line": 90
-              }
+              },
+              "shape": "map",
+              "entries": [
+                {
+                  "key": "alloy-integration-test",
+                  "text": "\"true\""
+                }
+              ]
             }
           ],
           "blocks": []
@@ -2813,7 +3133,13 @@
             "from": 2321,
             "to": 2374,
             "line": 97
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "prometheus.remote_write.mimir.receiver"
+            }
+          ]
         }
       ],
       "blocks": [
@@ -2886,7 +3212,13 @@
                 "from": 2524,
                 "to": 2552,
                 "line": 105
-              }
+              },
+              "shape": "list",
+              "entries": [
+                {
+                  "text": "\"__name__\""
+                }
+              ]
             },
             {
               "name": "regex",
@@ -2953,7 +3285,13 @@
             "from": 2703,
             "to": 2759,
             "line": 113
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "prometheus.relabel.scrapeconfigs.receiver"
+            }
+          ]
         },
         {
           "name": "namespaces",
@@ -2963,7 +3301,13 @@
             "from": 2762,
             "to": 2801,
             "line": 114
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "sys.env(\"POD_NAMESPACE\")"
+            }
+          ]
         }
       ],
       "blocks": [
@@ -3006,7 +3350,14 @@
                 "from": 2860,
                 "to": 2923,
                 "line": 119
-              }
+              },
+              "shape": "map",
+              "entries": [
+                {
+                  "key": "alloy-integration-test",
+                  "text": "\"true\""
+                }
+              ]
             }
           ],
           "blocks": []
@@ -3040,7 +3391,13 @@
             "from": 2970,
             "to": 3023,
             "line": 126
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "prometheus.remote_write.mimir.receiver"
+            }
+          ]
         }
       ],
       "blocks": [
@@ -3113,7 +3470,13 @@
                 "from": 3180,
                 "to": 3208,
                 "line": 134
-              }
+              },
+              "shape": "list",
+              "entries": [
+                {
+                  "text": "\"__name__\""
+                }
+              ]
             },
             {
               "name": "regex",
@@ -3765,7 +4128,16 @@
                 "from": 1537,
                 "to": 1578,
                 "line": 72
-              }
+              },
+              "shape": "list",
+              "entries": [
+                {
+                  "text": "\"scope1\""
+                },
+                {
+                  "text": "\"scope2\""
+                }
+              ]
             },
             {
               "name": "token_url",
@@ -3785,7 +4157,18 @@
                 "from": 1635,
                 "to": 1709,
                 "line": 74
-              }
+              },
+              "shape": "map",
+              "entries": [
+                {
+                  "key": "host",
+                  "text": "\"example\""
+                },
+                {
+                  "key": "path",
+                  "text": "\"/oauth2/token\""
+                }
+              ]
             }
           ],
           "blocks": [
@@ -3847,7 +4230,8 @@
             "from": 2007,
             "to": 2022,
             "line": 92
-          }
+          },
+          "shape": "list"
         },
         {
           "name": "legacy_positions_file",
@@ -4017,7 +4401,13 @@
             "from": 323,
             "to": 365,
             "line": 16
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "loki.write.default.receiver"
+            }
+          ]
         }
       ],
       "blocks": [
@@ -4038,7 +4428,18 @@
                 "from": 383,
                 "to": 445,
                 "line": 19
-              }
+              },
+              "shape": "map",
+              "entries": [
+                {
+                  "key": "face",
+                  "text": "\"smiley\""
+                },
+                {
+                  "key": "hand",
+                  "text": "\"thumbs-up\""
+                }
+              ]
             },
             {
               "name": "source",
@@ -4116,7 +4517,13 @@
                 "from": 671,
                 "to": 700,
                 "line": 35
-              }
+              },
+              "shape": "list",
+              "entries": [
+                {
+                  "text": "\"__trail__\""
+                }
+              ]
             },
             {
               "name": "target_label",
@@ -4176,7 +4583,13 @@
             "from": 825,
             "to": 875,
             "line": 42
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "loki.process.uber_pipeline.receiver"
+            }
+          ]
         },
         {
           "name": "legacy_positions_file",
@@ -4251,7 +4664,13 @@
             "from": 1051,
             "to": 1116,
             "line": 55
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "loki.process.uber_pipeline.receiver"
+            }
+          ]
         },
         {
           "name": "labels",
@@ -4261,7 +4680,18 @@
             "from": 1118,
             "to": 1208,
             "line": 56
-          }
+          },
+          "shape": "map",
+          "entries": [
+            {
+              "key": "identity",
+              "text": "\"unidentified\""
+            },
+            {
+              "key": "object_type",
+              "text": "\"flying\""
+            }
+          ]
         },
         {
           "name": "relabel_rules",
@@ -4403,7 +4833,13 @@
             "from": 1585,
             "to": 1638,
             "line": 72
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "loki.process.uber_pipeline.receiver"
+            }
+          ]
         },
         {
           "name": "relabel_rules",
@@ -4445,7 +4881,8 @@
             "from": 1813,
             "to": 1833,
             "line": 81
-          }
+          },
+          "shape": "map"
         }
       ],
       "blocks": [

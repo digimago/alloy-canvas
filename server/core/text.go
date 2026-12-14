@@ -96,3 +96,41 @@ func (s *source) leadingComment(off int) string {
 	}
 	return ""
 }
+
+// hasComment reports whether a comment lies in the byte range [from, to).
+func (s *source) hasComment(from, to int) bool {
+	for _, c := range s.comments {
+		if c.from < to && c.to > from {
+			return true
+		}
+	}
+	return false
+}
+
+// entries splits a plain object or array literal into its items. Anything
+// else (a reference, a call, a literal holding comments, which rows would
+// lose) gives "", nil: the inspector then edits the whole expression.
+func entries(e ast.Expr, s *source) (string, []Entry) {
+	from, to := ast.StartPos(e).Offset(), ast.EndPos(e).Offset()+1
+	switch x := e.(type) {
+	case *ast.ObjectExpr:
+		if s.hasComment(from, to) {
+			return "", nil
+		}
+		var out []Entry
+		for _, f := range x.Fields {
+			out = append(out, Entry{Key: f.Name.Name, Text: s.text(f.Value)})
+		}
+		return "map", out
+	case *ast.ArrayExpr:
+		if s.hasComment(from, to) {
+			return "", nil
+		}
+		var out []Entry
+		for _, el := range x.Elements {
+			out = append(out, Entry{Text: s.text(el)})
+		}
+		return "list", out
+	}
+	return "", nil
+}

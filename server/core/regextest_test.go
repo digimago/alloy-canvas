@@ -69,3 +69,50 @@ func TestRegexError(t *testing.T) {
 		t.Fatalf("clip: %v %d", r.Clipped, len(r.Lines))
 	}
 }
+
+// A broken expression is explained in plain words, with the spot to look at.
+func TestRegexProblems(t *testing.T) {
+	cases := []struct {
+		pattern, what string
+		span          *Span
+	}{
+		{`^(?P<ip>\S+ (\d+`, "2 ( groups are never closed; the last one is marked.", &Span{From: 12, To: 13}},
+		{`^(a|b) (c`, "A ( group is never closed.", &Span{From: 7, To: 8}},
+		{`[(]x(y`, "A ( group is never closed.", &Span{From: 4, To: 5}},
+		{`\(a)b`, "This ) has no ( to close.", &Span{From: 3, To: 4}},
+		{`[a-z`, "A [ character class is never closed with ].", &Span{From: 0, To: 4}},
+		{`foo(?=bar)`, "This (? syntax is not supported.", &Span{From: 3, To: 6}},
+		{`*abc`, "A *, +, ? or {n} has nothing in front of it to repeat.", &Span{From: 0, To: 1}},
+		{`a\qb`, "This escape does not exist in Go's regular expressions.", &Span{From: 1, To: 3}},
+		{`é(?P<a-b>a)`, "This group name is not valid.", &Span{From: 1, To: 9}},
+	}
+	for _, c := range cases {
+		r := TestRegex(RegexTest{Pattern: c.pattern, Mode: RegexFirst})
+		if r.Problem == nil || r.Problem.What != c.what || r.Problem.Hint == "" {
+			t.Errorf("%s: problem %+v, want %q with a hint", c.pattern, r.Problem, c.what)
+			continue
+		}
+		if c.span != nil && (r.Problem.Span == nil || *r.Problem.Span != *c.span) {
+			t.Errorf("%s: span %+v, want %+v", c.pattern, r.Problem.Span, c.span)
+		}
+	}
+	// Relabel wraps the pattern in ^(?:…)$; the span still points into the pattern.
+	if r := TestRegex(RegexTest{Pattern: `[a`, Mode: RegexRelabel}); r.Problem == nil || r.Problem.Span != nil && r.Problem.Span.From != 0 {
+		t.Errorf("relabel: %+v", r.Problem)
+	}
+}
+
+func TestRegexWarnings(t *testing.T) {
+	for pattern, want := range map[string]string{
+		"`^foo$`":     "leave them out",
+		`"level=\w+"`: "leave them out",
+		`\\d+ items`:  "one backslash",
+		`^\d+ items`:  "",
+	} {
+		w := TestRegex(RegexTest{Pattern: pattern, Mode: RegexFirst}).Warnings
+		got := strings.Join(w, " ")
+		if want == "" && got != "" || want != "" && !strings.Contains(got, want) {
+			t.Errorf("%s: warnings %q, want %q", pattern, got, want)
+		}
+	}
+}

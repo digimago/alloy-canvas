@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { SampleEditor, sampleLines } from './Sample';
 import { decodeString, encodeString, MAX_LINES, testRegex, type LineResult, type RegexResult, type RegexTarget } from './regex';
+import { RegexProblemView } from './RegexProblem';
 
 const SHOWN_LINES = 500;
 const SHOWN_CHARS = 1000;
@@ -143,7 +144,13 @@ export function RegexTester({ target, label, sample, onSample, readOnly, onApply
           }
         }}
       />
-      {result?.error && <div className="rx-error mono">{result.error}</div>}
+      <p className="rx-note">Without quotes or backticks: the app adds them when it writes the expression.</p>
+      {result?.error && <RegexProblemView pattern={pattern} result={result} />}
+      {result?.warnings?.map((w) => (
+        <div key={w} className="rx-warning">
+          {w}
+        </div>
+      ))}
       {mode === 'relabel' && (
         <>
           <label className="rx-label" htmlFor="rx-repl">

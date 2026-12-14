@@ -212,7 +212,14 @@
             "from": 476,
             "to": 532,
             "line": 22
-          }
+          },
+          "shape": "map",
+          "entries": [
+            {
+              "key": "collector",
+              "text": "argument.collector.value"
+            }
+          ]
         }
       ],
       "blocks": [
@@ -414,7 +421,18 @@
                 "from": 465,
                 "to": 498,
                 "line": 18
-              }
+              },
+              "shape": "map",
+              "entries": [
+                {
+                  "key": "src_ip",
+                  "text": "\"\""
+                },
+                {
+                  "key": "user",
+                  "text": "\"\""
+                }
+              ]
             }
           ],
           "blocks": []
@@ -540,7 +558,18 @@
                 "from": 749,
                 "to": 789,
                 "line": 35
-              }
+              },
+              "shape": "map",
+              "entries": [
+                {
+                  "key": "trace_id",
+                  "text": "\"\""
+                },
+                {
+                  "key": "user",
+                  "text": "\"\""
+                }
+              ]
             }
           ],
           "blocks": []
@@ -562,7 +591,18 @@
                 "from": 828,
                 "to": 863,
                 "line": 39
-              }
+              },
+              "shape": "map",
+              "entries": [
+                {
+                  "key": "trace_id",
+                  "text": "\"\""
+                },
+                {
+                  "key": "user",
+                  "text": "\"\""
+                }
+              ]
             }
           ],
           "blocks": []
@@ -709,7 +749,18 @@
                 "from": 1178,
                 "to": 1211,
                 "line": 59
-              }
+              },
+              "shape": "map",
+              "entries": [
+                {
+                  "key": "src_ip",
+                  "text": "\"\""
+                },
+                {
+                  "key": "user",
+                  "text": "\"\""
+                }
+              ]
             }
           ],
           "blocks": []
@@ -836,7 +887,22 @@
                 "from": 327,
                 "to": 406,
                 "line": 13
-              }
+              },
+              "shape": "map",
+              "entries": [
+                {
+                  "key": "src_ip",
+                  "text": "\"src\""
+                },
+                {
+                  "key": "dst_ip",
+                  "text": "\"dst\""
+                },
+                {
+                  "key": "action",
+                  "text": "\"action\""
+                }
+              ]
             }
           ],
           "blocks": []
@@ -858,7 +924,22 @@
                 "from": 445,
                 "to": 493,
                 "line": 21
-              }
+              },
+              "shape": "map",
+              "entries": [
+                {
+                  "key": "src_ip",
+                  "text": "\"\""
+                },
+                {
+                  "key": "dst_ip",
+                  "text": "\"\""
+                },
+                {
+                  "key": "action",
+                  "text": "\"\""
+                }
+              ]
             }
           ],
           "blocks": []
@@ -995,7 +1076,13 @@
             "from": 365,
             "to": 408,
             "line": 15
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "parse_nginx.default.receiver"
+            }
+          ]
         }
       ],
       "blocks": [],
@@ -1036,7 +1123,13 @@
             "from": 440,
             "to": 484,
             "line": 19
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "loki.process.collect.receiver"
+            }
+          ]
         }
       ],
       "blocks": [],
@@ -1118,7 +1211,13 @@
             "from": 639,
             "to": 680,
             "line": 29
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "parse_app.default.receiver"
+            }
+          ]
         }
       ],
       "blocks": [],
@@ -1202,7 +1301,13 @@
             "from": 818,
             "to": 859,
             "line": 37
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "parse_app.default.receiver"
+            }
+          ]
         }
       ],
       "blocks": [],
@@ -1243,7 +1348,13 @@
             "from": 889,
             "to": 933,
             "line": 41
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "loki.process.collect.receiver"
+            }
+          ]
         }
       ],
       "blocks": [],
@@ -1325,7 +1436,13 @@
             "from": 1091,
             "to": 1137,
             "line": 51
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "parse_firewall.default.receiver"
+            }
+          ]
         }
       ],
       "blocks": [],
@@ -1366,7 +1483,13 @@
             "from": 1172,
             "to": 1216,
             "line": 55
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "loki.process.collect.receiver"
+            }
+          ]
         }
       ],
       "blocks": [],
@@ -1448,7 +1571,13 @@
             "from": 1346,
             "to": 1390,
             "line": 63
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "loki.process.collect.receiver"
+            }
+          ]
         }
       ],
       "blocks": [],
@@ -1490,7 +1619,13 @@
             "from": 1473,
             "to": 1511,
             "line": 70
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "output.default.receiver"
+            }
+          ]
         }
       ],
       "blocks": [],
@@ -1712,7 +1847,16 @@
             "from": 364,
             "to": 864,
             "line": 18
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "{\n\t\t\t\t__path__ = argument.log_dir.value + \"/prod/\" + argument.service.value + \".log\",\n\t\t\t\tdomain   = argument.domain.value,\n\t\t\t\tservice  = argument.service.value,\n\t\t\t\tenv      = \"prod\",\n\t\t\t\thost     = argument.host.value + \"-prod-01\",\n\t\t\t}"
+            },
+            {
+              "text": "{\n\t\t\t\t__path__ = argument.log_dir.value + \"/acc/\" + argument.service.value + \".log\",\n\t\t\t\tdomain   = argument.domain.value,\n\t\t\t\tservice  = argument.service.value,\n\t\t\t\tenv      = \"acc\",\n\t\t\t\thost     = argument.host.value + \"-acc-01\",\n\t\t\t}"
+            }
+          ]
         },
         {
           "name": "tail_from_end",
@@ -1735,7 +1879,13 @@
             "from": 1042,
             "to": 1088,
             "line": 42
-          }
+          },
+          "shape": "list",
+          "entries": [
+            {
+              "text": "loki.process.labels.receiver"
+            }
+          ]
         }
       ],
       "blocks": [
@@ -1814,7 +1964,14 @@
                 "from": 1272,
                 "to": 1292,
                 "line": 49
-              }
+              },
+              "shape": "map",
+              "entries": [
+                {
+                  "key": "host",
+                  "text": "\"\""
+                }
+              ]
             }
           ],
           "blocks": []
@@ -1836,7 +1993,13 @@
                 "from": 1322,
                 "to": 1343,
                 "line": 53
-              }
+              },
+              "shape": "list",
+              "entries": [
+                {
+                  "text": "\"filename\""
+                }
+              ]
             }
           ],
           "blocks": []
