@@ -197,6 +197,15 @@ type Fix struct {
 	Path  []BlockRef `json:"path,omitempty"`
 	Name  string     `json:"name,omitempty"`
 	Value string     `json:"value,omitempty"`
+	// Edit is the same repair as a text change in the file, for the code panel.
+	Edit *TextEdit `json:"edit,omitempty"`
+}
+
+// TextEdit replaces From..To (UTF-16 offsets, as Range) with Text.
+type TextEdit struct {
+	From int    `json:"from"`
+	To   int    `json:"to"`
+	Text string `json:"text"`
 }
 
 // Range is a span of a file's text in UTF-16 code units (what JavaScript

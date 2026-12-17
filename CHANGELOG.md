@@ -24,6 +24,9 @@ Notable changes to alloy-canvas. The format follows
 - Hints about function calls: text in quotes that is really a call (with **Make it a function
   call**), a wrong number of arguments (an error: Alloy only fails on it when the component runs),
   and a list-returning function put inside `[ ]` (with **Use it as the whole value**).
+- Hover help in the code panel: a function's arguments, what it does and its section in the Alloy
+  docs; an underlined problem's explanation, with its fix as a button that edits the code.
+- Links to the Alloy docs go to the function's own section (`…/stdlib/string/#stringsplit`).
 - `GET /api/stdlib`: Alloy's standard library (names, arguments, what they return, deprecated
   names), checked against Alloy by a test.
 

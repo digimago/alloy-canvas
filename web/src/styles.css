@@ -448,3 +448,16 @@ select.val-input { appearance: auto; }
 .deprecation-fix { padding: 2px 8px; border-radius: 5px; border: 1px solid color-mix(in srgb, var(--warn) 50%, transparent); background: var(--panel); color: var(--text); font-size: 12px; cursor: pointer; }
 .deprecation-fix:hover { background: var(--panel-2); }
 .deprecation-summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0; }
+
+/* Hover help in the code panel */
+.cm-tooltip.cm-tooltip-hover { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16); }
+.cm-help { max-width: 380px; padding: 4px; font: 12px/1.45 system-ui, sans-serif; }
+.cm-help > div { padding: 6px 8px; border-radius: 6px; }
+.cm-help > div + div { margin-top: 4px; }
+.cm-help-problem { border-left: 3px solid var(--warn); background: color-mix(in srgb, var(--warn) 11%, transparent); }
+.cm-help-problem.error { border-left-color: var(--error); background: color-mix(in srgb, var(--error) 9%, transparent); }
+.cm-help-sig { font-family: ui-monospace, Menlo, monospace; margin-bottom: 3px; }
+.cm-help-muted { color: var(--text-2); margin-top: 3px; }
+.cm-help-link { display: inline-block; margin-top: 4px; color: var(--accent); }
+.cm-help-fix { margin-top: 6px; padding: 3px 9px; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--warn) 50%, transparent); background: var(--panel); color: var(--text); font: inherit; cursor: pointer; }
+.cm-help-fix:hover { background: var(--panel-2); }

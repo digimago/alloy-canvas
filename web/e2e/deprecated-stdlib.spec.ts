@@ -18,7 +18,7 @@ test('explain and update deprecated function names', async ({ page }) => {
   await expect(note).toContainText('split → string.split');
   await expect(note).toContainText('to_lower → string.to_lower');
   await expect(note).toContainText('env → sys.env');
-  await expect(note.getByRole('link', { name: 'string.* functions' })).toHaveAttribute('href', /\/docs\/alloy\/v\d+\.\d+\/reference\/stdlib\/string\/$/);
+  await expect(note.getByRole('link', { name: 'string.split in the Alloy docs' })).toHaveAttribute('href', /\/docs\/alloy\/v\d+\.\d+\/reference\/stdlib\/string\/#stringsplit$/);
   await note.getByRole('button', { name: 'Update 3 old names' }).click();
   await expect.poll(disk).toContain('"__path__" = string.split(sys.env("LOG_DIRS"), ",")[0]');
   expect(disk()).toContain('"job" = string.to_lower(sys.env("JOB"))');
