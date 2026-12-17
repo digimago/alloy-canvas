@@ -343,7 +343,7 @@ func (a *analyzer) classify(sc *scopeState, n *Node, b *ast.BlockStmt, s *source
 		for _, e := range c.Exports {
 			n.Exports = append(n.Exports, e.Name)
 		}
-		a.checkRequired(c.Args, b.Body, n, s)
+		a.checkRequired(c.Args, b, n, s)
 		a.relabelRules(c.Args, b.Body, n, s)
 		return
 	}
@@ -371,7 +371,8 @@ func (a *analyzer) classify(sc *scopeState, n *Node, b *ast.BlockStmt, s *source
 	a.problem("warning", fmt.Sprintf("unknown component %q (not in the Alloy %s catalog, not declared in this directory)", name, catalog.AlloyVersion), s, s.rng(b.NamePos.Offset(), b.NamePos.Offset()+len(name)), n.ID)
 }
 
-func (a *analyzer) checkRequired(fields []catalog.Field, body ast.Body, n *Node, s *source) {
+func (a *analyzer) checkRequired(fields []catalog.Field, b *ast.BlockStmt, n *Node, s *source) {
+	body := b.Body
 	have := map[string]bool{}
 	for _, st := range body {
 		switch x := st.(type) {
@@ -388,7 +389,10 @@ func (a *analyzer) checkRequired(fields []catalog.Field, body ast.Body, n *Node,
 		p := Problem{Severity: "error", Message: fmt.Sprintf("missing required %s %q", map[string]string{"attr": "attribute", "block": "block"}[f.Kind], f.Name), File: s.path, Range: n.Range, Node: n.ID}
 		if f.Kind == "attr" && strings.HasPrefix(f.Type, "[]") && catalog.IsReceiverType(f.Type) {
 			// An empty list of receivers is valid (and what a new component starts with).
-			p.Fix = &Fix{Label: fmt.Sprintf("Add %s = []", f.Name), Name: f.Name, Value: "[]"}
+			// The same in the code panel: right after the block's {.
+			at := s.rng(b.LCurlyPos.Offset()+1, b.LCurlyPos.Offset()+1)
+			p.Fix = &Fix{Label: fmt.Sprintf("Add %s = []", f.Name), Name: f.Name, Value: "[]",
+				Edit: &TextEdit{From: at.From, To: at.To, Text: "\n\t" + f.Name + " = []\n"}}
 		}
 		a.problemsLater = append(a.problemsLater, p)
 	}
