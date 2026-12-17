@@ -7,6 +7,7 @@ import { Compartment, EditorState, RangeSetBuilder, StateEffect, StateField } fr
 import { Decoration, EditorView, drawSelection, highlightActiveLine, keymap, lineNumbers, type DecorationSet } from '@codemirror/view';
 import { defaultKeymap, indentWithTab } from '@codemirror/commands';
 import { alloyHighlight, alloyLanguage } from './alloyLang';
+import { codeHelp } from './codeHelp';
 import type { Model, ModelNode, Problem } from './api';
 
 const setSelected = StateEffect.define<{ from: number; to: number } | null>();
@@ -40,7 +41,7 @@ function problemMarks(problems: Problem[], length: number): DecorationSet {
     .sort((a, b) => a.from - b.from);
   return Decoration.set(
     marks.map((m) =>
-      Decoration.mark({ class: m.p.severity === 'error' ? 'cm-problem-error' : 'cm-problem-warning', attributes: { title: m.p.message } }).range(m.from, m.to),
+      Decoration.mark({ class: m.p.severity === 'error' ? 'cm-problem-error' : 'cm-problem-warning', problem: m.p }).range(m.from, m.to),
     ),
   );
 }
@@ -95,6 +96,11 @@ export function CodePanel({ open, model, selected, onSelect, onClose, onWrite, o
   nodesRef.current = model.nodes;
   const fileRef = useRef(file);
   fileRef.current = file;
+  const alloyRef = useRef(model.alloy);
+  alloyRef.current = model.alloy;
+  // The file's text as the server has it (problems and fixes are for this text).
+  const textRef = useRef('');
+  textRef.current = model.files.find((f) => f.path === file)?.text ?? '';
   const timer = useRef<number | undefined>(undefined);
   const cb = useRef({ onSelect, onWrite, onUndo, onRedo });
   cb.current = { onSelect, onWrite, onUndo, onRedo };
@@ -138,6 +144,22 @@ export function CodePanel({ open, model, selected, onSelect, onClose, onWrite, o
         alloyHighlight,
         selectedField,
         problemField,
+        codeHelp({
+          parent: host.current!.closest<HTMLElement>('.app') ?? document.body,
+          alloy: () => alloyRef.current,
+          problemsAt: (v, pos) => {
+            const out: { problem: Problem; from: number; to: number }[] = [];
+            v.state.field(problemField).between(pos, pos, (from, to, d) => {
+              if (from <= pos && pos <= to) out.push({ problem: d.spec.problem as Problem, from, to });
+            });
+            return out;
+          },
+          inSync: (v) => timer.current === undefined && v.state.doc.toString() === textRef.current,
+          save: () => {
+            timer.current = window.setTimeout(() => void flush.current(), 0);
+            void flush.current();
+          },
+        }),
         editable.current.of(EditorState.readOnly.of(readOnly)),
         EditorState.tabSize.of(4),
         keymap.of([

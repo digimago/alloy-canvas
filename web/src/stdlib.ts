@@ -4,6 +4,23 @@ import { fetchStdlib, type StdlibFunc } from './api';
 
 const byName = new Map<string, StdlibFunc>();
 
+/** A function of the standard library by name (old names included), once loaded. */
+export const stdlibFunc = (name: string) => byName.get(name);
+
+/**
+ * The function's section in the Alloy documentation, for the catalog's Alloy version:
+ * string.split → …/reference/stdlib/string/#stringsplit. An old name links to its new one.
+ */
+export function stdlibDocsUrl(name: string, alloy: string): string {
+  const fn = byName.get(name)?.deprecated ?? name;
+  const m = /^v?(\d+)\.(\d+)/.exec(alloy);
+  const base = `https://grafana.com/docs/alloy/${m ? `v${m[1]}.${m[2]}` : 'latest'}/reference/stdlib`;
+  const dot = fn.indexOf('.');
+  if (dot < 0) return `${base}/${fn}/`; // coalesce, json_path: a page each
+  const anchor = fn === 'convert.nonsensitive' ? 'nonsensitive' : fn.replace('.', '').toLowerCase();
+  return `${base}/${fn.slice(0, dot)}/#${anchor}`;
+}
+
 export async function loadStdlib(): Promise<void> {
   for (const f of await fetchStdlib()) byName.set(f.name, f);
 }

@@ -3,6 +3,9 @@ package core
 import (
 	"strings"
 	"testing"
+
+	"github.com/grafana/alloy/syntax/ast"
+	"github.com/grafana/alloy/syntax/parser"
 )
 
 func hintsOf(t *testing.T, src string) []Problem {
@@ -83,4 +86,71 @@ func TestHints(t *testing.T) {
 			t.Errorf("%s\n got  %q\n want %q", c.attrs, strings.Join(got, " | "), c.want)
 		}
 	}
+}
+
+// A fix's text edit (code panel) gives the same file as its op (inspector).
+func TestFixEditsMatchOps(t *testing.T) {
+	srcs := []string{
+		depSrc,
+		"loki.source.kafka \"k\" {\n\tbrokers    = [\"string.split(sys.env(\\\"BROKERS\\\"))\"]\n\ttopics     = [\"t\", \"sys.env(\\\"T\\\")\"]\n\tforward_to = []\n}\n",
+		"loki.process \"p\" {\n\tforward_to = []\n\n\tstage.static_labels {\n\t\tvalues = [string.split(\"a,b\", \",\")]\n\t}\n}\n",
+	}
+	n := 0
+	for _, src := range srcs {
+		m := Analyze(map[string][]byte{"a.alloy": []byte(src)}, []string{"a.alloy"}, "a.alloy")
+		for _, p := range m.Problems {
+			if p.Fix == nil {
+				continue
+			}
+			n++
+			e := p.Fix.Edit
+			if e == nil {
+				t.Errorf("%s: fix without a text edit", p.Message)
+				continue
+			}
+			// ASCII sources: UTF-16 offsets are byte offsets.
+			byEdit, err := Format("a.alloy", []byte(src[:e.From]+e.Text+src[e.To:]))
+			if err != nil {
+				t.Errorf("%s: the edit gives invalid Alloy: %v", p.Message, err)
+				continue
+			}
+			var op Op
+			if p.Fix.Old != "" {
+				// The inspector renames a whole attribute at once: compare one rename by
+				// checking that the edit's result is what renaming that one call gives.
+				calls := deprecatedCalls(mustParse(t, src))
+				for _, c := range calls {
+					if s := newSource("a.alloy", []byte(src)).rng(c.From, c.To); s.From == e.From {
+						out, _ := renameCalls([]byte(src), []stdlibCall{c}, 0, len(src))
+						want, _ := Format("a.alloy", out)
+						if string(byEdit) != string(want) {
+							t.Errorf("%s: edit gives\n%s\nwant\n%s", p.Message, byEdit, want)
+						}
+					}
+				}
+				continue
+			}
+			op = Op{Op: "setAttr", Node: p.Node, Path: p.Fix.Path, Name: p.Fix.Name, Value: p.Fix.Value}
+			byOp, err := Apply(map[string][]byte{"a.alloy": []byte(src)}, []Op{op})
+			if err != nil {
+				t.Errorf("%s: %v", p.Message, err)
+				continue
+			}
+			if string(byEdit) != string(byOp["a.alloy"]) {
+				t.Errorf("%s: edit gives\n%s\nop gives\n%s", p.Message, byEdit, byOp["a.alloy"])
+			}
+		}
+	}
+	if n < 8 {
+		t.Errorf("only %d fixes checked", n)
+	}
+}
+
+func mustParse(t *testing.T, src string) *ast.File {
+	t.Helper()
+	f, err := parser.ParseFile("a.alloy", []byte(src))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return f
 }

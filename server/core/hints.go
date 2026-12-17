@@ -39,8 +39,11 @@ func (a *analyzer) attrHints(node string, path []BlockRef, at *ast.AttributeStmt
 	v := at.Value
 	from, to := ast.StartPos(v).Offset(), ast.EndPos(v).Offset()+1
 	whole := string(s.src[from:to])
-	fix := func(label, value string) *Fix {
-		return &Fix{Label: label, Path: path, Name: at.Name.Name, Value: value}
+	// A fix replaces the text of n with text: as a new attribute value, and
+	// as the same change in the file.
+	fix := func(label, value string, n ast.Node, text string) *Fix {
+		r := s.rng(ast.StartPos(n).Offset(), ast.EndPos(n).Offset()+1)
+		return &Fix{Label: label, Path: path, Name: at.Name.Name, Value: value, Edit: &TextEdit{From: r.From, To: r.To, Text: text}}
 	}
 	add := func(sev, code, msg string, n ast.Node, f *Fix) {
 		a.problemsLater = append(a.problemsLater, Problem{
@@ -65,11 +68,12 @@ func (a *analyzer) attrHints(node string, path []BlockRef, at *ast.AttributeStmt
 			lf, lt := ast.StartPos(x).Offset()-from, ast.EndPos(x).Offset()+1-from
 			value := whole[:lf] + code + whole[lt:]
 			msg := fmt.Sprintf("This is text in quotes, not a function call: Alloy uses it literally, as the text “%s”. Remove the quotes to call %s.", code, f.Name)
+			var target ast.Node = x
 			if only == ast.Expr(x) && f.List {
-				value = code
+				value, target = code, v
 				msg += fmt.Sprintf(" %s returns a list itself, so it becomes the whole value, without [ ].", f.Name)
 			}
-			add("warning", ProblemQuotedCall, msg, x, fix("Make it a function call", value))
+			add("warning", ProblemQuotedCall, msg, x, fix("Make it a function call", value, target, code))
 		case *ast.CallExpr:
 			name, ok := calleeName(x.Value)
 			f, known := stdlibByName[name]
@@ -82,7 +86,7 @@ func (a *analyzer) attrHints(node string, path []BlockRef, at *ast.AttributeStmt
 			if only == ast.Expr(x) && f.List {
 				add("warning", ProblemListInList,
 					fmt.Sprintf("%s returns a list itself: here it is put inside another list. Use it as the whole value, without [ ].", f.Name),
-					v, fix("Use it as the whole value", s.text(x)))
+					v, fix("Use it as the whole value", s.text(x), v, s.text(x)))
 			}
 		}
 	}), v)

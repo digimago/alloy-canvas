@@ -227,7 +227,7 @@ func (a *analyzer) deprecations(f *ast.File, s *source) {
 		}
 		a.problemsLater = append(a.problemsLater, Problem{
 			Severity: "warning", Message: deprecationMessage(c), File: s.path, Range: r, Node: node,
-			Code: ProblemDeprecatedStdlib, Fix: &Fix{Old: c.Old, New: c.New},
+			Code: ProblemDeprecatedStdlib, Fix: &Fix{Old: c.Old, New: c.New, Edit: &TextEdit{From: r.From, To: r.To, Text: c.New}},
 		})
 	}
 }

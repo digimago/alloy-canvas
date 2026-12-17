@@ -154,6 +154,10 @@ Checking and deploying:
   warning and a **Make it a function call** button; a call with too few or too many arguments is an
   error (`alloy validate` lets it pass, but the component fails when it runs); a function that
   returns a list, put inside `[ ]`, gets **Use it as the whole value**.
+- **Hover help in the code panel:** hover a function call to see its arguments, what it does and
+  a link to its section in the Alloy docs; hover an underlined spot to see what is wrong, with the
+  fix as a button (**Use string.split**, **Make it a function call**, …) that edits the code in
+  place, one undo step.
 - Warnings are orange and errors red, on the node, under the field, in the code and in the header.
 - **Deploy** shows the changes against the last commit side by side, runs the check, and commits
   and pushes the changed `.alloy` files to the deploy branch. It refuses
