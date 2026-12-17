@@ -349,9 +349,21 @@ func opAddBlock(files map[string][]byte, op Op) (string, []byte, error) {
 	} else if taken[name+"."+label] {
 		return "", nil, editErr("%s %q already exists here", name, label)
 	}
-	// Required attributes have no valid placeholder value: the body starts
-	// empty and the problems list points them out.
+	// Required attributes have no valid placeholder value, and the problems
+	// list points them out; except a list of receivers (forward_to), which
+	// starts as [], valid until there is somewhere to send to.
 	text := fmt.Sprintf("\n%s %q {}\n", name, label)
+	if c := catalog.Get(name); c != nil {
+		var lists []string
+		for _, f := range c.Args {
+			if f.Kind == "attr" && !f.Optional && strings.HasPrefix(f.Type, "[]") && catalog.IsReceiverType(f.Type) {
+				lists = append(lists, "\t"+f.Name+" = []\n")
+			}
+		}
+		if len(lists) > 0 {
+			text = fmt.Sprintf("\n%s %q {\n%s}\n", name, label, strings.Join(lists, ""))
+		}
+	}
 	at := t.closing
 	if t.declare != nil {
 		at = t.s.lineStartOf(t.closing) // before the line with the declare's '}'

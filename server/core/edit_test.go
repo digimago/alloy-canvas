@@ -86,7 +86,7 @@ func keepsComments(t *testing.T, got string) {
 
 func TestAddBlock(t *testing.T) {
 	got := run(t, base, Op{Op: "addBlock", File: "a.alloy", Component: "loki.relabel"})
-	mustContain(t, got, "loki.write \"default\"", "loki.relabel \"default\" { }")
+	mustContain(t, got, "loki.write \"default\"", "loki.relabel \"default\" {\n\tforward_to = []\n}")
 	keepsComments(t, got)
 	// A second one gets a free label.
 	got = run(t, got, Op{Op: "addBlock", File: "a.alloy", Component: "loki.relabel"})
@@ -106,7 +106,7 @@ func TestAddBlockInDeclare(t *testing.T) {
 		t.Fatal(err)
 	}
 	got := string(changed["mod/m.alloy"])
-	mustContain(t, got, "// last", "loki.process \"p\"", "\tloki.relabel \"r\" { }\n}")
+	mustContain(t, got, "// last", "loki.process \"p\"", "\tloki.relabel \"r\" {\n\t\tforward_to = []\n\t}\n}")
 }
 
 func TestRemoveBlock(t *testing.T) {

@@ -99,12 +99,14 @@ writeFileSync(
     '}',
     '',
     'loki.process "p" {',
-    '\tforward_to = []',
+    '\tforward_to = [loki.echo.out.receiver]',
     '',
     '\tstage.static_labels {',
     '\t\tvalues = {env = trim_space(env("ENV"))}',
     '\t}',
     '}',
+    '',
+    'loki.echo "out" { }',
     '',
   ].join('\n'),
 );
@@ -119,6 +121,9 @@ const hintsSrc = [
   '',
 ].join('\n');
 for (const f of ['hints.alloy', 'hints-code.alloy']) writeFileSync(join(dir, f), hintsSrc);
+
+// For the relabel rule editor: an empty rule (Alloy refuses it when it starts).
+writeFileSync(join(dir, 'rules.alloy'), 'loki.relabel "r" {\n\tforward_to = []\n\n\trule { }\n}\n');
 
 // Canvas positions are kept outside the project, in e2e/.layouts/.work.
 const layouts = join(import.meta.dirname, '.layouts', '.work');

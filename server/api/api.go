@@ -52,6 +52,10 @@ func Handler(ws *core.Workspace, ui fs.FS, hosts ...string) http.Handler {
 	// Revalidated by ETag: a new build may ship a corrected catalog for the same Alloy version.
 	catalogTag := `"` + core.Hash(catalog.Raw()) + `"`
 	// Alloy's standard library: names, arguments, deprecated names.
+	// Relabel rule actions: what each does, which fields it uses.
+	mux.HandleFunc("GET /api/relabel", func(w http.ResponseWriter, r *http.Request) {
+		writeJSON(w, core.RelabelActions)
+	})
 	mux.HandleFunc("GET /api/stdlib", func(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, core.Stdlib)
 	})

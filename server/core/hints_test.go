@@ -94,6 +94,8 @@ func TestFixEditsMatchOps(t *testing.T) {
 		depSrc,
 		"loki.source.kafka \"k\" {\n\tbrokers    = [\"string.split(sys.env(\\\"BROKERS\\\"))\"]\n\ttopics     = [\"t\", \"sys.env(\\\"T\\\")\"]\n\tforward_to = []\n}\n",
 		"loki.process \"p\" {\n\tforward_to = []\n\n\tstage.static_labels {\n\t\tvalues = [string.split(\"a,b\", \",\")]\n\t}\n}\n",
+		// A missing forward_to: empty block, and a block with something in it.
+		"loki.relabel \"r\" { }\n\nloki.process \"p\" {\n\tstage.static_labels {\n\t\tvalues = {a = \"b\"}\n\t}\n}\n",
 	}
 	n := 0
 	for _, src := range srcs {
@@ -141,7 +143,7 @@ func TestFixEditsMatchOps(t *testing.T) {
 			}
 		}
 	}
-	if n < 8 {
+	if n < 10 {
 		t.Errorf("only %d fixes checked", n)
 	}
 }

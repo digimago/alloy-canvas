@@ -5,7 +5,8 @@ import { useState } from 'react';
 import type { Attr, Block, BlockRef, Catalog, CatalogField, Model, ModelNode, Op, Problem } from './api';
 import type { Editor } from './store';
 import { docsUrl } from './types';
-import { regexTarget, type RegexTarget } from './regex';
+import { decodeString, regexTarget, type RegexTarget } from './regex';
+import { isRelabelRule, relabelAction, relabelActions } from './relabel';
 import { ValueInput } from './ValueInput';
 import { RegexFieldCheck } from './RegexProblem';
 import { DeprecationSummary, FieldDeprecations, FieldHints, isDeprecation, isFieldHint } from './Deprecations';
@@ -153,13 +154,19 @@ function AttrRow({ attr, field, prefix, path, block, siblings, ctx }: {
 }
 
 /** Fields not in the file: required ones (red) always, optional ones (muted) with "Show defaults". */
-function UnsetRows({ fields, setNames, path, ctx }: { fields?: CatalogField[]; setNames: Set<string>; path: BlockRef[]; ctx: Ctx }) {
+/**
+ * Fields that are not in the file: required ones always, optional ones with "Show defaults".
+ * offer: optional attributes shown always, as rows to fill in (a relabel rule's fields, the
+ * fields of a block that has no required ones), in this order.
+ */
+function UnsetRows({ fields, setNames, path, ctx, offer }: { fields?: CatalogField[]; setNames: Set<string>; path: BlockRef[]; ctx: Ctx; offer?: string[] }) {
   const [editing, setEditing] = useState<string | null>(null);
   if (!fields) return null;
   const unset = (f: CatalogField) => (f.kind === 'attr' || f.kind === 'block') && !setNames.has(f.name);
   const missing = fields.filter((f) => unset(f) && !f.optional);
-  const defaults = ctx.showDefaults ? fields.filter((f) => unset(f) && f.optional) : [];
-  const row = (f: CatalogField, required: boolean) => {
+  const offered = (offer ?? []).map((n) => fields.find((f) => f.name === n && f.kind === 'attr')).filter((f): f is CatalogField => !!f && unset(f) && !!f.optional);
+  const defaults = ctx.showDefaults ? fields.filter((f) => unset(f) && f.optional && !offered.includes(f)) : [];
+  const row = (f: CatalogField, required: boolean, offer = false) => {
     if (f.kind === 'block') {
       return (
         <div key={f.name} className={`attr ${required ? 'attr-missing' : 'attr-default'}`} title={required ? 'Required block' : 'Optional block, not in the file'}>
@@ -177,7 +184,7 @@ function UnsetRows({ fields, setNames, path, ctx }: { fields?: CatalogField[]; s
     }
     const isEditing = editing === f.name;
     return (
-      <div key={f.name} className={`attr ${required ? 'attr-missing' : 'attr-default'} ${isEditing ? 'editing' : ''}`} title={`${required ? 'Required, not set' : 'Not in the file: Alloy uses the default'}. Type: ${f.type}`}>
+      <div key={f.name} className={`attr ${required ? 'attr-missing' : offer ? 'attr-offer' : 'attr-default'} ${isEditing ? 'editing' : ''}`} title={`${required ? 'Required, not set' : offer ? 'Not set yet: click to set it' : 'Not in the file: Alloy uses the default'}. Type: ${f.type}`}>
         <span className="attr-name mono">{f.name}</span>
         {isEditing && rowsShape(f.type) ? (
           <span className="attr-edit">
@@ -208,16 +215,17 @@ function UnsetRows({ fields, setNames, path, ctx }: { fields?: CatalogField[]; s
           </span>
         ) : (
           <button className="attr-value mono as-text" disabled={!ctx.editable} onClick={() => setEditing(f.name)} title={ctx.editable ? 'Click to set a value' : undefined}>
-            {required ? 'required, not set' : (f.default ?? '—')}
+            {required ? 'required, not set' : offer ? (f.default ? `${f.default} (default)` : 'not set') : (f.default ?? '—')}
           </button>
         )}
-        {!required && !isEditing && <span className="tag-default">default</span>}
+        {!required && !offer && !isEditing && <span className="tag-default">default</span>}
       </div>
     );
   };
   return (
     <>
       {missing.map((f) => row(f, true))}
+      {offered.map((f) => row(f, false, true))}
       {defaults.map((f) => row(f, false))}
     </>
   );
@@ -258,13 +266,25 @@ function BlockView({ block, pos, count, prefix, path, names, catalogTop, ctx }: 
   const attrPrefix = `${prefix}${block.name}[${block.index}].`;
   const fields = fieldsFor(catalogTop, myNames);
   const setNames = new Set([...block.attrs.map((a) => a.name), ...block.blocks.map((b) => b.name)]);
+  const parentFields = fieldsFor(catalogTop, names);
+  const rule = isRelabelRule(parentFields && fieldNamed(parentFields, block.name)?.type) ? ruleInfo(block) : null;
+  const ruleProblems = rule
+    ? ctx.model.problems.filter((p) => p.code === 'relabel-rule' && p.node === ctx.node.id && p.file === ctx.node.file && p.range.from >= block.range.from && p.range.to <= block.range.to)
+    : [];
+  // A block with nothing required: offer its fields to fill in, without "Show defaults".
+  const offerAll = !rule && fields && fields.every((f) => f.kind !== 'attr' || f.optional) ? fields.filter((f) => f.kind === 'attr').map((f) => f.name) : undefined;
   return (
-    <div className="block">
+    <div className={`block${rule ? ' rule' : ''}`}>
       <div className="block-head">
         <button className="block-toggle" onClick={() => setOpen(!open)}>
           <span className="caret">{open ? '▾' : '▸'}</span>
           <span className="mono">{block.name}</span>
           {block.label && <span className="mono muted"> "{block.label}"</span>}
+          {rule && (
+            <span className={`rule-summary mono${ruleProblems.length ? ' bad' : ''}`} title={ruleProblems.map((p) => p.message).join('\n') || undefined}>
+              {rule.summary}
+            </span>
+          )}
         </button>
         {ctx.editable && (
           <span className="block-actions">
@@ -283,17 +303,111 @@ function BlockView({ block, pos, count, prefix, path, names, catalogTop, ctx }: 
       {open && (
         <div className="block-body">
           {block.comment && <div className="comment mono">{block.comment}</div>}
-          {block.attrs.map((a) => (
-            <AttrRow key={a.name} attr={a} field={fields?.find((f) => f.name === a.name)} prefix={attrPrefix} path={myPath} block={block.name} siblings={block.attrs} ctx={ctx} />
-          ))}
+          {rule?.action ? (
+            <RuleBody block={block} rule={rule} fields={fields} problems={ruleProblems} prefix={attrPrefix} path={myPath} setNames={setNames} ctx={ctx} />
+          ) : (
+            <>
+              {ruleProblems.map((p, i) => (
+                <div key={i} className="field-hint error" role="note">{p.message}</div>
+              ))}
+              {block.attrs.map((a) => (
+                <AttrRow key={a.name} attr={a} field={fields?.find((f) => f.name === a.name)} prefix={attrPrefix} path={myPath} block={block.name} siblings={block.attrs} ctx={ctx} />
+              ))}
+            </>
+          )}
           {block.blocks.map((b, i) => (
             <BlockView key={`${b.name}[${b.index}]`} block={b} pos={i} count={block.blocks.length} prefix={attrPrefix} path={myPath} names={myNames} catalogTop={catalogTop} ctx={ctx} />
           ))}
-          <UnsetRows fields={fields} setNames={setNames} path={myPath} ctx={ctx} />
+          {!rule?.action && <UnsetRows fields={fields} setNames={setNames} path={myPath} ctx={ctx} offer={offerAll} />}
           <AddBlockMenu fields={fields} setNames={setNames} path={myPath} ctx={ctx} />
         </div>
       )}
     </div>
+  );
+}
+
+/** A relabel rule's action (null when Alloy computes it), and a one-line summary for its title. */
+function ruleInfo(block: Block): { action: string | null; summary: string } {
+  const text = (name: string) => block.attrs.find((a) => a.name === name)?.text;
+  const actionAttr = text('action');
+  const action = actionAttr === undefined ? 'replace' : decodeString(actionAttr);
+  const v = (name: string) => text(name) ?? '…';
+  const src = text('source_labels') ?? '[]';
+  const summaries: Record<string, () => string> = {
+    replace: () => `${v('target_label')} ← ${text('replacement') ?? '"$1"'}${text('source_labels') ? ` from ${src}` : ''}`,
+    keep: () => `keep if ${src} =~ ${text('regex') ?? '"(.*)"'}`,
+    drop: () => `drop if ${src} =~ ${text('regex') ?? '"(.*)"'}`,
+    hashmod: () => `${v('target_label')} = hash(${src}) % ${v('modulus')}`,
+    labelmap: () => `map labels ${text('regex') ?? '"(.*)"'} → ${text('replacement') ?? '"$1"'}`,
+    labeldrop: () => `drop labels ${text('regex') ?? '"(.*)"'}`,
+    labelkeep: () => `keep labels ${text('regex') ?? '"(.*)"'}`,
+    lowercase: () => `${v('target_label')} = lowercase(${src})`,
+    uppercase: () => `${v('target_label')} = uppercase(${src})`,
+    keepequal: () => `keep if ${src} = ${v('target_label')}`,
+    dropequal: () => `drop if ${src} = ${v('target_label')}`,
+  };
+  const summary = block.attrs.length === 0 ? 'empty' : action === null ? `action = ${actionAttr}` : (summaries[action]?.() ?? action);
+  return { action, summary };
+}
+
+/**
+ * A relabel rule: the action as a choice with what it does, then the fields that action uses
+ * (set or to fill in); fields it does not use are only shown when set, marked so.
+ */
+function RuleBody({ block, rule, fields, problems, prefix, path, setNames, ctx }: {
+  block: Block; rule: { action: string | null }; fields?: CatalogField[]; problems: Problem[]; prefix: string; path: BlockRef[]; setNames: Set<string>; ctx: Ctx;
+}) {
+  const action = rule.action ?? 'replace';
+  const ra = relabelAction(action);
+  const actionSet = block.attrs.some((a) => a.name === 'action');
+  const uses = ra?.uses ?? [];
+  const attr = (name: string) => block.attrs.find((a) => a.name === name);
+  const field = (name: string) => fields?.find((f) => f.name === name);
+  const unused = block.attrs.filter((a) => a.name !== 'action' && !uses.includes(a.name));
+  return (
+    <>
+      {problems.map((p, i) => (
+        <div key={i} className="field-hint error" role="note">{p.message}</div>
+      ))}
+      <div className="attr rule-action">
+        <span className="attr-name mono">action</span>
+        <span className="attr-edit">
+          <select
+            className="val-input mono"
+            aria-label="Action"
+            value={ra ? action : ''}
+            disabled={!ctx.editable}
+            onChange={(e) => ctx.apply({ op: 'setAttr', path, name: 'action', value: JSON.stringify(e.target.value) })}
+          >
+            {!ra && <option value="">{action}</option>}
+            {relabelActions().map((a) => (
+              <option key={a.name} value={a.name}>
+                {a.name}
+                {a.name === 'replace' && !actionSet ? ' (default)' : ''}
+              </option>
+            ))}
+          </select>
+        </span>
+      </div>
+      {ra && <div className="rule-doc">{ra.doc}</div>}
+      {uses.map((name) => {
+        const a = attr(name);
+        return a ? (
+          <AttrRow key={name} attr={a} field={field(name)} prefix={prefix} path={path} block={block.name} siblings={block.attrs} ctx={ctx} />
+        ) : (
+          <UnsetRows key={name} fields={field(name) ? [field(name)!] : undefined} setNames={setNames} path={path} ctx={ctx} offer={[name]} />
+        );
+      })}
+      {unused.map((a) => (
+        <div key={a.name}>
+          <AttrRow attr={a} field={field(a.name)} prefix={prefix} path={path} block={block.name} siblings={block.attrs} ctx={ctx} />
+          {/* Alloy refuses some unused fields: then the error above says it already. */}
+          {!problems.some((p) => p.message.includes(a.name)) && (
+            <div className="field-hint" role="note">{action} does not use {a.name}: remove it, or choose another action.</div>
+          )}
+        </div>
+      ))}
+    </>
   );
 }
 
@@ -426,10 +540,17 @@ export function Inspector({ node, model, catalog, editable, editor, onSelect, on
       )}
       {node.comment && <div className="comment mono">{node.comment}</div>}
       {problems
-        .filter((p) => !isDeprecation(p) && !isFieldHint(p))
+        .filter((p) => !isDeprecation(p) && !isFieldHint(p) && p.code !== 'relabel-rule')
         .map((p, i) => (
           <div key={i} className={`insp-problem ${p.severity}`}>
             {p.message}
+            {editable && p.fix?.label && p.fix.name && p.fix.value !== undefined && (
+              <div className="deprecation-actions">
+                <button className="deprecation-fix" onClick={() => ctx.apply({ op: 'setAttr', path: p.fix!.path ?? [], name: p.fix!.name, value: p.fix!.value })}>
+                  {p.fix.label}
+                </button>
+              </div>
+            )}
           </div>
         ))}
       <DeprecationSummary

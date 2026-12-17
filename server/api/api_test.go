@@ -32,6 +32,7 @@ func TestAPI(t *testing.T) {
 		{"/api/open?path=alloy-examples/README.md", 400},
 		{"/api/catalog", 200},
 		{"/api/stdlib", 200},
+		{"/api/relabel", 200},
 		{"/assets/a.js", 200},
 		{"/some/client/route", 200},
 	}

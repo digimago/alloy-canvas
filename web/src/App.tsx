@@ -29,6 +29,7 @@ import { Palette, DRAG_TYPE, dragging } from './Palette';
 import { insertOps, insertPlan } from './insert';
 import { DeprecationSummary, isDeprecation } from './Deprecations';
 import { loadStdlib } from './stdlib';
+import { loadRelabel } from './relabel';
 import { useEditor, type Editor } from './store';
 import { connectionProblem, connInfo } from './types';
 
@@ -761,7 +762,7 @@ export function App() {
           setChoose(currentProject ? 'missing' : 'pick');
           throw null; // nothing to load until a project is chosen
         }
-        return Promise.all([fetchProject(), fetchCatalog(), loadStdlib().catch(() => undefined)]);
+        return Promise.all([fetchProject(), fetchCatalog(), loadStdlib().catch(() => undefined), loadRelabel().catch(() => undefined)]);
       })
       .then(([p, c]) => {
         setProject(p);

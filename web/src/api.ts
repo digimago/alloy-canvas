@@ -71,7 +71,7 @@ export interface Problem {
   range: Range;
   node?: string;
   /** A kind of problem the app can help with; fix is that help. */
-  code?: 'deprecated-stdlib' | 'quoted-call' | 'arg-count' | 'list-in-list';
+  code?: 'deprecated-stdlib' | 'quoted-call' | 'arg-count' | 'list-in-list' | 'relabel-rule' | 'no-output';
   /** A rename (old → new), or a new value for one attribute (label, path, name, value). */
   fix?: { old?: string; new?: string; label?: string; path?: BlockRef[]; name?: string; value?: string; edit?: { from: number; to: number; text: string } };
 }
@@ -153,7 +153,7 @@ export const currentProject = new URLSearchParams(window.location.hash.slice(1))
 
 /** Adds the project to a project API URL. */
 export function inProject(url: string): string {
-  if (!currentProject || url.startsWith('/api/catalog') || url.startsWith('/api/stdlib') || url.startsWith('/api/projects')) return url;
+  if (!currentProject || url.startsWith('/api/catalog') || url.startsWith('/api/stdlib') || url.startsWith('/api/relabel') || url.startsWith('/api/projects')) return url;
   return url + (url.includes('?') ? '&' : '?') + 'project=' + encodeURIComponent(currentProject);
 }
 
@@ -262,6 +262,10 @@ export const fetchModel = (path: string) => get<Model>(`/api/open?path=${encodeU
 export const fetchExpanded = (path: string) => get<Model>(`/api/expand?path=${encodeURIComponent(path)}`, { cache: 'no-cache' });
 export const fetchCatalog = async (): Promise<Catalog> =>
   new Map((await get<CatalogComponent[]>('/api/catalog', { cache: 'no-cache' })).map((c) => [c.name, c]));
+
+/** An action of a relabel rule (server/core/relabel.go). */
+export interface RelabelAction { name: string; doc: string; uses: string[]; needs?: string[] }
+export const fetchRelabel = () => get<RelabelAction[]>('/api/relabel');
 
 /** A function of Alloy's standard library (server/core/stdlib.go). */
 export interface StdlibFunc { name: string; params: string[]; list?: boolean; doc: string; example: string; deprecated?: string; experimental?: boolean }
