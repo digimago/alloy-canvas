@@ -6,6 +6,8 @@ Notable changes to alloy-canvas. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-17
+
 ### Added
 
 - Maps and lists in the inspector are edited as rows, one key and value (or one item) per row,
@@ -102,5 +104,6 @@ The first version.
   and `deploy.remote` / `deploy.branch` must be a remote name and a valid branch.
 - Symlinked `.alloy` files that point outside the project are ignored.
 
-[Unreleased]: https://github.com/digimago/alloy-canvas/compare/v0.1.0...main
+[Unreleased]: https://github.com/digimago/alloy-canvas/compare/v0.2.0...main
+[0.2.0]: https://github.com/digimago/alloy-canvas/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/digimago/alloy-canvas/commits/v0.1.0
