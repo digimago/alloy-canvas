@@ -141,6 +141,13 @@ Checking and deploying:
   would change it), `alloy validate` on each root config, and – if configured – a check run that
   starts a second Alloy on the working copy, which also loads imported modules (`alloy validate`
   does not look inside them). Errors in a module point at the file and line that caused them.
+- **Deprecated functions:** Alloy grouped its standard library into namespaces, and the old names
+  (`split`, `env`, `to_lower`, `json_decode`, …) are deprecated: Alloy still runs them, but may
+  drop them. The app marks each one as a warning while you edit, explains it under the field in
+  the inspector with a link to the Alloy docs, and renames it with one click (**Use string.split**,
+  or **Update all** for a block or for the open files; one undo step). Each new name is the same
+  function, so nothing else changes. These warnings do not block Check or Deploy (`alloy validate`
+  fails on warnings alone; the app does not).
 - **Deploy** shows the changes against the last commit side by side, runs the check, and commits
   and pushes the changed `.alloy` files to the deploy branch. It refuses
   while the check fails, when another branch is checked out, and never force-pushes or pushes

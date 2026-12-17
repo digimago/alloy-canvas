@@ -182,6 +182,15 @@ type Problem struct {
 	File     string `json:"file"`
 	Range    Range  `json:"range"`
 	Node     string `json:"node,omitempty"`
+	// Code names a kind of problem the app can help with; Fix is that help.
+	Code string `json:"code,omitempty"`
+	Fix  *Fix   `json:"fix,omitempty"`
+}
+
+// Fix is an automatic repair: a deprecated function name and its new name.
+type Fix struct {
+	Old string `json:"old"`
+	New string `json:"new"`
 }
 
 // Range is a span of a file's text in UTF-16 code units (what JavaScript

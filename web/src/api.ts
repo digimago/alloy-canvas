@@ -70,6 +70,9 @@ export interface Problem {
   file: string;
   range: Range;
   node?: string;
+  /** A kind of problem the app can help with; fix is that help. */
+  code?: 'deprecated-stdlib';
+  fix?: { old: string; new: string };
 }
 
 export interface Pos { x: number; y: number }
@@ -97,7 +100,7 @@ export interface BlockRef { name: string; index: number }
 export interface Op {
   op:
     | 'addBlock' | 'removeBlock' | 'renameBlock' | 'setAttr' | 'unsetAttr'
-    | 'connect' | 'disconnect' | 'replaceRef' | 'addNestedBlock' | 'removeNestedBlock' | 'moveNestedBlock';
+    | 'connect' | 'disconnect' | 'replaceRef' | 'updateStdlib' | 'addNestedBlock' | 'removeNestedBlock' | 'moveNestedBlock';
   node?: string;
   file?: string;
   scope?: string;

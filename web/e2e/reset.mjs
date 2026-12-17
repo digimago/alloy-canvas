@@ -90,6 +90,24 @@ writeFileSync(
     '',
   ].join('\n'),
 );
+// For deprecated function names: three in one field, one in a nested block.
+writeFileSync(
+  join(dir, 'deprecated.alloy'),
+  [
+    'local.file_match "logs" {',
+    '\tpath_targets = [{"__path__" = split(sys.env("LOG_DIRS"), ",")[0], "job" = to_lower(env("JOB"))}]',
+    '}',
+    '',
+    'loki.process "p" {',
+    '\tforward_to = []',
+    '',
+    '\tstage.static_labels {',
+    '\t\tvalues = {env = trim_space(env("ENV"))}',
+    '\t}',
+    '}',
+    '',
+  ].join('\n'),
+);
 
 // Canvas positions are kept outside the project, in e2e/.layouts/.work.
 const layouts = join(import.meta.dirname, '.layouts', '.work');

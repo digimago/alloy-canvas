@@ -23,7 +23,7 @@ import (
 type Op struct {
 	Op         string     `json:"op"`
 	Node       string     `json:"node,omitempty"`      // target node ID
-	File       string     `json:"file,omitempty"`      // addBlock at the top level of a file
+	File       string     `json:"file,omitempty"`      // addBlock at the top level of a file; updateStdlib in a whole file
 	Scope      string     `json:"scope,omitempty"`     // addBlock: scope ID (file:... or declare:...)
 	Component  string     `json:"component,omitempty"` // addBlock: block name
 	Label      string     `json:"label,omitempty"`     // addBlock, renameBlock, addNestedBlock
@@ -302,6 +302,8 @@ func applyOne(files map[string][]byte, op Op) (string, []byte, error) {
 		return opDisconnect(files, op)
 	case "replaceRef":
 		return opReplaceRef(files, op)
+	case "updateStdlib":
+		return opUpdateStdlib(files, op)
 	case "addNestedBlock":
 		return opAddNested(files, op)
 	case "removeNestedBlock":
@@ -776,6 +778,46 @@ func opReplaceRef(files map[string][]byte, op Op) (string, []byte, error) {
 		return "", nil, editErr("%s is an expression; edit it in the code", op.Name)
 	}
 	return t.path, replace(t.src, ast.StartPos(el).Offset(), ast.EndPos(el).Offset()+1, op.Ref), nil
+}
+
+// opUpdateStdlib gives deprecated functions their new names: in one
+// attribute (Node, Path, Name), one block with everything in it (Node), or a
+// whole file (File). Each new name is the same function, so nothing changes
+// in what the config does.
+func opUpdateStdlib(files map[string][]byte, op Op) (string, []byte, error) {
+	if op.Node == "" {
+		src, ok := files[op.File]
+		if !ok {
+			return "", nil, editErr("file %s is not loaded", op.File)
+		}
+		f, err := parser.ParseFile(op.File, src)
+		if err != nil {
+			return "", nil, editErr("%s does not parse; fix that first", op.File)
+		}
+		out, n := renameCalls(src, deprecatedCalls(f), 0, len(src))
+		if n == 0 {
+			return "", nil, editErr("%s uses no deprecated functions", op.File)
+		}
+		return op.File, out, nil
+	}
+	t, b, err := blockAt(files, op)
+	if err != nil {
+		return "", nil, err
+	}
+	var scope ast.Node = b
+	if op.Name != "" {
+		a := findAttr(b.Body, op.Name)
+		if a == nil {
+			return "", nil, editErr("%s is not set", op.Name)
+		}
+		scope = a
+	}
+	from, to := ast.StartPos(scope).Offset(), ast.EndPos(scope).Offset()+1
+	out, n := renameCalls(t.src, deprecatedCalls(scope), from, to)
+	if n == 0 {
+		return "", nil, editErr("no deprecated functions here")
+	}
+	return t.path, out, nil
 }
 
 func nestedBlocks(b *ast.BlockStmt) []*ast.BlockStmt {

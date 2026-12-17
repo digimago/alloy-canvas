@@ -71,6 +71,11 @@ func AnalyzeWith(files map[string][]byte, show []string, openedPath string, opts
 	for _, sc := range a.scopes {
 		a.resolveScope(sc)
 	}
+	for _, p := range paths {
+		if f := a.asts[p]; f != nil && shown[p] {
+			a.deprecations(f, a.sources[p])
+		}
+	}
 	a.model.Problems = append(a.model.Problems, a.problemsLater...)
 	// Parse problems of files that are only read for their declares are not shown.
 	a.model.Problems = slices.DeleteFunc(a.model.Problems, func(p Problem) bool { return !shown[p.File] })
@@ -206,6 +211,25 @@ func (a *analyzer) addScope(sc Scope) *scopeState {
 	st := &scopeState{Scope: sc, refs: map[string]string{}, imports: map[string]*importInfo{}}
 	a.scopes = append(a.scopes, st)
 	return st
+}
+
+// deprecations warns about deprecated function names in a file, on the
+// innermost block that holds each.
+func (a *analyzer) deprecations(f *ast.File, s *source) {
+	for _, c := range deprecatedCalls(f) {
+		r := s.rng(c.From, c.To)
+		node := ""
+		size := -1
+		for _, n := range a.model.Nodes {
+			if n.File == s.path && n.Range.From <= r.From && r.To <= n.Range.To && (size < 0 || n.Range.To-n.Range.From < size) {
+				node, size = n.ID, n.Range.To-n.Range.From
+			}
+		}
+		a.problemsLater = append(a.problemsLater, Problem{
+			Severity: "warning", Message: deprecationMessage(c), File: s.path, Range: r, Node: node,
+			Code: ProblemDeprecatedStdlib, Fix: &Fix{Old: c.Old, New: c.New},
+		})
+	}
 }
 
 func (a *analyzer) problem(sev, msg string, s *source, r Range, node string) {

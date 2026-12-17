@@ -27,6 +27,7 @@ import { CodePanel } from './CodePanel';
 import { Inspector } from './Inspector';
 import { Palette, DRAG_TYPE, dragging } from './Palette';
 import { insertOps, insertPlan } from './insert';
+import { DeprecationSummary, isDeprecation } from './Deprecations';
 import { useEditor, type Editor } from './store';
 import { connectionProblem, connInfo } from './types';
 
@@ -1078,6 +1079,12 @@ export function App() {
             {showProblems && (model.problems.length > 0 || validation) && (
               <div className="problems-pop">
                 {model.problems.length > 0 && <div className="pop-section">In the open files</div>}
+                <DeprecationSummary
+                  problems={model.problems.filter(isDeprecation)}
+                  where={'in the open files'}
+                  editable={editable}
+                  onUpdate={() => void editor.apply([...new Set(model.problems.filter(isDeprecation).map((p) => p.file))].map((file) => ({ op: 'updateStdlib' as const, file })))}
+                />
                 {model.problems.map((p, i) => (
                   <button key={i} className={`problem-row ${p.severity}`} onClick={() => showProblem(p)}>
                     <span className="mono">

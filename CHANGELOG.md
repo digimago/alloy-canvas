@@ -16,11 +16,21 @@ Notable changes to alloy-canvas. The format follows
 - Drop a component from the palette on a connection to put it in between, wired both ways in
   one undo step. While dragging, the connections it fits into are highlighted; connections of
   another type (a metrics component on a logs connection) refuse the drop.
+- Deprecated standard library names (`split`, `env`, `to_lower`, …) are marked as warnings while
+  you edit, explained under the field in the inspector with a link to the Alloy docs, and renamed
+  to their namespaced names (`string.split`, `sys.env`, …) with one click, for a field, a block
+  or all open files.
 
 ### Changed
 
 - Regexes, URLs and optional strings are edited without quotes or backticks, like other strings;
   a `` `…` `` string stays one when it is written back.
+
+### Fixed
+
+- Check failed with one unplaced error when `alloy validate` found only warnings, such as
+  deprecated functions, which also blocked Deploy. Warnings are now listed at their place and no
+  longer fail Check.
 
 ## [0.1.0] - 2026-12-14
 
