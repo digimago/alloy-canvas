@@ -158,6 +158,13 @@ Checking and deploying:
   a link to its section in the Alloy docs; hover an underlined spot to see what is wrong, with the
   fix as a button (**Use string.split**, **Make it a function call**, …) that edits the code in
   place, one undo step.
+- **Relabel rules** (`rule` in `loki.relabel`, `discovery.relabel`, `prometheus.relabel`, …, and
+  `write_relabel_config`): the action is a choice with one line on what it does, the fields that
+  action uses are shown to fill in, and each rule's title sums it up (`drop if ["job"] =~ "test.*"`).
+  A rule Alloy would refuse is an error while you edit, such as an empty rule (a replace without
+  `target_label`) or `hashmod` without `modulus`: `alloy validate` lets these pass, but Alloy
+  refuses to start the component.
+- Blocks with nothing required show their fields to fill in, without **Show defaults**.
 - Warnings are orange and errors red, on the node, under the field, in the code and in the header.
 - **Deploy** shows the changes against the last commit side by side, runs the check, and commits
   and pushes the changed `.alloy` files to the deploy branch. It refuses

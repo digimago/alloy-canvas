@@ -343,6 +343,7 @@ func (a *analyzer) classify(sc *scopeState, n *Node, b *ast.BlockStmt, s *source
 			n.Exports = append(n.Exports, e.Name)
 		}
 		a.checkRequired(c.Args, b.Body, n, s)
+		a.relabelRules(c.Args, b.Body, n, s)
 		return
 	}
 	if d := a.declares[sc.ns][name]; d != nil && !strings.Contains(name, ".") {

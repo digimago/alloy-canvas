@@ -151,7 +151,7 @@ span.ref-chip:hover { outline: none; }
 .attr-missing .attr-name, .attr-missing .attr-value { color: var(--error); }
 .block { margin: 2px 0; }
 .block-head { display: flex; gap: 4px; align-items: center; padding: 3px 0; width: 100%; color: var(--code-block); }
-.block-toggle { flex: 1; display: flex; gap: 4px; align-items: center; text-align: left; color: inherit; }
+.block-toggle { flex: 1; min-width: 0; display: flex; gap: 4px; align-items: center; text-align: left; color: inherit; }
 .block-actions { display: flex; gap: 1px; opacity: 0; transition: opacity 0.1s; }
 .block-head:hover .block-actions, .block-actions:focus-within { opacity: 1; }
 .caret { width: 12px; color: var(--text-3); font-size: 10px; }
@@ -219,6 +219,7 @@ select.val-input { appearance: auto; }
 .as-text { text-align: left; padding: 3px 6px; border-radius: 5px; border: 1px dashed transparent; }
 .as-text:hover:not(:disabled) { border-color: var(--border-strong); cursor: text; }
 .attr-default.editing .attr-name { font-style: normal; color: var(--code-attr); }
+.attr-offer .attr-value { color: var(--text-3); }
 .hint-default { align-self: flex-start; font-size: 11px; color: var(--warn); padding: 0 6px; }
 .hint-default:hover { text-decoration: underline; }
 .tag-add { font-size: 11px; color: var(--accent); padding: 1px 6px; border-radius: 4px; border: 1px solid var(--accent-soft); }
@@ -461,3 +462,8 @@ select.val-input { appearance: auto; }
 .cm-help-link { display: inline-block; margin-top: 4px; color: var(--accent); }
 .cm-help-fix { margin-top: 6px; padding: 3px 9px; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--warn) 50%, transparent); background: var(--panel); color: var(--text); font: inherit; cursor: pointer; }
 .cm-help-fix:hover { background: var(--panel-2); }
+
+/* Relabel rules */
+.rule-summary { flex: 1; margin-left: 8px; color: var(--text-2); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.rule-summary.bad { color: var(--error); }
+.rule-doc { margin: -2px 0 6px; padding-left: 2px; font-size: 11.5px; line-height: 1.4; color: var(--text-2); }

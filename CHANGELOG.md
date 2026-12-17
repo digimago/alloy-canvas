@@ -29,6 +29,11 @@ Notable changes to alloy-canvas. The format follows
 - Links to the Alloy docs go to the function's own section (`…/stdlib/string/#stringsplit`).
 - `GET /api/stdlib`: Alloy's standard library (names, arguments, what they return, deprecated
   names), checked against Alloy by a test.
+- A relabel rule editor: the action as a choice with what it does, only the fields that action
+  uses (to fill in, without **Show defaults**), and a summary on each rule's title line.
+- Relabel rules Alloy refuses when it starts a component are errors while you edit (an empty rule,
+  `hashmod` without `modulus`, `labeldrop` with other fields, …): `alloy validate` lets them pass.
+  Checked against Alloy v1.22.1 with 27 rules. The actions are served at `GET /api/relabel`.
 
 ### Changed
 
@@ -36,6 +41,7 @@ Notable changes to alloy-canvas. The format follows
   text in quotes.
 - Warnings are orange, errors red: a node with only warnings gets an orange dot instead of a red
   one.
+- Blocks with nothing required show their fields to fill in, without **Show defaults**.
 - Regexes, URLs and optional strings are edited without quotes or backticks, like other strings;
   a `` `…` `` string stays one when it is written back.
 

@@ -120,6 +120,9 @@ const hintsSrc = [
 ].join('\n');
 for (const f of ['hints.alloy', 'hints-code.alloy']) writeFileSync(join(dir, f), hintsSrc);
 
+// For the relabel rule editor: an empty rule (Alloy refuses it when it starts).
+writeFileSync(join(dir, 'rules.alloy'), 'loki.relabel "r" {\n\tforward_to = []\n\n\trule { }\n}\n');
+
 // Canvas positions are kept outside the project, in e2e/.layouts/.work.
 const layouts = join(import.meta.dirname, '.layouts', '.work');
 mkdirSync(layouts, { recursive: true });
