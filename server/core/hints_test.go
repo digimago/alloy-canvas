@@ -1,0 +1,86 @@
+package core
+
+import (
+	"strings"
+	"testing"
+)
+
+func hintsOf(t *testing.T, src string) []Problem {
+	t.Helper()
+	m := Analyze(map[string][]byte{"a.alloy": []byte(src)}, []string{"a.alloy"}, "a.alloy")
+	var out []Problem
+	for _, p := range m.Problems {
+		if p.Code == ProblemQuotedCall || p.Code == ProblemArgCount || p.Code == ProblemListInList {
+			out = append(out, p)
+		}
+	}
+	return out
+}
+
+// The case that started this: a call typed into a list row became text.
+func TestHintQuotedCallInList(t *testing.T) {
+	src := "loki.source.kafka \"k\" {\n\tbrokers    = [\"string.split(sys.env(\\\"BROKERS\\\"))\"]\n\ttopics     = [\"t\"]\n\tforward_to = []\n}\n"
+	ps := hintsOf(t, src)
+	if len(ps) != 1 || ps[0].Code != ProblemQuotedCall || ps[0].Severity != "warning" {
+		t.Fatalf("got %+v", ps)
+	}
+	f := ps[0].Fix
+	if f == nil || f.Name != "brokers" || len(f.Path) != 0 || f.Value != `string.split(sys.env("BROKERS"))` {
+		t.Fatalf("fix %+v", f)
+	}
+	mustContain(t, ps[0].Message, "not a function call", "becomes the whole value, without [ ]")
+	if got := src[ps[0].Range.From:ps[0].Range.To]; !strings.HasPrefix(got, `"string.split`) {
+		t.Errorf("range covers %q", got)
+	}
+	// Applying the fix leaves one problem: the missing separator.
+	fixed, err := Apply(map[string][]byte{"a.alloy": []byte(src)}, []Op{{Op: "setAttr", Node: id("loki.source.kafka.k"), Name: f.Name, Value: f.Value}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	ps = hintsOf(t, string(fixed["a.alloy"]))
+	if len(ps) != 1 || ps[0].Code != ProblemArgCount || ps[0].Severity != "error" {
+		t.Fatalf("after the fix: %+v", ps)
+	}
+	mustContain(t, ps[0].Message, "string.split needs 2 arguments (text, separator), but has 1")
+}
+
+func TestHints(t *testing.T) {
+	wrap := func(attrs string) string {
+		return "loki.process \"p\" {\n\tforward_to = []\n\n\tstage.static_labels {\n" + attrs + "\n\t}\n}\n"
+	}
+	cases := []struct {
+		attrs string
+		want  string // code:fix value, or "" for no hint
+	}{
+		// Quoted calls among other items: only that item loses its quotes.
+		{`values = {a = "x", b = "sys.env(\"B\")"}`, `quoted-call:{a = "x", b = sys.env("B")}`},
+		{"values = {a = `to_lower(\"X\")`}", `quoted-call:{a = to_lower("X")}`},
+		// Text that only looks a bit like code is left alone.
+		{`values = {a = "split here", b = "hello (world)", c = "foo(1)", d = "sys.env"}`, ``},
+		// Argument counts, for old names too; any number where the function takes any number.
+		{`values = {a = string.join(["a"])}`, `arg-count:`},
+		{`values = {a = to_upper("a", "b")}`, `arg-count:`},
+		{`values = {a = coalesce(), b = string.format("x"), c = string.trim_space(" a ")}`, ``},
+		// A list in a list.
+		{`values = [string.split("a,b", ",")]`, `list-in-list:string.split("a,b", ",")`},
+		{`values = [string.split("a,b", ","), "c"]`, ``},
+		{`values = [string.to_upper("a")]`, ``},
+	}
+	for _, c := range cases {
+		ps := hintsOf(t, wrap("\t\t"+c.attrs))
+		var got []string
+		for _, p := range ps {
+			s := p.Code + ":"
+			if p.Fix != nil {
+				s += p.Fix.Value
+				if p.Fix.Name != "values" || len(p.Fix.Path) != 1 || p.Fix.Path[0] != (BlockRef{Name: "stage.static_labels"}) {
+					t.Errorf("%s: fix points at %+v %s", c.attrs, p.Fix.Path, p.Fix.Name)
+				}
+			}
+			got = append(got, s)
+		}
+		if strings.Join(got, " | ") != c.want {
+			t.Errorf("%s\n got  %q\n want %q", c.attrs, strings.Join(got, " | "), c.want)
+		}
+	}
+}

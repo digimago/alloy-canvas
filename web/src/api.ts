@@ -70,6 +70,10 @@ export interface Problem {
   file: string;
   range: Range;
   node?: string;
+  /** A kind of problem the app can help with; fix is that help. */
+  code?: 'deprecated-stdlib' | 'quoted-call' | 'arg-count' | 'list-in-list';
+  /** A rename (old → new), or a new value for one attribute (label, path, name, value). */
+  fix?: { old?: string; new?: string; label?: string; path?: BlockRef[]; name?: string; value?: string };
 }
 
 export interface Pos { x: number; y: number }
@@ -97,7 +101,7 @@ export interface BlockRef { name: string; index: number }
 export interface Op {
   op:
     | 'addBlock' | 'removeBlock' | 'renameBlock' | 'setAttr' | 'unsetAttr'
-    | 'connect' | 'disconnect' | 'replaceRef' | 'addNestedBlock' | 'removeNestedBlock' | 'moveNestedBlock';
+    | 'connect' | 'disconnect' | 'replaceRef' | 'updateStdlib' | 'addNestedBlock' | 'removeNestedBlock' | 'moveNestedBlock';
   node?: string;
   file?: string;
   scope?: string;
@@ -149,7 +153,7 @@ export const currentProject = new URLSearchParams(window.location.hash.slice(1))
 
 /** Adds the project to a project API URL. */
 export function inProject(url: string): string {
-  if (!currentProject || url.startsWith('/api/catalog') || url.startsWith('/api/projects')) return url;
+  if (!currentProject || url.startsWith('/api/catalog') || url.startsWith('/api/stdlib') || url.startsWith('/api/projects')) return url;
   return url + (url.includes('?') ? '&' : '?') + 'project=' + encodeURIComponent(currentProject);
 }
 
@@ -258,6 +262,10 @@ export const fetchModel = (path: string) => get<Model>(`/api/open?path=${encodeU
 export const fetchExpanded = (path: string) => get<Model>(`/api/expand?path=${encodeURIComponent(path)}`, { cache: 'no-cache' });
 export const fetchCatalog = async (): Promise<Catalog> =>
   new Map((await get<CatalogComponent[]>('/api/catalog', { cache: 'no-cache' })).map((c) => [c.name, c]));
+
+/** A function of Alloy's standard library (server/core/stdlib.go). */
+export interface StdlibFunc { name: string; params: string[]; list?: boolean; doc: string; example: string; deprecated?: string; experimental?: boolean }
+export const fetchStdlib = () => get<StdlibFunc[]>('/api/stdlib');
 
 /** Receivers are pushed to: matches catalog.IsReceiverType on the server. */
 export const isReceiverType = (t: string) => /LogsReceiver|otelcol\.Consumer|Appendable/.test(t);

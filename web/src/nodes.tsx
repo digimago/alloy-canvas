@@ -1,7 +1,14 @@
 import { createContext, useContext } from 'react';
 import { Handle, Position, type NodeProps } from '@xyflow/react';
 import { getSignalColor, getStageStyle, type PipelineGraphTheme } from '@grafana/alloy-pipeline-graph';
-import { SIZE, type CanvasNode, type PortHandle } from './graph';
+import { SIZE, type CanvasNode, type CanvasNodeData, type PortHandle } from './graph';
+
+/** Red for errors, orange when the node only has warnings. */
+function ProblemDot({ data }: { data: CanvasNodeData }) {
+  const warn = data.problemLevel === 'warning';
+  const n = data.problems;
+  return <span className={`problem-dot${warn ? ' warn' : ''}`} title={`${n} ${warn ? (n === 1 ? 'warning' : 'warnings') : n === 1 ? 'problem' : 'problems'}`} />;
+}
 
 export const ThemeContext = createContext<PipelineGraphTheme | null>(null);
 const useTheme = () => useContext(ThemeContext)!;
@@ -52,7 +59,7 @@ export function ComponentNode({ data, selected }: NodeProps<CanvasNode>) {
           <Badge origin={node.origin} />
         </div>
         <div className="cnode-label">{node.label}</div>
-        {problems > 0 && <span className="problem-dot" title={`${problems} problem(s)`} />}
+        {problems > 0 && <ProblemDot data={data} />}
       </div>
       <Ports handles={handles} top={SIZE.headerHeight} />
     </div>
@@ -84,7 +91,7 @@ export function SmallNode({ data, selected }: NodeProps<CanvasNode>) {
     <div className={`snode snode-${node.kind} ${selected ? 'selected' : ''}`}>
       <div className="mono snode-name">{node.component}</div>
       <div className="snode-label">{node.label || ' '}</div>
-      {problems > 0 && <span className="problem-dot" />}
+      {problems > 0 && <ProblemDot data={data} />}
       <Ports handles={handles} top={SIZE.smallHeight} />
     </div>
   );
@@ -105,7 +112,7 @@ export function DeclareNode({ data, selected }: NodeProps<CanvasNode>) {
             {node.component} "{node.label}"
           </span>
         )}
-        {problems > 0 && <span className="problem-dot" />}
+        {problems > 0 && <ProblemDot data={data} />}
       </div>
     </div>
   );

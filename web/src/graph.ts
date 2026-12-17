@@ -24,6 +24,8 @@ export interface CanvasNodeData extends Record<string, unknown> {
   stage: PipelineStage;
   signals: SignalKind[];
   problems: number;
+  /** The worst problem on the node: red dot for errors, orange for warnings only. */
+  problemLevel?: 'error' | 'warning';
   childCount: number;
 }
 
@@ -164,6 +166,7 @@ export function buildGraph(
 
   const problemCount = new Map<string, number>();
   for (const p of model.problems) if (p.node) problemCount.set(p.node, (problemCount.get(p.node) ?? 0) + 1);
+  const hasError = new Set(model.problems.filter((p) => p.severity === 'error' && p.node).map((p) => p.node!));
 
   const children = new Map<string, string[]>();
   for (const n of model.nodes) {
@@ -283,6 +286,7 @@ export function buildGraph(
           stage: inferPipelineStage(n.component),
           signals: signals.get(n.id) ?? [SignalKind.Other],
           problems: problemCount.get(n.id) ?? 0,
+          problemLevel: hasError.has(n.id) ? 'error' : 'warning',
           childCount: children.get(n.id)?.length ?? 0,
         },
       } satisfies CanvasNode;

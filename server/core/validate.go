@@ -70,6 +70,12 @@ func (p *Project) Validate(ctx context.Context) (*Validation, error) {
 			v.Problems = append(v.Problems, diagProblems(s, err)...)
 			continue
 		}
+		for _, c := range deprecatedCalls(af) {
+			v.Problems = append(v.Problems, Problem{
+				Severity: "warning", Message: deprecationMessage(c), File: f, Range: s.rng(c.From, c.To),
+				Code: ProblemDeprecatedStdlib, Fix: &Fix{Old: c.Old, New: c.New},
+			})
+		}
 		if out, err := Format(f, files[f]); err == nil && !bytes.Equal(out, files[f]) {
 			v.Problems = append(v.Problems, Problem{Severity: "warning", Message: "not formatted: alloy fmt would change this file", File: f, Range: s.rng(0, 0)})
 		}
@@ -101,6 +107,12 @@ func (p *Project) Validate(ctx context.Context) (*Validation, error) {
 			return nil, ctx.Err()
 		}
 		ps := alloyErrors(string(out), sources)
+		v.Problems = append(v.Problems, alloyWarnings(string(out), sources)...)
+		// alloy validate also fails on warnings alone (deprecated functions, for
+		// one); Alloy itself runs such a config, so those are no errors.
+		if len(ps) == 0 && onlyWarnings(string(out)) {
+			continue
+		}
 		if len(ps) == 0 {
 			ps = []Problem{{Severity: "error", Message: "alloy validate: " + firstLine(string(out), err), File: f}}
 		}
@@ -171,6 +183,39 @@ func firstLine(out string, err error) string {
 
 // "Error: modules/a.alloy:3:16: component ... does not exist"
 var alloyErrRe = regexp.MustCompile(`(?m)^Error: (.+?):(\d+):(\d+): (.+)$`)
+
+var alloyWarnRe = regexp.MustCompile(`(?m)^Warning: (.+?):(\d+):(\d+): (.+)$`)
+
+// alloyWarnings are alloy validate's warnings, at their place. Those about
+// deprecated functions are left out: the syntax step reports them, with a fix.
+func alloyWarnings(out string, sources map[string]*source) []Problem {
+	var ps []Problem
+	for _, m := range alloyWarnRe.FindAllStringSubmatch(out, -1) {
+		if strings.Contains(m[4], "stdlib function is deprecated") {
+			continue
+		}
+		line, _ := strconv.Atoi(m[2])
+		col, _ := strconv.Atoi(m[3])
+		p := problemAt(sources, path.Clean(filepath.ToSlash(m[1])), line, col, m[4])
+		p.Severity = "warning"
+		ps = append(ps, p)
+	}
+	return ps
+}
+
+// onlyWarnings reports whether alloy validate failed for warnings alone: it
+// printed warnings and no error other than its closing "validation failed".
+func onlyWarnings(out string) bool {
+	if !alloyWarnRe.MatchString(out) {
+		return false
+	}
+	for _, l := range strings.Split(out, "\n") {
+		if strings.HasPrefix(l, "Error:") && strings.TrimSpace(l) != "Error: validation failed" {
+			return false
+		}
+	}
+	return true
+}
 
 func alloyErrors(out string, sources map[string]*source) []Problem {
 	var ps []Problem

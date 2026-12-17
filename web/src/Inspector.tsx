@@ -2,12 +2,13 @@
 // Defaults are hidden unless "Show defaults" is on, and styled as unchanged
 // in the list. Typing a value sets it; × removes it (back to the default).
 import { useState } from 'react';
-import type { Attr, Block, BlockRef, Catalog, CatalogField, Model, ModelNode, Op } from './api';
+import type { Attr, Block, BlockRef, Catalog, CatalogField, Model, ModelNode, Op, Problem } from './api';
 import type { Editor } from './store';
 import { docsUrl } from './types';
 import { regexTarget, type RegexTarget } from './regex';
 import { ValueInput } from './ValueInput';
 import { RegexFieldCheck } from './RegexProblem';
+import { DeprecationSummary, FieldDeprecations, FieldHints, isDeprecation, isFieldHint } from './Deprecations';
 import { EntriesEditor, rowsFit, rowsShape } from './Entries';
 
 const DEFAULTS_KEY = 'alloy-canvas.showDefaults';
@@ -74,6 +75,10 @@ function AttrRow({ attr, field, prefix, path, block, siblings, ctx }: {
   const set = (value: string) => ctx.apply({ op: 'setAttr', path, name: attr.name, value });
   const unset = () => ctx.apply({ op: 'unsetAttr', path, name: attr.name });
   const isDefault = field?.optional && field.default !== undefined && field.default === attr.text;
+  // Deprecated function names in this field's value.
+  const inField = ctx.model.problems.filter((p) => p.node === ctx.node.id && p.file === ctx.node.file && p.range.from >= attr.range.from && p.range.to <= attr.range.to);
+  const deprecated = inField.filter(isDeprecation);
+  const hints = inField.filter(isFieldHint);
   const remove = ctx.editable && (
     <button className="icon-btn small-btn" title={field && !field.optional ? 'Remove (this field is required)' : 'Remove: use the default'} onClick={unset}>
       ×
@@ -128,6 +133,8 @@ function AttrRow({ attr, field, prefix, path, block, siblings, ctx }: {
             )}
           </>
         )}
+        <FieldHints problems={hints} editable={ctx.editable} onFix={ctx.apply} />
+        <FieldDeprecations problems={deprecated} alloy={ctx.model.alloy} editable={ctx.editable} onUpdate={() => ctx.apply({ op: 'updateStdlib', path, name: attr.name })} />
         {test && <RegexFieldCheck target={test} />}
         {test && (
           <button className="test-btn" onClick={() => ctx.onTest(test)} title="Try this expression on sample log lines">
@@ -317,6 +324,17 @@ function LabelEditor({ node, editable, onRename }: { node: ModelNode; editable: 
   );
 }
 
+/**
+ * Deprecated names for the summary at the top: only when they are spread over more than one
+ * field (one field explains itself, right under it).
+ */
+function blockDeprecations(node: ModelNode, problems: Problem[]): Problem[] {
+  const deps = problems.filter(isDeprecation);
+  const holder = (p: Problem) => node.attrs.find((a) => p.range.from >= a.range.from && p.range.to <= a.range.to)?.name;
+  const one = deps.length > 0 && holder(deps[0]) !== undefined && deps.every((p) => holder(p) === holder(deps[0]));
+  return one ? [] : deps;
+}
+
 export function Inspector({ node, model, catalog, editable, editor, onSelect, onShowCode, onOpenFile, onClose, onDelete, onTest, onRun }: Props) {
   const [showDefaults, setShowDefaults] = useState(() => localStorage.getItem(DEFAULTS_KEY) === '1');
   const toggle = () => {
@@ -407,11 +425,19 @@ export function Inspector({ node, model, catalog, editable, editor, onSelect, on
         </div>
       )}
       {node.comment && <div className="comment mono">{node.comment}</div>}
-      {problems.map((p, i) => (
-        <div key={i} className={`insp-problem ${p.severity}`}>
-          {p.message}
-        </div>
-      ))}
+      {problems
+        .filter((p) => !isDeprecation(p) && !isFieldHint(p))
+        .map((p, i) => (
+          <div key={i} className={`insp-problem ${p.severity}`}>
+            {p.message}
+          </div>
+        ))}
+      <DeprecationSummary
+        problems={blockDeprecations(node, problems)}
+        where={node.kind === 'declare' ? 'in this declare' : 'in this block'}
+        editable={editable}
+        onUpdate={() => ctx.apply({ op: 'updateStdlib', path: [] })}
+      />
 
       {node.kind !== 'declare' && (
         <>

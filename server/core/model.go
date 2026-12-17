@@ -182,6 +182,21 @@ type Problem struct {
 	File     string `json:"file"`
 	Range    Range  `json:"range"`
 	Node     string `json:"node,omitempty"`
+	// Code names a kind of problem the app can help with; Fix is that help.
+	Code string `json:"code,omitempty"`
+	Fix  *Fix   `json:"fix,omitempty"`
+}
+
+// Fix is an automatic repair: either a deprecated function name and its new
+// name (Old, New), or a new value for one attribute (Label, Path, Name,
+// Value), applied with setAttr.
+type Fix struct {
+	Old   string     `json:"old,omitempty"`
+	New   string     `json:"new,omitempty"`
+	Label string     `json:"label,omitempty"`
+	Path  []BlockRef `json:"path,omitempty"`
+	Name  string     `json:"name,omitempty"`
+	Value string     `json:"value,omitempty"`
 }
 
 // Range is a span of a file's text in UTF-16 code units (what JavaScript
