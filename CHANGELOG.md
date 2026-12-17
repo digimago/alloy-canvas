@@ -6,6 +6,12 @@ Notable changes to alloy-canvas. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- `make up` with a folder whose path has spaces (`PROJECT="~/Documents/My configs/alloy"`, also
+  typed with `\ `) mounted a wrong path; a `~` that the shell had not expanded did not work either.
+  Paths are now resolved by the shell (`scripts/path.sh`) instead of make.
+
 ## [0.2.0] - 2026-12-17
 
 ### Added
