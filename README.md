@@ -165,6 +165,11 @@ Checking and deploying:
   `target_label`) or `hashmod` without `modulus`: `alloy validate` lets these pass, but Alloy
   refuses to start the component.
 - Blocks with nothing required show their fields to fill in, without **Show defaults**.
+- **New components start valid:** a `forward_to` is written as `[]` right away (Alloy requires it).
+  While it is empty and that leaves the component without outputs, you get a warning: a source
+  whose logs go nowhere, a component whose input is dropped, or one that nothing uses. A
+  `loki.relabel` used only for its `rules` (in `relabel_rules`) needs `forward_to = []` and gets
+  no warning.
 - Warnings are orange and errors red, on the node, under the field, in the code and in the header.
 - **Deploy** shows the changes against the last commit side by side, runs the check, and commits
   and pushes the changed `.alloy` files to the deploy branch. It refuses

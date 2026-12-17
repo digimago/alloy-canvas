@@ -544,6 +544,13 @@ export function Inspector({ node, model, catalog, editable, editor, onSelect, on
         .map((p, i) => (
           <div key={i} className={`insp-problem ${p.severity}`}>
             {p.message}
+            {editable && p.fix?.label && p.fix.name && p.fix.value !== undefined && (
+              <div className="deprecation-actions">
+                <button className="deprecation-fix" onClick={() => ctx.apply({ op: 'setAttr', path: p.fix!.path ?? [], name: p.fix!.name, value: p.fix!.value })}>
+                  {p.fix.label}
+                </button>
+              </div>
+            )}
           </div>
         ))}
       <DeprecationSummary

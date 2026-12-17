@@ -34,6 +34,9 @@ Notable changes to alloy-canvas. The format follows
 - Relabel rules Alloy refuses when it starts a component are errors while you edit (an empty rule,
   `hashmod` without `modulus`, `labeldrop` with other fields, …): `alloy validate` lets them pass.
   Checked against Alloy v1.22.1 with 27 rules. The actions are served at `GET /api/relabel`.
+- A warning when an empty `forward_to` leaves a component without outputs: a source whose data
+  goes nowhere, a component whose input is dropped, or one nothing uses. A relabel component used
+  only for its `rules` gets none.
 
 ### Changed
 
@@ -42,6 +45,7 @@ Notable changes to alloy-canvas. The format follows
 - Warnings are orange, errors red: a node with only warnings gets an orange dot instead of a red
   one.
 - Blocks with nothing required show their fields to fill in, without **Show defaults**.
+- A new component's required `forward_to` is written as `[]` right away, so it starts valid.
 - Regexes, URLs and optional strings are edited without quotes or backticks, like other strings;
   a `` `…` `` string stays one when it is written back.
 

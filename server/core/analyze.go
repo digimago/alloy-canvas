@@ -71,6 +71,7 @@ func AnalyzeWith(files map[string][]byte, show []string, openedPath string, opts
 	for _, sc := range a.scopes {
 		a.resolveScope(sc)
 	}
+	a.noOutputs()
 	for _, p := range paths {
 		if f := a.asts[p]; f != nil && shown[p] {
 			a.deprecations(f, a.sources[p])
@@ -384,7 +385,12 @@ func (a *analyzer) checkRequired(fields []catalog.Field, body ast.Body, n *Node,
 		if f.Optional || (f.Kind != "attr" && f.Kind != "block") || have[f.Name] {
 			continue
 		}
-		a.problem("error", fmt.Sprintf("missing required %s %q", map[string]string{"attr": "attribute", "block": "block"}[f.Kind], f.Name), s, n.Range, n.ID)
+		p := Problem{Severity: "error", Message: fmt.Sprintf("missing required %s %q", map[string]string{"attr": "attribute", "block": "block"}[f.Kind], f.Name), File: s.path, Range: n.Range, Node: n.ID}
+		if f.Kind == "attr" && strings.HasPrefix(f.Type, "[]") && catalog.IsReceiverType(f.Type) {
+			// An empty list of receivers is valid (and what a new component starts with).
+			p.Fix = &Fix{Label: fmt.Sprintf("Add %s = []", f.Name), Name: f.Name, Value: "[]"}
+		}
+		a.problemsLater = append(a.problemsLater, p)
 	}
 }
 

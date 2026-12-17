@@ -11,6 +11,9 @@ test('edit a relabel rule', async ({ page }) => {
   await page.goto('/#open=rules.alloy');
   const original = disk();
   await page.locator('.react-flow__node[data-id$="/loki.relabel.r"] .cnode').click();
+  // forward_to = [] is valid, but with nothing using it, the component has no outputs.
+  const forwardTo = page.locator('.inspector .attr', { has: page.locator('.attr-name', { hasText: /^forward_to$/ }) });
+  await expect(forwardTo.locator('.field-hint.warning')).toContainText('forward_to is empty and nothing uses loki.relabel.r, so it has no outputs');
   const rule = page.locator('.inspector .block.rule');
   await expect(rule.locator('.rule-summary')).toHaveText('empty');
   // Alloy's check, in plain words, before Alloy would refuse to start it.

@@ -5492,7 +5492,20 @@
       "push": false
     }
   ],
-  "problems": [],
+  "problems": [
+    {
+      "severity": "warning",
+      "message": "forward_to is empty: what loki.source.file.fun reads goes nowhere. Add where to send it.",
+      "file": "alloy-examples/promtail-kubernetes.alloy",
+      "range": {
+        "from": 2007,
+        "to": 2022,
+        "line": 92
+      },
+      "node": "file:alloy-examples/promtail-kubernetes.alloy/loki.source.file.fun",
+      "code": "no-output"
+    }
+  ],
   "declares": [
     {
       "name": "loki_pipeline",

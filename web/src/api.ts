@@ -71,7 +71,7 @@ export interface Problem {
   range: Range;
   node?: string;
   /** A kind of problem the app can help with; fix is that help. */
-  code?: 'deprecated-stdlib' | 'quoted-call' | 'arg-count' | 'list-in-list' | 'relabel-rule';
+  code?: 'deprecated-stdlib' | 'quoted-call' | 'arg-count' | 'list-in-list' | 'relabel-rule' | 'no-output';
   /** A rename (old → new), or a new value for one attribute (label, path, name, value). */
   fix?: { old?: string; new?: string; label?: string; path?: BlockRef[]; name?: string; value?: string; edit?: { from: number; to: number; text: string } };
 }

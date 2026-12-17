@@ -7,8 +7,8 @@ import { stdlibDocsUrl } from './stdlib';
 
 type Rename = { old: string; new: string };
 export const isDeprecation = (p: Problem): p is Problem & { fix: Rename } => p.code === 'deprecated-stdlib' && !!p.fix?.old && !!p.fix.new;
-/** Hints about function calls that are shown under their field: quoted calls, argument counts, lists in lists. */
-export const isFieldHint = (p: Problem) => p.code === 'quoted-call' || p.code === 'arg-count' || p.code === 'list-in-list';
+/** Hints shown under their field: quoted calls, argument counts, lists in lists, an empty forward_to that leads nowhere. */
+export const isFieldHint = (p: Problem) => p.code === 'quoted-call' || p.code === 'arg-count' || p.code === 'list-in-list' || p.code === 'no-output';
 
 
 /** The distinct renames in a list of problems, in order: split → string.split. */
