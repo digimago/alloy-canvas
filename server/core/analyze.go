@@ -281,6 +281,7 @@ func (a *analyzer) walkScope(sc *scopeState, parentNode, ns string, body ast.Bod
 			n.ID = sc.ID + "/" + name
 		}
 		n.Attrs, n.Blocks = a.body(b.Body, s)
+		a.hints(n.ID, nil, b.Body, s)
 
 		switch {
 		case name == "declare":

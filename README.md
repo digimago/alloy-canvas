@@ -143,11 +143,18 @@ Checking and deploying:
   does not look inside them). Errors in a module point at the file and line that caused them.
 - **Deprecated functions:** Alloy grouped its standard library into namespaces, and the old names
   (`split`, `env`, `to_lower`, `json_decode`, …) are deprecated: Alloy still runs them, but may
-  drop them. The app marks each one as a warning while you edit, explains it under the field in
-  the inspector with a link to the Alloy docs, and renames it with one click (**Use string.split**,
-  or **Update all** for a block or for the open files; one undo step). Each new name is the same
-  function, so nothing else changes. These warnings do not block Check or Deploy (`alloy validate`
-  fails on warnings alone; the app does not).
+  drop them. The app warns while you edit ("You're using a deprecated function: split. Change it to
+  string.split for future compatibility."), under the field in the inspector with a link to the
+  Alloy docs, and renames them with one click (**Use string.split**, or **Update all** for a block
+  or for the open files; one undo step). Each new name is the same function, so nothing else
+  changes. These warnings do not block Check or Deploy (`alloy validate` fails on warnings alone;
+  the app does not).
+- **Function calls:** a call of an Alloy function typed into a text field or a list row is written
+  as a call, not as text in quotes. Text in quotes that is really a call (`"sys.env(\"X\")"`) gets a
+  warning and a **Make it a function call** button; a call with too few or too many arguments is an
+  error (`alloy validate` lets it pass, but the component fails when it runs); a function that
+  returns a list, put inside `[ ]`, gets **Use it as the whole value**.
+- Warnings are orange and errors red, on the node, under the field, in the code and in the header.
 - **Deploy** shows the changes against the last commit side by side, runs the check, and commits
   and pushes the changed `.alloy` files to the deploy branch. It refuses
   while the check fails, when another branch is checked out, and never force-pushes or pushes

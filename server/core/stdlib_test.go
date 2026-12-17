@@ -185,3 +185,71 @@ func TestValidateDeprecated(t *testing.T) {
 }
 
 func sprint(v any) string { return fmt.Sprint(v) }
+
+// Every function in the table exists in Alloy with the arguments it lists:
+// the example works, one argument too few or too many does not, and the
+// list flag matches what it returns.
+func TestStdlibTable(t *testing.T) {
+	scope := vm.NewScope(nil)
+	eval := func(src string) (any, error) {
+		e, err := parser.ParseExpression(src)
+		if err != nil {
+			return nil, err
+		}
+		var v any
+		return v, vm.New(e).Evaluate(scope, &v)
+	}
+	for _, f := range Stdlib {
+		v, err := eval(f.Name + f.Example)
+		if err != nil {
+			t.Errorf("%s%s: %v", f.Name, f.Example, err)
+			continue
+		}
+		// Base64 decoding gives bytes, which Alloy turns into text where text is expected.
+		bytes := strings.Contains(f.Name, "base64") && !strings.Contains(f.Name, "to_")
+		if _, isList := v.([]any); isList != f.List && !bytes {
+			t.Errorf("%s returns %T; table says list=%v", f.Name, v, f.List)
+		}
+		args := splitArgs(f.Example)
+		if len(args) != len(f.Params) && f.maxArgs() >= 0 {
+			t.Errorf("%s: example has %d arguments, table lists %d", f.Name, len(args), len(f.Params))
+		}
+		if f.minArgs() > 0 {
+			if _, err := eval(f.Name + "(" + strings.Join(args[:f.minArgs()-1], ", ") + ")"); err == nil {
+				t.Errorf("%s accepts %d arguments; table says at least %d", f.Name, f.minArgs()-1, f.minArgs())
+			}
+		}
+		if f.maxArgs() >= 0 {
+			if _, err := eval(f.Name + "(" + strings.Join(append(args, `"extra"`), ", ") + ")"); err == nil {
+				t.Errorf("%s accepts %d arguments; table says at most %d", f.Name, f.maxArgs()+1, f.maxArgs())
+			}
+		}
+	}
+}
+
+// splitArgs splits "(a, [b, c], {d = 1})" into its top-level arguments.
+func splitArgs(call string) []string {
+	inner := strings.TrimSuffix(strings.TrimPrefix(call, "("), ")")
+	var out []string
+	depth, inStr, start := 0, false, 0
+	for i := 0; i < len(inner); i++ {
+		switch c := inner[i]; {
+		case inStr && c == '\\':
+			i++
+		case c == '"':
+			inStr = !inStr
+		case inStr:
+		case c == '(' || c == '[' || c == '{':
+			depth++
+		case c == ')' || c == ']' || c == '}':
+			depth--
+		case c == ',' && depth == 0:
+			out = append(out, strings.TrimSpace(inner[start:i]))
+			start = i + 1
+		}
+	}
+	if s := strings.TrimSpace(inner[start:]); s != "" {
+		out = append(out, s)
+	}
+	return out
+}

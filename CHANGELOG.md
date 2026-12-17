@@ -17,12 +17,22 @@ Notable changes to alloy-canvas. The format follows
   one undo step. While dragging, the connections it fits into are highlighted; connections of
   another type (a metrics component on a logs connection) refuse the drop.
 - Deprecated standard library names (`split`, `env`, `to_lower`, …) are marked as warnings while
-  you edit, explained under the field in the inspector with a link to the Alloy docs, and renamed
-  to their namespaced names (`string.split`, `sys.env`, …) with one click, for a field, a block
-  or all open files.
+  you edit ("You're using a deprecated function: … Change it to … for future compatibility."),
+  explained under the field in the inspector with a link to the Alloy docs, and renamed to their
+  namespaced names (`string.split`, `sys.env`, …) with one click, for a field, a block or all open
+  files.
+- Hints about function calls: text in quotes that is really a call (with **Make it a function
+  call**), a wrong number of arguments (an error: Alloy only fails on it when the component runs),
+  and a list-returning function put inside `[ ]` (with **Use it as the whole value**).
+- `GET /api/stdlib`: Alloy's standard library (names, arguments, what they return, deprecated
+  names), checked against Alloy by a test.
 
 ### Changed
 
+- A call of an Alloy function typed into a text field or a list row is written as a call, not as
+  text in quotes.
+- Warnings are orange, errors red: a node with only warnings gets an orange dot instead of a red
+  one.
 - Regexes, URLs and optional strings are edited without quotes or backticks, like other strings;
   a `` `…` `` string stays one when it is written back.
 

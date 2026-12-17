@@ -8,7 +8,7 @@ import { docsUrl } from './types';
 import { regexTarget, type RegexTarget } from './regex';
 import { ValueInput } from './ValueInput';
 import { RegexFieldCheck } from './RegexProblem';
-import { DeprecationSummary, FieldDeprecations, isDeprecation } from './Deprecations';
+import { DeprecationSummary, FieldDeprecations, FieldHints, isDeprecation, isFieldHint } from './Deprecations';
 import { EntriesEditor, rowsFit, rowsShape } from './Entries';
 
 const DEFAULTS_KEY = 'alloy-canvas.showDefaults';
@@ -76,9 +76,9 @@ function AttrRow({ attr, field, prefix, path, block, siblings, ctx }: {
   const unset = () => ctx.apply({ op: 'unsetAttr', path, name: attr.name });
   const isDefault = field?.optional && field.default !== undefined && field.default === attr.text;
   // Deprecated function names in this field's value.
-  const deprecated = ctx.model.problems.filter(
-    (p) => isDeprecation(p) && p.node === ctx.node.id && p.file === ctx.node.file && p.range.from >= attr.range.from && p.range.to <= attr.range.to,
-  );
+  const inField = ctx.model.problems.filter((p) => p.node === ctx.node.id && p.file === ctx.node.file && p.range.from >= attr.range.from && p.range.to <= attr.range.to);
+  const deprecated = inField.filter(isDeprecation);
+  const hints = inField.filter(isFieldHint);
   const remove = ctx.editable && (
     <button className="icon-btn small-btn" title={field && !field.optional ? 'Remove (this field is required)' : 'Remove: use the default'} onClick={unset}>
       ×
@@ -133,6 +133,7 @@ function AttrRow({ attr, field, prefix, path, block, siblings, ctx }: {
             )}
           </>
         )}
+        <FieldHints problems={hints} editable={ctx.editable} onFix={ctx.apply} />
         <FieldDeprecations problems={deprecated} alloy={ctx.model.alloy} editable={ctx.editable} onUpdate={() => ctx.apply({ op: 'updateStdlib', path, name: attr.name })} />
         {test && <RegexFieldCheck target={test} />}
         {test && (
@@ -425,7 +426,7 @@ export function Inspector({ node, model, catalog, editable, editor, onSelect, on
       )}
       {node.comment && <div className="comment mono">{node.comment}</div>}
       {problems
-        .filter((p) => !isDeprecation(p))
+        .filter((p) => !isDeprecation(p) && !isFieldHint(p))
         .map((p, i) => (
           <div key={i} className={`insp-problem ${p.severity}`}>
             {p.message}

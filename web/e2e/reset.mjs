@@ -108,6 +108,18 @@ writeFileSync(
     '',
   ].join('\n'),
 );
+// For hints about function calls: a call typed into a list row, as text.
+writeFileSync(
+  join(dir, 'hints.alloy'),
+  [
+    'loki.source.kafka "k" {',
+    '\tbrokers    = ["string.split(sys.env(\\"BROKERS\\"))"]',
+    '\ttopics     = ["t"]',
+    '\tforward_to = []',
+    '}',
+    '',
+  ].join('\n'),
+);
 
 // Canvas positions are kept outside the project, in e2e/.layouts/.work.
 const layouts = join(import.meta.dirname, '.layouts', '.work');

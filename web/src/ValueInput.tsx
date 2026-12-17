@@ -2,6 +2,7 @@
 // else as an expression; commits on Enter or blur, reverts on Escape.
 import { useEffect, useRef, useState } from 'react';
 import { decodeString, encodeString } from './regex';
+import { stdlibCall } from './stdlib';
 
 type Mode = 'string' | 'bool' | 'raw';
 
@@ -43,7 +44,10 @@ export function ValueInput({
     // Leaving an empty new field sets nothing (an existing value can be emptied).
     if (text === undefined && v.trim() === '') return onCancel?.();
     // The app writes the quotes: "…", or `…` as the file had (and for new text with backslashes).
-    const expr = mode === 'string' ? encodeString(v, text) : v.trim();
+    // A function call typed into a text field is meant as one, not as text.
+    const call = mode === 'string' && stdlibCall(v) !== undefined;
+    if (call) setMode('raw');
+    const expr = mode === 'string' && !call ? encodeString(v, text) : v.trim();
     if (expr === '' && mode !== 'string') return onCancel?.();
     if (expr !== text) onCommit(expr);
     else onCancel?.();

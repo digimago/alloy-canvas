@@ -51,6 +51,10 @@ func Handler(ws *core.Workspace, ui fs.FS, hosts ...string) http.Handler {
 	})
 	// Revalidated by ETag: a new build may ship a corrected catalog for the same Alloy version.
 	catalogTag := `"` + core.Hash(catalog.Raw()) + `"`
+	// Alloy's standard library: names, arguments, deprecated names.
+	mux.HandleFunc("GET /api/stdlib", func(w http.ResponseWriter, r *http.Request) {
+		writeJSON(w, core.Stdlib)
+	})
 	mux.HandleFunc("GET /api/catalog", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("ETag", catalogTag)
 		w.Header().Set("Cache-Control", "no-cache")
