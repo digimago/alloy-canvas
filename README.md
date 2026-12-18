@@ -18,6 +18,9 @@ In Docker or Colima (the project must live under your home directory with Colima
 make up PROJECT=~/path/to/your/alloy/files
 ```
 
+A folder with spaces goes in quotes: `make up PROJECT="~/Documents/My configs/alloy"` (a `\ ` as
+you would type it in a shell works too).
+
 Then open http://127.0.0.1:8080. `make down` stops it. Edits are written to the mounted folder
 (as your user); add `READONLY=1` to mount it read-only. There is no authentication yet, so the
 port is bound to `127.0.0.1` only (see [SECURITY.md](SECURITY.md)).
